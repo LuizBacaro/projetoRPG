@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ficha Tormenta 20 — Arena TTRPG</title>
     <link rel="stylesheet" href="/games/tormenta/css/tormenta-tema.css?v=20260511outlineRed" />
-    <link rel="stylesheet" href="/games/tormenta/css/tormenta-ficha.css?v=20261228descanso" />
+    <link rel="stylesheet" href="/games/tormenta/css/tormenta-ficha.css?v=20261228ha5" />
     <link rel="stylesheet" href="/games/tormenta/css/tormenta-ficha-dnd-parity.css?v=20260728oficio1ln" />
 </head>
 <body class="tormenta-ficha-body">
@@ -160,6 +160,21 @@
                     <button type="button" class="tormenta-btn" id="t20BtnTesteSangramento" hidden title="Teste de Constituição CD 15">Sangramento</button>
                     <button type="button" class="tormenta-btn" id="t20BtnEstabilizar" hidden title="Teste de Cura CD 15">Estabilizar</button>
                 </div>
+                <section id="t20DistincaoWrap" class="t20-distincao-wrap t20-ficha-secao--so-completa" hidden>
+                    <h3 class="t20-distincao-titulo">Distinção (Heróis de Arton)</h3>
+                    <label class="t20-distincao-label" for="t20DistincaoSlug">Distinção</label>
+                    <select id="t20DistincaoSlug" class="tormenta-input"></select>
+                    <label class="t20-distincao-check">
+                        <input type="checkbox" id="t20DistincaoAdmissao" />
+                        Admissão concluída (mestre)
+                    </label>
+                    <div id="t20DistincaoNomeAnteriorWrap" hidden>
+                        <label class="t20-distincao-label" for="t20DistincaoNomeAnterior">Nome anterior</label>
+                        <input type="text" id="t20DistincaoNomeAnterior" class="tormenta-input" maxlength="120" />
+                    </div>
+                    <div id="t20DistincaoPoderes" class="t20-distincao-poderes" hidden></div>
+                    <p id="t20DistincaoHint" class="t20-hint">Admissão narrativa: o mestre confirma na mesa.</p>
+                </section>
                 <details id="t20FontesBonusDetails" class="t20-fontes-details ficha-secao--so-completa" style="margin-top:0.45rem">
                     <summary class="t20-fontes-summary">Fontes de bônus e penalidades</summary>
                     <div id="t20FontesBonusHost" class="t20-fontes-host" aria-live="polite"></div>
@@ -1866,7 +1881,7 @@
 <script src="/games/tormenta/js/t20-atributos-geracao.js?v=20260707v13attr"></script>
 <script src="/games/tormenta/js/t20-atributos-ui.js?v=20260707v13attr"></script>
 <script src="/games/tormenta/js/t20-atributos-resumo.js?v=20260707v13attr"></script>
-<script src="/games/tormenta/js/services/TormentaRegrasService.js?v=20260725ataques"></script>
+<script src="/games/tormenta/js/services/TormentaRegrasService.js?v=20261228ha5"></script>
 <script src="/games/tormenta/js/services/TormentaGrimorioService.js?v=20260614grimorioPolish"></script>
 <script src="/games/tormenta/js/t20-ficha-mb-extras.js?v=20260515"></script>
 <script src="/games/tormenta/js/t20-tracos-raciais.js?v=20260726defesa"></script>
@@ -1886,7 +1901,7 @@
 <script src="/games/tormenta/js/t20-efeitos-ficha.js?v=20260729habilidadesOrigem"></script>
 <script src="/games/tormenta/js/t20-reliquias-ficha.js?v=20260729ha"></script>
 <script src="/games/tormenta/js/t20-compendium-dnd.js?v=20260710f"></script>
-<script src="/games/tormenta/js/t20-progressao-pv.js?v=20260725prod503"></script>
+<script src="/games/tormenta/js/t20-progressao-pv.js?v=20261228pvmax"></script>
 <script src="/games/tormenta/js/t20-classes-variantes-v13.js?v=20260704ha3"></script>
 <script src="/games/tormenta/js/t20-multiclasse-v13.js?v=20260704ha3"></script>
 <script src="/games/tormenta/js/t20-dinheiro-tabela-v13.js?v=20260629mc"></script>
@@ -1902,6 +1917,7 @@
 <script src="/games/tormenta/js/t20-kit-inicial-v13.js?v=20260629"></script>
 <script src="/games/tormenta/js/t20-sync-ficha-arena.js?v=20260726defesa"></script>
 <script src="/games/tormenta/js/t20-descanso-ferimentos.js?v=20261228descanso"></script>
+<script src="/games/tormenta/js/t20-distincoes-v13.js?v=20261228ha5"></script>
 <script src="/games/tormenta/js/t20-ficha-layout-compacto.js?v=20260710sync"></script>
 <script>
 (function () {
@@ -2876,6 +2892,9 @@
         }
         if (window.T20PoderesV13 && typeof window.T20PoderesV13.atualizarUiModalHa === 'function') {
             window.T20PoderesV13.atualizarUiModalHa();
+        }
+        if (window.T20DistincoesV13 && typeof window.T20DistincoesV13.aplicarVisibilidade === 'function') {
+            window.T20DistincoesV13.aplicarVisibilidade();
         }
     }
 
@@ -7842,6 +7861,7 @@
             ...(window.T20EscolhasRaciaisV13 ? window.T20EscolhasRaciaisV13.lerPayloadFicha() : {}),
             ...(window.T20MelhorAmigoV13 ? window.T20MelhorAmigoV13.lerPayload() : {}),
             ...(window.T20DuendeV13 ? window.T20DuendeV13.lerPayload() : {}),
+            ...(window.T20DistincoesV13 ? window.T20DistincoesV13.lerPayload() : {}),
             ...(__t20GameSuplementoFicha ? { game_suplemento: __t20GameSuplementoFicha } : {}),
             tormenta_classe_mb_slug: (q('f_classe_mb') && q('f_classe_mb').value) || null,
             arcanista_caminho:
@@ -7940,6 +7960,7 @@
     function aplicarFichaJson(j) {
         if (!j || typeof j !== 'object') return;
         t20AplicarGameSuplementoFicha(j);
+        if (window.T20DistincoesV13) window.T20DistincoesV13.aplicarDoJson(j);
         aplicarRacaCamposDoJson(j);
         const mbSel = q('f_classe_mb');
         if (mbSel && j.tormenta_classe_mb_slug != null && String(j.tormenta_classe_mb_slug).trim()) {
