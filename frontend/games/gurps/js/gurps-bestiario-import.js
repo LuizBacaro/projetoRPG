@@ -118,7 +118,11 @@
             atualizarContagem(itens.length);
             renderLista(itens);
         } catch (e) {
-            if (host) host.innerHTML = `<p class="gurps-bestiario-hint">${esc(e.message || 'Erro na busca')}</p>`;
+            total = 0;
+            atualizarContagem(0);
+            if (host) {
+                host.innerHTML = `<p class="gurps-bestiario-hint">${esc(e.message || 'Erro na busca')}</p>`;
+            }
         }
     }
 

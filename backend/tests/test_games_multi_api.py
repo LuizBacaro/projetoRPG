@@ -320,3 +320,78 @@ def test_requer_game_strict_on_dnd35_ok(monkeypatch):
     )
     r = client.get("/probe", headers={"Authorization": f"Bearer {token}"})
     assert r.status_code == 200
+
+
+def _seed_gurps_unificado(db):
+    gurps = Game(slug="gurps", nome="GURPS", status="disponivel", ordem=30)
+    fantasy = Game(
+        slug="gurps_fantasy",
+        nome="GURPS Fantasy",
+        status="oculto",
+        ordem=31,
+    )
+    db.add_all([gurps, fantasy])
+    db.commit()
+    db.refresh(gurps)
+    db.refresh(fantasy)
+
+    u = Usuario(
+        perfil=PerfilUsuario.JOGADOR,
+        nome="Jogador Gurps",
+        email="jogador.gurps@example.com",
+        senha_hash=hash_senha("SenhaSegura123"),
+        ativo=True,
+    )
+    db.add(u)
+    db.commit()
+    db.refresh(u)
+    db.add(
+        UserGameMembership(
+            usuario_id=u.id,
+            game_id=gurps.id,
+            perfil_no_jogo=PerfilUsuario.JOGADOR.value,
+            ativo=True,
+        )
+    )
+    db.commit()
+    return u, gurps, fantasy
+
+
+def test_catalogo_omite_gurps_fantasy_oculto(hub_db):
+    db, factory = hub_db
+    _seed_gurps_unificado(db)
+
+    client = _build_hub_client(factory)
+    login = client.post(
+        "/api/v1/auth/login",
+        json={"email": "jogador.gurps@example.com", "senha": "SenhaSegura123"},
+    )
+    token = login.json()["access_token"]
+    r = client.get("/api/v1/games", headers={"Authorization": f"Bearer {token}"})
+    assert r.status_code == 200
+    slugs = {j["slug"] for j in r.json()["jogos"]}
+    assert "gurps" in slugs
+    assert "gurps_fantasy" not in slugs
+
+
+def test_selecionar_gurps_fantasy_entra_no_gurps(hub_db):
+    db, factory = hub_db
+    _seed_gurps_unificado(db)
+
+    client = _build_hub_client(factory)
+    login = client.post(
+        "/api/v1/auth/login",
+        json={"email": "jogador.gurps@example.com", "senha": "SenhaSegura123"},
+    )
+    token = login.json()["access_token"]
+    r = client.post(
+        "/api/v1/games/selecionar",
+        headers={"Authorization": f"Bearer {token}"},
+        json={"game_slug": "gurps_fantasy"},
+    )
+    assert r.status_code == 200, r.text
+    data = r.json()
+    assert data["game_slug"] == "gurps"
+    payload = decodificar_token(data["access_token"], settings.SECRET_KEY)
+    assert payload is not None
+    assert payload.get("game_slug") == "gurps"

@@ -20,7 +20,7 @@ class AuthService {
         dnd5e: 'D&D 5e',
         tormenta: 'Tormenta RPG',
         gurps: 'GURPS',
-        gurps_fantasy: 'GURPS Fantasy',
+        gurps_fantasy: 'GURPS',
     };
 
     static GAME_ICONS = {
@@ -28,7 +28,7 @@ class AuthService {
         dnd5e: '🐲',
         tormenta: '🎲',
         gurps: '⚔️',
-        gurps_fantasy: '🏰',
+        gurps_fantasy: '⚔️',
     };
 
     // ── Token 

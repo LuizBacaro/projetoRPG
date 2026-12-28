@@ -337,7 +337,7 @@ def requer_game_gurps(
     request: Request,
     usuario=Depends(get_usuario_atual),
 ) -> Usuario:
-    """Garante `game_slug` GURPS ou GURPS Fantasy quando o modo estrito está ativo."""
+    """Garante `game_slug` GURPS; aceita `gurps_fantasy` de sessões antigas."""
     slug = extrair_game_slug_do_token(request)
 
     if not settings.MULTI_GAME_STRICT_MODE:
@@ -381,7 +381,7 @@ def requer_game_gurps(
             status_code=status.HTTP_403_FORBIDDEN,
             detail=(
                 f"Token vinculado ao jogo '{slug}'. Este endpoint pertence "
-                f"ao GURPS ('{GAME_SLUG_GURPS}' ou Fantasy)."
+                f"ao GURPS ('{GAME_SLUG_GURPS}')."
             ),
             headers={"X-Game-Slug-Required": GAME_SLUG_GURPS},
         )

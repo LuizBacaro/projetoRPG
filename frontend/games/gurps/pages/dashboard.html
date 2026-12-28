@@ -441,7 +441,7 @@
 <script src="/games/dnd35/js/ui/ModalConfirm.js"></script>
 <script src="/js/shared/personagem-rotulo.js?v=1"></script>
 <script src="../js/services/GurpsPersonagemService.js?v=20261228g4"></script>
-<script src="../js/gurps-bestiario-import.js?v=20261228g3"></script>
+<script src="../js/gurps-bestiario-import.js?v=20261228g5"></script>
 <script src="../js/gurps-fantasy-yrth-import.js?v=20261228g4"></script>
 <script src="../js/services/GurpsCampanhaService.js?v=20260707solic"></script>
 <script src="../js/gurps-dashboard-solicitacoes-campanha.js?v=20260708pedidos"></script>
@@ -450,24 +450,10 @@
 (function () {
     const perfil = AuthService.getPerfil();
     let isGmGurps = perfil === 'mestre' || perfil === 'administrador';
-    const ambientacaoFantasy =
-        new URLSearchParams(window.location.search).get('ambientacao') === 'fantasy' ||
-        AuthService.getGameSlugAtivo() === 'gurps_fantasy';
-    if (ambientacaoFantasy) {
-        const titulo = document.getElementById('gurpsDashTitulo');
-        const lead = document.getElementById('gurpsDashLead');
-        const badge = document.getElementById('badgeJogo');
-        const nova = document.getElementById('gurpsLinkNovaFicha');
-        if (titulo) titulo.textContent = '🏰 GURPS Fantasy — Arena';
-        if (lead) lead.textContent = 'Yrth: crie a ficha com raça, monte a campanha e abra a Arena.';
-        if (badge) badge.textContent = 'GURPS Fantasy';
-        if (nova) nova.href = 'ficha-personagem.html?ambientacao=fantasy';
-        const mana = document.getElementById('gurpsFantasyMana');
-        if (mana) mana.hidden = false;
-        const manaGroup = document.getElementById('campanhaManaGroup');
-        if (manaGroup) manaGroup.hidden = false;
-        document.title = 'Dashboard GURPS Fantasy — Arena TTRPG';
-    }
+    const manaHint = document.getElementById('gurpsFantasyMana');
+    if (manaHint) manaHint.hidden = false;
+    const manaGroup = document.getElementById('campanhaManaGroup');
+    if (manaGroup) manaGroup.hidden = false;
     const ps = new GurpsPersonagemService();
     const cs = new GurpsCampanhaService();
     const kb = new GurpsCombateService();
@@ -500,7 +486,7 @@
         } else {
             if (arenaTab) arenaTab.style.removeProperty('display');
             if (btnBestiario) btnBestiario.hidden = false;
-            if (btnYrth) btnYrth.hidden = !ambientacaoFantasy;
+            if (btnYrth) btnYrth.hidden = false;
         }
     }
 
@@ -551,7 +537,7 @@
                     <td data-label="PV">${r.pvs_atual ?? ''}/${r.pvs_valor ?? ''}</td>
                     <td data-label="VB">${r.velocidade_valor ?? '—'}</td>
                     <td class="gurps-pers-acoes" data-label="Ações">
-                        <a class="gurps-link-ficha" href="ficha-personagem.html?id=${r.id}${ambientacaoFantasy ? '&ambientacao=fantasy' : ''}">Abrir ficha</a>
+                        <a class="gurps-link-ficha" href="ficha-personagem.html?id=${r.id}">Abrir ficha</a>
                     </td>
                 </tr>
             `).join('');
@@ -1089,7 +1075,6 @@
     }
 
     function atualizarHintManaFantasy() {
-        if (!ambientacaoFantasy) return;
         const mana = document.getElementById('gurpsFantasyMana');
         if (!mana) return;
         const nomes = {
@@ -1134,7 +1119,7 @@
                 </div>
                 <div class="dash-divcustom-card-meta">
                     <span><b>Personagens:</b> ${Number(campanha.total_personagens || 0)}</span>
-                    ${ambientacaoFantasy && campanha.mana_nivel ? `<span><b>Mana:</b> ${escapeHtml(manaNomes[campanha.mana_nivel] || campanha.mana_nivel)}</span>` : ''}
+                    ${campanha.mana_nivel ? `<span><b>Mana:</b> ${escapeHtml(manaNomes[campanha.mana_nivel] || campanha.mana_nivel)}</span>` : ''}
                 </div>
                 ${campanha.descricao ? `<p class="dash-divcustom-card-desc">${escapeHtml(campanha.descricao)}</p>` : ''}
             </div>
@@ -1178,7 +1163,7 @@
         if (btnCancel) btnCancel.hidden = true;
         if (btnSalvar) btnSalvar.textContent = 'Criar campanha';
         const manaSel = document.getElementById('campanhaManaNivel');
-        if (manaSel) manaSel.value = ambientacaoFantasy ? 'normal' : '';
+        if (manaSel) manaSel.value = 'normal';
         renderizarChecklistPersonagensCampanha(new Set());
     }
 
@@ -1192,7 +1177,7 @@
         if (inputNome) inputNome.value = campanha.nome || '';
         if (inputDesc) inputDesc.value = campanha.descricao || '';
         const manaSel = document.getElementById('campanhaManaNivel');
-        if (manaSel) manaSel.value = campanha.mana_nivel || (ambientacaoFantasy ? 'normal' : '');
+        if (manaSel) manaSel.value = campanha.mana_nivel || 'normal';
         if (badge) {
             badge.textContent = `Editando: ${campanha.nome || ''}`;
             badge.hidden = false;
@@ -1442,9 +1427,7 @@
                 ev.preventDefault();
                 const nome = (document.getElementById('campanhaNome')?.value || '').trim();
                 const descricao = (document.getElementById('campanhaDescricao')?.value || '').trim();
-                const manaNivel = ambientacaoFantasy
-                    ? (document.getElementById('campanhaManaNivel')?.value || 'normal')
-                    : '';
+                const manaNivel = document.getElementById('campanhaManaNivel')?.value || 'normal';
                 const personagemIds = coletarPersonagensCampanhaSelecionados();
                 if (!nome) {
                     Toast.error('Informe o nome da campanha.');
@@ -1560,14 +1543,12 @@
             }
         }
         loadPersonagens().finally(() => refreshArena());
-        if (ambientacaoFantasy) {
-            try {
-                const campanhas = await cs.listar();
-                campanhasCache = Array.isArray(campanhas) ? campanhas : [];
-                atualizarHintManaFantasy();
-            } catch (_) {
-                /* hint permanece no texto padrão */
-            }
+        try {
+            const campanhas = await cs.listar();
+            campanhasCache = Array.isArray(campanhas) ? campanhas : [];
+            atualizarHintManaFantasy();
+        } catch (_) {
+            /* hint permanece no texto padrão */
         }
         if (window.GurpsCampanhaSolicitacoesMestre?.iniciarPolling) {
             window.GurpsCampanhaSolicitacoesMestre.iniciarPolling(

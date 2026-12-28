@@ -172,7 +172,7 @@
             sub: 'Yrth · ficha de personagem',
             badge: 'GURPS Fantasy',
             documento: 'Ficha de personagem — GURPS Fantasy · Arena TTRPG',
-            dashboard: 'dashboard.html?ambientacao=fantasy',
+            dashboard: 'dashboard.html',
         },
     });
 

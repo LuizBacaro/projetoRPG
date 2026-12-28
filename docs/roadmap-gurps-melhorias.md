@@ -80,10 +80,10 @@
 
 - Equipamento Lite estruturado (armadura/escudo/arma) com RD no combate.
 - Arena: manobra e postura no seletor, gasto de PF e NH puxado das perícias/magias da ficha.
-- Jogo **GURPS Fantasy** no hub, com raças, templates, dragões e níveis de mana de Yrth.
+- Fantasy entra como **módulo** da ficha GURPS (raças, templates, dragões e mana de Yrth), no mesmo jogo do hub.
 - Bestiário 1: catálogo, busca e importação de monstro para a arena.
 - Fantasy: `mana_nivel` na campanha; criaturas e templates de Yrth entram na mesa como NPC.
-- Hub com 5 jogos: ícones menores no anel e logo próprio de GURPS Fantasy.
+- Hub com um único GURPS; o slug antigo `gurps_fantasy` fica oculto para sessões já abertas.
 - Mapeamento da Ficha Aprimorada (abaixo).
 
 - Proximo recomendado: grimório de magia **ou** pré-requisitos de V/D, conforme a mesa.

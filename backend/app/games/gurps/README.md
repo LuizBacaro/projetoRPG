@@ -18,7 +18,7 @@ O backend GURPS segue **Lite primeiro**:
 | `/gurps/campanhas` | Campanhas (mestre/admin). Campo `mana_nivel` (Fantasy: nenhum/baixo/normal/alto/muito_alto). |
 | `/gurps/combate` | Arena: iniciar / status / avançar turno / finalizar (lista de IDs separada do combate D&D 3.5). |
 
-Todas as rotas usam `dependencies=[Depends(requer_game_gurps)]` — com `MULTI_GAME_STRICT_MODE=true`, o JWT deve trazer `game_slug=gurps` ou `game_slug=gurps_fantasy`. O jogo Fantasy reusa estas páginas e APIs.
+Todas as rotas usam `dependencies=[Depends(requer_game_gurps)]` — com `MULTI_GAME_STRICT_MODE=true`, o JWT deve trazer `game_slug=gurps`. Tokens antigos com `gurps_fantasy` continuam aceitos. Fantasy, e depois Supers, são módulos da ficha GURPS, não jogos separados no hub.
 
 ## Persistência
 

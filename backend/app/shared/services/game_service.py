@@ -15,7 +15,13 @@ from typing import List, Optional, Tuple
 from fastapi import HTTPException, status
 
 from ...shared.core.config import settings
-from ..constants import AUTO_ENROLL_MEMBERSHIP_GAME_SLUGS, GAME_SLUG_DND35
+from ..constants import (
+    AUTO_ENROLL_MEMBERSHIP_GAME_SLUGS,
+    GAME_SLUG_DND35,
+    GAME_SLUG_GURPS,
+    GAME_SLUG_GURPS_FANTASY,
+    GAME_STATUS_OCULTO,
+)
 from ..core.security import criar_token
 from ..models.game import Game, UserGameMembership
 from ..models.usuario import Usuario
@@ -44,7 +50,11 @@ class GameService:
     # ── Listagens ────────────────────────────────────────────────────────
 
     def listar_catalogo(self) -> List[GameResponse]:
-        return [GameResponse.model_validate(g) for g in self.games.listar_disponiveis()]
+        return [
+            GameResponse.model_validate(g)
+            for g in self.games.listar_disponiveis()
+            if g.status != GAME_STATUS_OCULTO and g.slug != GAME_SLUG_GURPS_FANTASY
+        ]
 
     def listar_memberships(self, usuario: Usuario) -> List[UserGameMembershipResponse]:
         memberships = self.memberships.listar_por_usuario(usuario.id)
@@ -111,6 +121,10 @@ class GameService:
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                 detail="game_slug é obrigatório",
             )
+
+        # Fantasy deixou de ser jogo separado: entra no GURPS.
+        if slug == GAME_SLUG_GURPS_FANTASY:
+            slug = GAME_SLUG_GURPS
 
         game = self.games.get_by_slug(slug)
         if game is None:

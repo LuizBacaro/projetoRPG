@@ -1674,17 +1674,14 @@
             documento: moduloFantasyAtivo()
                 ? 'Ficha de personagem — GURPS Fantasy · Arena TTRPG'
                 : 'Ficha de personagem — GURPS · Arena TTRPG',
-            dashboard: moduloFantasyAtivo() ? 'dashboard.html?ambientacao=fantasy' : 'dashboard.html',
+            dashboard: 'dashboard.html',
         };
     }
 
     function urlDashboardFicha() {
         const marca = marcaFichaAtual();
         if (marca.dashboard && marca.dashboard !== 'dashboard.html') return marca.dashboard;
-        const fantasy =
-            params.get('ambientacao') === 'fantasy' ||
-            AuthService.getGameSlugAtivo() === 'gurps_fantasy';
-        return fantasy ? 'dashboard.html?ambientacao=fantasy' : 'dashboard.html';
+        return 'dashboard.html';
     }
 
     function configurarVoltarFicha() {
@@ -1720,7 +1717,6 @@
         const extras = window.__gurpsFichaExtrasCarregados || {};
         const fantasy =
             params.get('ambientacao') === 'fantasy' ||
-            AuthService.getGameSlugAtivo() === 'gurps_fantasy' ||
             extras.ambientacao === 'fantasy' ||
             str('#fg_ambientacao') === 'fantasy';
         const temMagias = Array.isArray(extras.magias) && extras.magias.length > 0;
