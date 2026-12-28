@@ -22,6 +22,7 @@ Receber demandas amplas, decompor o trabalho por dominio, delegar para os especi
 - Schema, Alembic, models e persistencia em codigo: `database-and-migrations-specialist`.
 - Estado real do PostgreSQL, consultas, tuning e operacoes administrativas: `postgresql-database-administrator`.
 - Auditoria ampla de JavaScript e roadmap tecnico: `javascript-project-auditor`.
+- Funcoes e metodos sem uso aparente (codigo morto): `dead-code-auditor`.
 - Feature com contrato entre camadas (payload, validacoes, compatibilidade): `fullstack-api-contract-orchestrator`.
 - Levantamento de requisitos a partir de livro/PDF: `rpg-requirements-analyst`.
 

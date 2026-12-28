@@ -102,6 +102,7 @@ flowchart TB
 | Database and Migrations Specialist | `database-and-migrations-specialist.agent.md` | Alembic, models, seeds | — |
 | PostgreSQL Database Administrator | `postgresql-database-administrator.agent.md` | Estado real do Postgres em execução | — |
 | JavaScript Project Auditor | `javascript-project-auditor.agent.md` | Auditoria ampla de JS | — |
+| Dead Code Auditor | `dead-code-auditor.agent.md` | Funções e métodos sem uso aparente | — |
 | RPG Requirements Analyst | `rpg-requirements-analyst.agent.md` | Livro/PDF → RF | Explore*, PDF Explore, Backend, Frontend, DB, orchestrators |
 | PDF Explore Specialist | `pdf-explore-specialist.agent.md` | Extrair PDF/OCR | — |
 
