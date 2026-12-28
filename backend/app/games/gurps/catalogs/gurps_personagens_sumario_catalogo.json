@@ -2027,6 +2027,17 @@
       ]
     },
     {
+      "nome": "Possessão",
+      "custo_texto": "100",
+      "custo": 100,
+      "cost_model": "fixo",
+      "tipo_mfsoc": "M",
+      "exotica_sob": "X",
+      "paginas": [
+        78
+      ]
+    },
+    {
       "nome": "Pouco Sono",
       "custo_texto": "2/nível",
       "custo": 2,
@@ -2889,6 +2900,17 @@
       "tipo_mfsoc": "M",
       "paginas": [
         100
+      ]
+    },
+    {
+      "nome": "Voo",
+      "custo_texto": "40",
+      "custo": 40,
+      "cost_model": "fixo",
+      "tipo_mfsoc": "F",
+      "exotica_sob": "X",
+      "paginas": [
+        99
       ]
     },
     {

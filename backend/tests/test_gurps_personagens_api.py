@@ -637,6 +637,54 @@ def test_criar_aceita_pericia_lite_com_pre_requisito(gurps_personagens_db):
     assert any(p["nome"] == "Medicina" for p in body.get("pericias", []))
 
 
+def test_criar_rejeita_vantagem_sem_pre_requisito(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    r = client.post(
+        "/api/v1/gurps/personagens",
+        json=_payload_criar(
+            nome="Sem HT",
+            ht_valor=9,
+            vantagens=[{"nome": "Recuperação Acelerada", "custo": 5}],
+        ),
+    )
+    assert r.status_code in (400, 422), r.text
+    assert "ht 10+" in str(r.json().get("detail", "")).lower()
+
+
+def test_criar_aceita_vantagem_com_pre_requisito(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    r = client.post(
+        "/api/v1/gurps/personagens",
+        json=_payload_criar(
+            nome="Com HT",
+            ht_valor=10,
+            vantagens=[{"nome": "Recuperação Acelerada", "custo": 5}],
+        ),
+    )
+    assert r.status_code == 201, r.text
+    assert any(
+        v["nome"] == "Recuperação Acelerada" for v in r.json().get("vantagens", [])
+    )
+
+
+def test_catalogo_lite_ficha_traz_prerequisito_e_voo(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    r = client.get("/api/v1/gurps/personagens/catalogo/lite-ficha")
+    assert r.status_code == 200, r.text
+    body = r.json()
+    recup = _por_nome(body["vantagens"], "Recuperação Acelerada")
+    assert recup is not None
+    assert recup.get("pre_requisitos_resumo") == "HT 10+"
+    assert _por_nome(body["vantagens"], "Voo") is not None
+    assert _por_nome(body["vantagens"], "Possessão") is not None
+
+
 def test_catalogo_bestiario_traz_lobo_e_dragao(gurps_personagens_db):
     SessionLocal, u1, _ = gurps_personagens_db
     client = _build_client(SessionLocal, _usuario(u1))

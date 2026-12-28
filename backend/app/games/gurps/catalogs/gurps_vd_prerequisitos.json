@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "fonte": "GURPS 4E - Módulo Básico - Personagens",
+    "nota": "Pré-requisitos mecânicos do corpo do livro (vantagens/desvantagens). Sem texto descritivo."
+  },
+  "vantagens": {
+    "Recuperação Acelerada": {
+      "atributos_minimos": { "ht": 10 },
+      "resumo": "HT 10+",
+      "paginas": [82]
+    },
+    "Recuperação Muito Acelerada": {
+      "atributos_minimos": { "ht": 12 },
+      "resumo": "HT 12+",
+      "paginas": [82]
+    },
+    "Títere": {
+      "exige_vantagens": ["Possessão"],
+      "exige_um_de": [
+        { "vantagens": ["Aliados", "Aliado"] },
+        { "desvantagens": ["Dependentes", "Dependente"] }
+      ],
+      "resumo": "Possessão e Aliados ou Dependentes",
+      "paginas": [94]
+    },
+    "Noção do Tempo Ampliado": {
+      "incompativel_com_vantagens": ["Reflexos em Combate"],
+      "resumo": "Já inclui Reflexos em Combate; as duas não se acumulam",
+      "paginas": [73]
+    },
+    "Deslocamento Ampliado": {
+      "subtipos": {
+        "agua": {
+          "um_de": [
+            { "vantagens": ["Anfíbio"] },
+            { "tracos_contem": ["aquatic"] }
+          ],
+          "resumo": "Anfíbio ou Aquático"
+        },
+        "ar": {
+          "exige_vantagens": ["Voo"],
+          "resumo": "Voo"
+        },
+        "espaco": {
+          "exige_vantagens": ["Voo"],
+          "resumo": "Voo Espacial"
+        }
+      },
+      "resumo": "Água: Anfíbio ou Aquático; Ar: Voo; Espaço: Voo Espacial",
+      "paginas": [52]
+    }
+  }
+}

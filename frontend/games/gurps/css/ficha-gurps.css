@@ -341,13 +341,14 @@ body.ficha-gurps-body {
     background: #fff;
 }
 
-/* Retrato — coluna direita maior (paridade visual com D&D 3.5) */
+/* Retrato — destaque visual, como nas outras fichas da Arena */
 .ficha-portrait-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 0.35rem;
-    margin: 0 0.35rem 0.5rem;
+    margin: 0 0.55rem 0.55rem;
 }
 
 .ficha-portrait-file-input {
@@ -391,34 +392,59 @@ body.ficha-gurps-body {
 .ficha-portrait-frame {
     margin: 0.45rem;
     aspect-ratio: 3 / 4;
-    max-height: 220px;
-    border: 3px solid var(--gurps-border);
-    background: repeating-linear-gradient(
-        45deg,
-        #ddd 0,
-        #ddd 2px,
-        #eee 2px,
-        #eee 4px
-    );
+    border: 3px solid var(--gurps-gold);
+    background:
+        linear-gradient(180deg, #1a2214 0%, #0d120b 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    box-shadow:
+        0 0 0 3px var(--gurps-black),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.28);
+    cursor: pointer;
+}
+
+.ficha-portrait-frame:hover,
+.ficha-portrait-frame:focus-visible {
+    box-shadow:
+        0 0 0 3px var(--gurps-black),
+        0 0 18px rgba(212, 175, 55, 0.28),
+        inset 0 0 0 1px rgba(232, 197, 71, 0.45);
+    outline: none;
 }
 
 .ficha-portrait-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top;
+}
+
+.ficha-portrait-frame img[hidden],
+.ficha-portrait-placeholder[hidden] {
+    display: none !important;
 }
 
 .ficha-portrait-placeholder {
-    font-size: 0.65rem;
-    color: var(--ficha-text-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    color: var(--gurps-gold-bright);
     text-align: center;
     padding: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
+}
+
+.ficha-portrait-ph-icon {
+    font-size: 3.4rem;
+    line-height: 1;
+    opacity: 0.72;
+    color: var(--gurps-gold);
 }
 
 /* Carga — tabela compacta; inputs estreitos para caber na coluna */
@@ -574,6 +600,19 @@ body.ficha-gurps-body {
     background: #faf7ef;
     border-radius: 4px;
     min-width: 0;
+}
+
+.ficha-linha.fg-row-vant:has(.fg-prereq-hint) {
+    flex-wrap: wrap;
+}
+
+.fg-prereq-hint {
+    flex: 1 0 100%;
+    margin: 0.1rem 0 0;
+    padding: 0 0.15rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: #6a5428;
 }
 
 .fg-trait-label {
@@ -1465,21 +1504,31 @@ ol.ficha-passos {
 
 .ficha-identidade-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+    grid-template-columns: minmax(240px, 30%) minmax(0, 1fr);
     gap: 0;
+    align-items: stretch;
 }
 
 .ficha-identity-portrait {
-    border-left: 2px solid var(--gurps-border);
+    border-right: 2px solid var(--gurps-border);
     background: var(--gurps-paper);
+    display: flex;
+    flex-direction: column;
+}
+
+.ficha-identity-portrait .ficha-block-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0.55rem 0.45rem 0.35rem;
 }
 
 .ficha-identity-portrait .ficha-portrait-frame {
-    margin: 0.35rem 0.55rem 0.7rem;
+    margin: 0.15rem 0.55rem 0.55rem;
     aspect-ratio: 3 / 4;
     width: calc(100% - 1.1rem);
     min-height: 0;
-    max-height: 200px;
+    max-height: none;
 }
 
 .ficha-label {
@@ -1703,13 +1752,16 @@ ol.ficha-passos {
     }
 
     .ficha-identity-portrait {
-        border-left: none;
-        border-top: 2px solid var(--gurps-border);
+        border-right: none;
+        border-bottom: 2px solid var(--gurps-border);
     }
 
     .ficha-identity-portrait .ficha-portrait-frame {
-        max-height: 240px;
-        max-width: 180px;
+        width: min(280px, calc(100% - 1.1rem));
+        min-height: 0;
+        max-width: 280px;
+        margin-left: auto;
+        margin-right: auto;
     }
 }
 

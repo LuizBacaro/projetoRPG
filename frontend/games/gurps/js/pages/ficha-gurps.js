@@ -386,6 +386,24 @@
         }
     }
 
+    function atualizarHintPrereqVant(row, item) {
+        if (!row) return;
+        let hint = row.querySelector('.fg-prereq-hint');
+        const resumo = item && item.pre_requisitos_resumo
+            ? String(item.pre_requisitos_resumo).trim()
+            : '';
+        if (!resumo) {
+            hint?.remove();
+            return;
+        }
+        if (!hint) {
+            hint = document.createElement('p');
+            hint.className = 'fg-prereq-hint';
+            row.appendChild(hint);
+        }
+        hint.textContent = `Pré-requisito: ${resumo}`;
+    }
+
     function applyCatalogCostToInput(custoInp, item) {
         if (!custoInp || !item) return;
         if (item.custo != null && item.custo !== '') {
@@ -601,6 +619,7 @@
         }
 
         renderControleCusto(row, prefix, item);
+        if (prefix === 'vant') atualizarHintPrereqVant(row, item);
         // Preserva o custo salvo (renderControleCusto pode ter recalculado).
         const custoInp = fgCustoInput(row, prefix);
         if (custoInp && Number.isFinite(custoSalvo)) custoInp.value = String(custoSalvo);
@@ -825,11 +844,13 @@
             const item = findCatalogItemSmart(cat.vantagens, n);
             if (!item) {
                 limparControleCusto(row, 'vant');
+                atualizarHintPrereqVant(row, null);
                 return;
             }
             const custoInp = row.querySelector('.fg-vant-custo');
             applyCatalogCostToInput(custoInp, item);
             renderControleCusto(row, 'vant', item);
+            atualizarHintPrereqVant(row, item);
             atualizarResumoPontosListas();
         };
         nome.addEventListener('change', fillCost);
@@ -1494,6 +1515,15 @@
             const f = ev.target?.files?.[0];
             ev.target.value = '';
             if (f) onPortraitFileSelected(f);
+        });
+        const portraitBox = el('#fg_portrait_box');
+        const abrirSeletorRetrato = () => el('#fg_portrait_file')?.click();
+        portraitBox?.addEventListener('click', abrirSeletorRetrato);
+        portraitBox?.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                abrirSeletorRetrato();
+            }
         });
         el('#fg_portrait_clear')?.addEventListener('click', async () => {
             revokePendingPortrait();

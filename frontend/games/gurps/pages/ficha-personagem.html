@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/games/dnd35/css/layout.css" />
     <link rel="stylesheet" href="/games/dnd35/css/dashboard.css?v=22" />
     <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20260724m" />
-    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261228g14" />
+    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261228g17" />
 </head>
 <body class="ficha-gurps-body">
 
@@ -49,6 +49,38 @@
         <section class="ficha-secao" aria-labelledby="fg_sec_identidade">
             <h2 class="ficha-secao-titulo" id="fg_sec_identidade"><span>1</span> Quem é o personagem</h2>
             <div class="ficha-identidade-layout">
+                <aside class="ficha-identity-portrait">
+                    <h3 class="ficha-block-title">Retrato</h3>
+                    <div class="ficha-block-body">
+                        <div
+                            class="ficha-portrait-frame"
+                            id="fg_portrait_box"
+                            role="button"
+                            tabindex="0"
+                            title="Clique para enviar ou trocar o retrato"
+                            aria-label="Retrato do personagem. Clique para enviar ou trocar a imagem."
+                        >
+                            <img id="fg_portrait_img" alt="Retrato do personagem" hidden />
+                            <span class="ficha-portrait-placeholder" id="fg_portrait_ph">
+                                <span class="ficha-portrait-ph-icon" aria-hidden="true">⚔</span>
+                                Clique para enviar o retrato
+                            </span>
+                        </div>
+                        <div class="ficha-portrait-toolbar">
+                            <input
+                                type="file"
+                                id="fg_portrait_file"
+                                class="ficha-portrait-file-input"
+                                accept="image/jpeg,image/png,image/webp,image/gif"
+                            />
+                            <label for="fg_portrait_file" class="ficha-btn ficha-btn--gold">Enviar retrato</label>
+                            <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_portrait_clear">Remover</button>
+                        </div>
+                        <p class="ficha-hint ficha-portrait-hint" id="fg_portrait_hint_noid" hidden>
+                            Sem ficha salva: escolha a imagem e salve o personagem — o retrato sobe logo após a criação.
+                        </p>
+                    </div>
+                </aside>
                 <div class="ficha-identity">
                     <div class="ficha-cell">
                         <label class="ficha-label" for="fg_nome">Nome</label>
@@ -94,28 +126,6 @@
                         <p class="ficha-hint" id="fg_template_hint">Opcional. Preenche o conceito se estiver vazio.</p>
                     </div>
                 </div>
-                <aside class="ficha-identity-portrait">
-                    <h3 class="ficha-block-title">Retrato</h3>
-                    <div class="ficha-block-body">
-                        <div class="ficha-portrait-toolbar">
-                            <input
-                                type="file"
-                                id="fg_portrait_file"
-                                class="ficha-portrait-file-input"
-                                accept="image/jpeg,image/png,image/webp,image/gif"
-                            />
-                            <label for="fg_portrait_file" class="ficha-btn ficha-btn--ghost">Enviar imagem</label>
-                            <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_portrait_clear">Remover</button>
-                        </div>
-                        <p class="ficha-hint ficha-portrait-hint" id="fg_portrait_hint_noid" hidden>
-                            Sem ficha salva: escolha a imagem e salve o personagem — o retrato sobe logo após a criação.
-                        </p>
-                        <div class="ficha-portrait-frame" id="fg_portrait_box">
-                            <img id="fg_portrait_img" alt="" hidden />
-                            <span class="ficha-portrait-placeholder" id="fg_portrait_ph">Ilustração do personagem</span>
-                        </div>
-                    </div>
-                </aside>
             </div>
             <details class="ficha-opcional">
                 <summary>Aparência, status e notas (opcional)</summary>
@@ -371,7 +381,7 @@
 <script src="../js/services/GurpsCampanhaService.js?v=20260707solic"></script>
 <script src="../js/gurps-ficha-campanha-solicitacao.js?v=20260707solic"></script>
 <script src="../js/services/GurpsPersonagemService.js"></script>
-<script src="../js/gurps-ficha-modulos.js?v=20261228g14"></script>
-<script src="../js/pages/ficha-gurps.js?v=20261228g14"></script>
+<script src="../js/gurps-ficha-modulos.js?v=20261228g16"></script>
+<script src="../js/pages/ficha-gurps.js?v=20261228g16"></script>
 </body>
 </html>
