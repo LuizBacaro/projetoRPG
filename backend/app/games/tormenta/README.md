@@ -38,7 +38,10 @@ Ver `data/README.md`. Pipelines: `backend/scripts/build_magias_t20_v13_from_pdf.
 - `POST /api/v1/tormenta/personagens/{id}/magias/lancar` — debita PM (`pa_atual`) ao lançar magia MB; regista concentração em `ficha_json.tormenta_grimorio_sessao_mb` quando a duração MB exige.
 - `POST /api/v1/tormenta/personagens/{id}/magias/migrar-do-json` — sincroniza lista de magias em texto (`magias_texto`) para vínculos SQL (chamado automaticamente ao abrir o grimório).
 - `POST /api/v1/tormenta/personagens/{id}/magias/encerrar-concentracao` — remove concentração ativa da sessão.
-- `POST /api/v1/tormenta/combate/rolar-iniciativa|rolar-ataque|rolar-dano` — rolagens na arena (mestre/admin); dano aplicado dispara teste de concentração (CD 10 + dano).
+- `POST /api/v1/tormenta/personagens/{id}/descanso` — noite de descanso (`qualidade`: ruim/normal/confortavel/luxuosa); recupera PV e PM.
+- `POST /api/v1/tormenta/personagens/{id}/ferimentos/sangramento` — teste de Constituição CD 15 no 0 PV.
+- `POST /api/v1/tormenta/personagens/{id}/ferimentos/estabilizar` — teste de Cura CD 15.
+- `POST /api/v1/tormenta/combate/rolar-iniciativa|rolar-ataque|rolar-dano` — rolagens na arena (mestre/admin); dano aplicado dispara teste de concentração (CD 10 + dano) e pode levar PV a 0 ou menos.
 - `POST /api/v1/tormenta/combate/testar-resistencia-magia` — teste automático Fort/Ref/Von vs CD (10 + círculo + mod. chave) com bônus RM +4/+8.
 
 **Catálogos SQL (RF-T20–T23):** mantidos em JSON versionado + API `/regras/*`; migração para tabelas SQL só se houver CRUD administrativo ou consultas pesadas (decisão documentada no skill Tormenta).

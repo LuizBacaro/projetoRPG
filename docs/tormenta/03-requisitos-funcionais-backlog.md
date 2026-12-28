@@ -104,7 +104,7 @@ Rastreio transversal da Edição Jogo do Ano. Detalhe por domínio: `.cursor/req
 | ID | Requisito | Prioridade | Notas |
 |----|-----------|------------|-------|
 | RF-T05-v13 | Condições vs lista p.394 v1.3 | **Feito** | `condicoes_v13_catalogo.json`, `condicoes_t20.py`, API `GET /condicoes`, arena |
-| RF-T05-v13b | Morte / 0 PV | **P3** | Ver `05-combate-tormenta.md` |
+| RF-T05-v13b | Morte / 0 PV | **Feito** | PV negativo, sangramento, estabilizar, limiar −10 / metade dos PV |
 | RF-T05-v13c | Arma não proficiente: −5 ataque | **Feito** | `proficiencia_arma_t20.py`, API `POST /ataque/ajustar-bonus`, ficha + `t20-proficiencia-arma.js` |
 | RF-T30-v13 | Import personagem v1.3 para arena com stats corretos | **P3** | RF-T30 estendido |
 

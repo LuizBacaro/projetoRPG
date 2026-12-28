@@ -44,7 +44,7 @@ Rodadas, iniciativa, turnos, ataques, dano/cura PV, condições e testes de resi
 | Modificadores condições (parcial) | **Feito** |
 | Concentração + resistência magia | **Feito** |
 | Condições vs lista p.394 v1.3 | **Feito** | Catálogo + motor ataque/CA; modal arena v1.3 |
-| Morte / 0 PV | **Não feito** |
+| Morte / 0 PV | **Feito** | PV negativo, sangramento, estabilizar, limiar de morte |
 | Economia de ações completa | **Não feito** |
 
 ## Gap código

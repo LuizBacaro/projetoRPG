@@ -30,6 +30,7 @@ class TormentaCombateService:
         self.combate_repo = combate_repo
         self.personagem_repo = personagem_repo
         self.usuario_id = usuario_id
+        self._evento_sangramento: Optional[Dict[str, Any]] = None
 
     @staticmethod
     def _ordenar_para_arena(
@@ -154,7 +155,53 @@ class TormentaCombateService:
         if not combate:
             raise CombateNotFoundError("Nenhum combate Tormenta ativo")
         combate.avancar_turno()
-        return self.combate_repo.update(combate)
+        self.combate_repo.update(combate)
+        self._evento_sangramento = self._processar_sangramento_turno(combate)
+        return combate
+
+    def _processar_sangramento_turno(
+        self, combate: TormentaCombate
+    ) -> Optional[Dict[str, Any]]:
+        from app.games.tormenta.rules.atributos_t20 import contribuicao_atributo_t20
+        from app.games.tormenta.rules.ferimentos_t20 import (
+            estado_vital,
+            ferimentos_de_ficha,
+            gravar_ferimentos_na_ficha,
+            teste_sangramento,
+        )
+        from app.games.tormenta.rules.regra_versao_t20 import regra_versao_de_ficha
+
+        pid = combate.obter_personagem_ativo_id()
+        if not pid:
+            return None
+        alvo = self.personagem_repo.get_by_id(int(pid))
+        if not alvo:
+            return None
+        fj = dict(alvo.ficha_json or {})
+        fer = ferimentos_de_ficha(fj)
+        estado = estado_vital(
+            pv_atual=int(alvo.pv_atual or 0),
+            pv_max=int(alvo.pv_max or 0),
+            ferimentos=fer,
+        )
+        if estado != "sangrando":
+            return None
+        rv = regra_versao_de_ficha(fj)
+        bonus = contribuicao_atributo_t20(int(alvo.con_valor or 0), rv)
+        teste = teste_sangramento(
+            pv_atual=int(alvo.pv_atual or 0),
+            pv_max=int(alvo.pv_max or 0),
+            bonus_constituicao=bonus,
+            ferimentos=fer,
+        )
+        alvo.pv_atual = int(teste["pv_depois"])
+        alvo.ficha_json = gravar_ferimentos_na_ficha(fj, teste["ferimentos"])
+        self.personagem_repo.update(alvo)
+        return {
+            "personagem_id": alvo.id,
+            "nome": alvo.nome,
+            **teste,
+        }
 
     def finalizar_combate(self) -> bool:
         combate = self.combate_repo.get_ativo_por_usuario(self.usuario_id)
@@ -413,9 +460,22 @@ class TormentaCombateService:
         out: Dict[str, Any] = dict(roll)
         if aplicar_ao_id is not None:
             alvo = self._personagem_no_combate(combate, int(aplicar_ao_id))
+            from app.games.tormenta.rules.ferimentos_t20 import (
+                aplicar_estado_vital_personagem,
+                estado_vital,
+                ferimentos_de_ficha,
+            )
+
             pv = int(alvo.pv_atual or 0)
             dano = int(roll["dano"])
-            alvo.pv_atual = max(0, pv - dano)
+            alvo.pv_atual = pv - max(0, dano)
+            fer = aplicar_estado_vital_personagem(alvo, pv_antes=pv)
+            out["ferimentos"] = fer
+            out["estado_vital"] = estado_vital(
+                pv_atual=int(alvo.pv_atual or 0),
+                pv_max=int(alvo.pv_max or 0),
+                ferimentos=ferimentos_de_ficha(alvo.ficha_json),
+            )
             conc = processar_concentracao_apos_dano_mb(
                 alvo.ficha_json if isinstance(alvo.ficha_json, dict) else {},
                 dano=dano,
@@ -425,6 +485,13 @@ class TormentaCombateService:
             )
             if conc.get("tinha_concentracao"):
                 alvo.ficha_json = conc.get("ficha_json") or {}
+                fer = aplicar_estado_vital_personagem(alvo, pv_antes=pv)
+                out["ferimentos"] = fer
+                out["estado_vital"] = estado_vital(
+                    pv_atual=int(alvo.pv_atual or 0),
+                    pv_max=int(alvo.pv_max or 0),
+                    ferimentos=ferimentos_de_ficha(alvo.ficha_json),
+                )
                 out["concentracao"] = {
                     "tinha_concentracao": True,
                     "perdida": bool(conc.get("concentracao_perdida")),

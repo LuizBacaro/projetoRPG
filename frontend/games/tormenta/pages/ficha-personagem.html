@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ficha Tormenta 20 — Arena TTRPG</title>
     <link rel="stylesheet" href="/games/tormenta/css/tormenta-tema.css?v=20260511outlineRed" />
-    <link rel="stylesheet" href="/games/tormenta/css/tormenta-ficha.css?v=20260729habilidadesOrigem" />
+    <link rel="stylesheet" href="/games/tormenta/css/tormenta-ficha.css?v=20261228descanso" />
     <link rel="stylesheet" href="/games/tormenta/css/tormenta-ficha-dnd-parity.css?v=20260728oficio1ln" />
 </head>
 <body class="tormenta-ficha-body">
@@ -123,6 +123,7 @@
                         <span class="ficha-defesa-label">PV</span>
                         <span id="fichaPv" class="ficha-defesa-valor ficha-pv-valor" title="PV atuais / PV máximos (máx. calculado: classe + nível + CON, T20 v1.3)">1 / 1</span>
                         <span id="fichaPvBreakdown" class="ficha-res-breakdown">Atuais / máximos</span>
+                        <span id="t20EstadoVitalBadge" class="t20-estado-vital" hidden></span>
                     </div>
                     <div class="ficha-defesa-box ficha-pm-box">
                         <span class="ficha-defesa-label" title="Pontos de Magia (PM) — Módulo Básico">PM</span>
@@ -153,6 +154,11 @@
                             <span id="t20FichaDinheiroResumo" class="ficha-res-breakdown">PC 0 • PP 0 • PL 0</span>
                         </button>
                     </div>
+                </div>
+                <div class="t20-mesa-acoes" id="t20MesaAcoes">
+                    <button type="button" class="tormenta-btn" id="t20BtnDescanso" title="Noite de descanso: recupera PV e PM">Descansar</button>
+                    <button type="button" class="tormenta-btn" id="t20BtnTesteSangramento" hidden title="Teste de Constituição CD 15">Sangramento</button>
+                    <button type="button" class="tormenta-btn" id="t20BtnEstabilizar" hidden title="Teste de Cura CD 15">Estabilizar</button>
                 </div>
                 <details id="t20FontesBonusDetails" class="t20-fontes-details ficha-secao--so-completa" style="margin-top:0.45rem">
                     <summary class="t20-fontes-summary">Fontes de bônus e penalidades</summary>
@@ -1751,6 +1757,31 @@
             </div>
         </div>
 
+        <div class="equipamentos-overlay" id="modalDescansoTormenta" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="tituloModalDescanso">
+            <div class="equipamentos-container t20-descanso-modal">
+                <div class="equipamentos-header">
+                    <div class="equipamentos-header-esquerda">
+                        <span class="equipamentos-icone" aria-hidden="true">🌙</span>
+                        <div>
+                            <h2 id="tituloModalDescanso">Descanso</h2>
+                            <p class="t20-hint">Noite de pelo menos 8 horas. Recupera PV e PM conforme a qualidade, sem ultrapassar o máximo.</p>
+                        </div>
+                    </div>
+                </div>
+                <label class="t20-descanso-label" for="t20DescansoQualidade">Qualidade do descanso</label>
+                <select id="t20DescansoQualidade">
+                    <option value="ruim">Ruim — metade do nível</option>
+                    <option value="normal" selected>Normal — igual ao nível</option>
+                    <option value="confortavel">Confortável — dobro do nível</option>
+                    <option value="luxuosa">Luxuosa — triplo do nível</option>
+                </select>
+                <div class="t20-descanso-acoes">
+                    <button type="button" class="tormenta-btn" id="t20BtnDescansoCancelar">Cancelar</button>
+                    <button type="button" class="tormenta-btn tormenta-btn--primary" id="t20BtnDescansoConfirmar">Aplicar descanso</button>
+                </div>
+            </div>
+        </div>
+
         <div class="equipamentos-overlay t20-subir-nivel-overlay" id="modalSubirNivelTormenta" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="tituloModalSubirNivel">
             <div class="equipamentos-container t20-subir-nivel-modal">
                 <div class="equipamentos-header">
@@ -1829,7 +1860,7 @@
 </script>
 <script src="/games/tormenta/js/services/TormentaCampanhaService.js?v=20260707solic"></script>
 <script src="/games/tormenta/js/t20-ficha-campanha-solicitacao.js?v=20260710solic"></script>
-<script src="/games/tormenta/js/services/TormentaPersonagemService.js?v=20260729habilidadesOrigem"></script>
+<script src="/games/tormenta/js/services/TormentaPersonagemService.js?v=20261228descanso"></script>
 <script src="/games/tormenta/js/t20-ameaca-bloco.js?v=20260726ameaca2"></script>
 <script src="/games/tormenta/js/t20-regra-versao.js?v=20260707v13attr"></script>
 <script src="/games/tormenta/js/t20-atributos-geracao.js?v=20260707v13attr"></script>
@@ -1870,6 +1901,7 @@
 <script src="/games/tormenta/js/t20-duende-v13.js?v=20260704trocas"></script>
 <script src="/games/tormenta/js/t20-kit-inicial-v13.js?v=20260629"></script>
 <script src="/games/tormenta/js/t20-sync-ficha-arena.js?v=20260726defesa"></script>
+<script src="/games/tormenta/js/t20-descanso-ferimentos.js?v=20261228descanso"></script>
 <script src="/games/tormenta/js/t20-ficha-layout-compacto.js?v=20260710sync"></script>
 <script>
 (function () {
@@ -8385,6 +8417,8 @@
         atualizarModsAtributos();
         t20WritePairSlash('fichaPv', p.pv_atual, p.pv_max);
         t20WritePairSlash('fichaPm', p.pa_atual, p.pa_max);
+        window.__t20LastPersonagemPayload = p;
+        if (window.T20DescansoFerimentos) window.T20DescansoFerimentos.renderEstado(p);
         __t20CaBaseSemItens = p.ca != null && Number.isFinite(Number(p.ca)) ? Math.trunc(Number(p.ca)) : 10;
         q('f_desl').value = p.deslocamento || '';
         q('f_tam').value = p.tamanho || '';

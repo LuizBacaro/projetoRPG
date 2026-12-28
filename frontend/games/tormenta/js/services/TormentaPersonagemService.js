@@ -420,6 +420,35 @@ class TormentaPersonagemService {
         });
         return this._handleResponse(res, 'Erro ao encerrar concentração');
     }
+
+    async descansar(id, qualidade) {
+        const res = await fetch(this._url(`/${id}/descanso`), {
+            method: 'POST',
+            headers: this._headers(true),
+            body: JSON.stringify({ qualidade }),
+        });
+        return this._handleResponse(res, 'Erro ao aplicar descanso');
+    }
+
+    async testeSangramento(id, seed) {
+        const body = seed != null ? { seed } : {};
+        const res = await fetch(this._url(`/${id}/ferimentos/sangramento`), {
+            method: 'POST',
+            headers: this._headers(true),
+            body: JSON.stringify(body),
+        });
+        return this._handleResponse(res, 'Erro no teste de sangramento');
+    }
+
+    async estabilizar(id, seed) {
+        const body = seed != null ? { seed } : {};
+        const res = await fetch(this._url(`/${id}/ferimentos/estabilizar`), {
+            method: 'POST',
+            headers: this._headers(true),
+            body: JSON.stringify(body),
+        });
+        return this._handleResponse(res, 'Erro ao estabilizar');
+    }
 }
 
 window.TormentaPersonagemService = TormentaPersonagemService;
