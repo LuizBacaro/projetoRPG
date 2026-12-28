@@ -326,8 +326,11 @@ def _poder_ha_para_catalogo(row: Dict[str, Any]) -> Dict[str, Any]:
         "nome": nome,
         "fonte_catalogo": str(row.get("fonte_catalogo") or "herois_arton"),
         "categoria_v13": str(row.get("categoria_v13") or "geral").strip().lower(),
-        "secao": "Heróis de Arton",
-        "categoria": str(row.get("categoria_v13") or "Geral").replace("_", " ").title(),
+        "secao": str(row.get("secao") or "Heróis de Arton"),
+        "categoria": str(
+            row.get("categoria")
+            or str(row.get("categoria_v13") or "Geral").replace("_", " ").title()
+        ),
     }
     for opt in (
         "classe_exigida",
@@ -336,6 +339,7 @@ def _poder_ha_para_catalogo(row: Dict[str, Any]) -> Dict[str, Any]:
         "pagina_referencia",
         "prerequisitos",
         "custo_pm",
+        "distincao_slug",
     ):
         if row.get(opt) is not None:
             item[opt] = row[opt]
@@ -367,6 +371,16 @@ def lista_poderes_catalogo_v13(
             continue
         seen.add(slug)
         out.append(_poder_ha_para_catalogo(row))
+    from app.games.tormenta.rules.distincoes_t20 import (
+        listar_poderes_distincao_catalogo,
+    )
+
+    for row in listar_poderes_distincao_catalogo():
+        slug = str(row.get("slug") or "").strip().lower()
+        if not slug or slug in seen:
+            continue
+        seen.add(slug)
+        out.append(_poder_ha_para_catalogo(row))
     out.sort(key=lambda x: str(x["nome"]).lower())
     return out
 
@@ -385,6 +399,7 @@ def _haystack_talento_mb(r: Dict[str, Any]) -> str:
         "raca_exigida",
         "classe_exigida",
         "fonte_catalogo",
+        "distincao_slug",
     ):
         v = r.get(k)
         if v is not None and str(v).strip():
@@ -401,11 +416,13 @@ def filtrar_talentos_mb(
     suplemento: str | None = None,
     raca: str | None = None,
     classe_exigida: str | None = None,
+    distincao: str | None = None,
 ) -> Tuple[List[Dict[str, Any]], int]:
     rows = [dict(r) for r in lista_poderes_catalogo_v13(suplemento)]
     qn = (q or "").strip().lower()
     if qn:
         rows = [r for r in rows if qn in _haystack_talento_mb(r)]
+    dist_f = str(distincao or "").strip().lower()
     cat_f = str(categoria_v13 or "").strip().lower()
     if cat_f:
         if cat_f == "geral":
@@ -416,8 +433,29 @@ def filtrar_talentos_mb(
                 for r in rows
                 if str(r.get("categoria_v13") or "").strip().lower() in _gerais
             ]
+        elif cat_f == "classe":
+            # HA-5d: poder de distinção pode substituir poder de classe.
+            rows = [
+                r
+                for r in rows
+                if str(r.get("categoria_v13") or "") == "classe"
+                or (
+                    str(r.get("categoria_v13") or "") == "distincao"
+                    and (
+                        not dist_f
+                        or str(r.get("distincao_slug") or "").strip().lower() == dist_f
+                    )
+                )
+            ]
         else:
             rows = [r for r in rows if str(r.get("categoria_v13") or "") == cat_f]
+    if dist_f:
+        rows = [
+            r
+            for r in rows
+            if str(r.get("categoria_v13") or "") != "distincao"
+            or str(r.get("distincao_slug") or "").strip().lower() == dist_f
+        ]
     raca_f = str(raca or "").strip().lower()
     if raca_f:
         rows = [

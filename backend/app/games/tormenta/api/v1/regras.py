@@ -802,6 +802,15 @@ def listar_catalogo_talentos(
         max_length=40,
         description="Filtrar poderes pela classe exigida (ex.: treinador, guerreiro).",
     ),
+    distincao: Optional[str] = Query(
+        None,
+        max_length=80,
+        description=(
+            "Filtrar poderes de Distinção HA pelo slug "
+            "(ex.: cavaleiro_do_corvo). Com categoria classe, "
+            "inclui esses poderes como opção de poder de classe."
+        ),
+    ),
     skip: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=200),
     response: Response = None,
@@ -815,6 +824,7 @@ def listar_catalogo_talentos(
         suplemento=suplemento,
         raca=raca,
         classe_exigida=classe_exigida,
+        distincao=distincao,
     )
     if response is not None:
         response.headers["X-Total-Count"] = str(total)

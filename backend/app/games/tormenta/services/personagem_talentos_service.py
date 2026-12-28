@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.games.tormenta.models.personagem import TormentaPersonagem
 from app.games.tormenta.models.talento import TormentaTalento, TormentaTalentoPersonagem
+from app.games.tormenta.rules.distincoes_t20 import validar_vinculo_poder_distincao
 from app.games.tormenta.rules.poderes_catalogo_v13_t20 import metadados_poder_por_nome
 from app.games.tormenta.rules.poderes_ficha_v13_t20 import (
     AUTO_PODER_NOTA_PREFIX,
@@ -134,6 +135,7 @@ class TormentaPersonagemTalentosService:
     ) -> None:
         fj = personagem.ficha_json if isinstance(personagem.ficha_json, dict) else {}
         validar_vinculo_poder_ha(nome_poder, fj)
+        validar_vinculo_poder_distincao(nome_poder, fj)
 
     @staticmethod
     def preview_validar_pre_requisitos(body: Dict[str, Any]) -> Dict[str, Any]:
@@ -154,6 +156,7 @@ class TormentaPersonagemTalentosService:
         nome = str(body.get("nome_poder") or "").strip()
         try:
             validar_vinculo_poder_ha(nome, fj)
+            validar_vinculo_poder_distincao(nome, fj)
         except DadosInvalidos as exc:
             msg = str(getattr(exc, "message", None) or exc)
             return {

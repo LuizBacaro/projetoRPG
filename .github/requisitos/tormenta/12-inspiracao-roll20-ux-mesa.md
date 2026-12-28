@@ -33,9 +33,9 @@ Objetivo: mesa mais fluida (menos digitação manual, mais regras aplicadas na U
 | PV automático por classe/CON | **Feito** — cálculo local na ficha (`t20-progressao-pv.js`) |
 | PM multiclasse | **Feito** — `multiclasse_v13` + preview API |
 | Arena combate | **Parcial** — iniciativa, ataque, dano, condições MB, concentração |
-| Drag-and-drop compendium → ficha | **Não feito** |
-| Handouts / revelar para jogadores | **Não feito** |
-| Sincronização ficha ↔ arena tempo real | **Parcial** (D&D 3.5 `BroadcastChannel`; Tormenta limitado) |
+| Drag-and-drop compendium → ficha | **Feito** (equip, poder, magia, consumível) |
+| Handouts / revelar para jogadores | **Feito** |
+| Sincronização ficha ↔ arena tempo real | **Feito** (`BroadcastChannel` Tormenta) |
 | Mapa / tokens / iluminação | **Fora de escopo** neste RF |
 
 ## Princípios de implementação
@@ -106,12 +106,16 @@ Objetivo: mesa mais fluida (menos digitação manual, mais regras aplicadas na U
 | Item | Estado |
 |------|--------|
 | RF-T12a breakdown | **Feito** | PV, CA, perícias (Σ) e ataques (`t20-breakdown-ficha.js`) |
-| RF-T12b DnD compendium | **Não feito** |
+| RF-T12b DnD compendium | **Feito** | Equipamento, poder/talento, magia (grimório), consumível; duplo clique; `t20-compendium-dnd.js` |
 | RF-T12c Rolagem contextual | **Feito** (ficha) | Perícias, planilha/arma, iniciativa; log `#fichaUltimaRolagem`; arena já tinha modais |
-| RF-T12d Condições → rolagens | **Parcial** | Motor ataque/CA; arena Tormenta |
-| RF-T12e NPC compacto | **Não feito** |
-| RF-T12f Handouts | **Não feito** |
-| RF-T12h Sync ficha↔arena | **Não feito** (Tormenta) |
+| RF-T12d Condições → rolagens | **Feito** (arena) | Atq/CA; perícias; Reflexos (SR); iniciativa; breakdown na UI |
+| RF-T12e NPC compacto | **Feito** | Ataques inline; ini clicável; PM oculto se 0; preset 🎲 |
+| RF-T12j Log de mesa | **Feito** (arena) | Painel lateral; ataque/dano/perícia/ini/SR/PV/turno/condição |
+| RF-T12f Handouts | **Feito** | API `tormenta_handouts`; mestre CRUD; jogador lê em Campanhas + arena |
+| RF-T12h Sync ficha↔arena | **Feito** | `BroadcastChannel` `tormenta-t20-sync`; PV/PM/condições arena→ficha e ficha→arena |
+| RF-T12i Layout compacto | **Feito** | Toggle «Vista compacta» + `localStorage`; oculta equipamento, grimório, retrato, etc. |
+| RF-T12k Convite campanha | **Feito** | Token em `tormenta_campanhas`; link `dashboard.html?convite=`; entrada automática |
+| RF-T12g Import bestiário → arena | **Feito** | `bestiario_v13.json` (~81) + `bestiario_dda_v11.json` (~56 Cap.4 DdA); merge em `catalogo_t20`; filtros tipo/grupo/ND; modal lista completa; import → `ameaca` |
 | RF-T12l Mapa VTT | **Fora de escopo** |
 
 ## Gap código / dependências

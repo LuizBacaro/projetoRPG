@@ -127,14 +127,14 @@ Documento canónico: **[.cursor/requisitos/tormenta/12-inspiracao-roll20-ux-mesa
 
 | ID | Requisito | Prioridade | Notas |
 |----|-----------|------------|-------|
-| RF-T12a | Breakdown PV/CA/perícias/ataques na ficha | **P0** | PV parcialmente feito |
-| RF-T12b | Drag-and-drop catálogo → ficha | **P0** | Poderes, equipamento, grimório |
-| RF-T12c | Rolagem contextual (perícia/ataque) | **P0** | API existe; UX incompleta |
-| RF-T12d | Condições → rolagens arena | **P1** | Alinha RF-T05c |
-| RF-T12e | Ficha NPC compacta na arena | **P1** | |
-| RF-T12f | Handouts (mestre revela para jogadores) | **P1** | |
-| RF-T12g–k | Monstro→NPC, sync ficha↔arena, layout compacto, log, convite | **P2** | |
-| RF-T12l | Mapa VTT / tokens / fog | **P3** | Escopo separado |
+| RF-T12a | Breakdown PV/CA/perícias/ataques na ficha | **P0** | **Feito** |
+| RF-T12b | Drag-and-drop catálogo → ficha | **P0** | **Feito** |
+| RF-T12c | Rolagem contextual (perícia/ataque) | **P0** | **Feito** |
+| RF-T12d | Condições → rolagens arena | **P1** | **Feito** — ataque/CA, perícias, Reflexos |
+| RF-T12e | Ficha NPC compacta na arena | **P1** | **Feito** — ataques inline e preset 🎲 |
+| RF-T12f | Handouts (mestre revela para jogadores) | **P1** | **Feito** |
+| RF-T12g–k | Monstro→NPC, sync ficha↔arena, layout compacto, log, convite | **P2** | **Feito** |
+| RF-T12l | Mapa VTT / tokens / fog | **P3** | Fora de escopo |
 
 ### Ameaça (NPC / monstro — bloco estilo livro)
 

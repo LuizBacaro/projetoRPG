@@ -267,6 +267,7 @@ class TormentaRegrasService {
         if (params.suplemento) q.set('suplemento', String(params.suplemento).trim());
         if (params.raca) q.set('raca', String(params.raca).trim());
         if (params.classe_exigida) q.set('classe_exigida', String(params.classe_exigida).trim());
+        if (params.distincao) q.set('distincao', String(params.distincao).trim());
         if (params.skip != null) q.set('skip', String(params.skip));
         if (params.limit != null) q.set('limit', String(params.limit));
         const qs = q.toString();

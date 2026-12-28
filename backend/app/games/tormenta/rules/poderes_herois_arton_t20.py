@@ -223,8 +223,19 @@ def poderes_disponiveis_ficha(ficha_json: Optional[dict]) -> List[Dict[str, Any]
     """
     if game_suplemento_de_ficha(ficha_json) != SUPLEMENTO_HEROIS_ARTON:
         return []
-    return [
+    out = [
         dict(row)
         for row in lista_poderes_herois_arton()
         if _poder_elegivel_ficha(row, ficha_json)
     ]
+    from app.games.tormenta.rules.distincoes_t20 import (
+        poderes_distincao_disponiveis_ficha,
+    )
+
+    seen = {str(r.get("slug") or "") for r in out}
+    for row in poderes_distincao_disponiveis_ficha(ficha_json):
+        slug = str(row.get("slug") or "")
+        if slug and slug not in seen:
+            seen.add(slug)
+            out.append(row)
+    return out

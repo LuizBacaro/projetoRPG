@@ -443,6 +443,11 @@ class TormentaCatalogoItem(BaseModel):
         max_length=40,
         description="Classe exigida para poderes de classe/treinador (suplemento HA).",
     )
+    distincao_slug: Optional[str] = Field(
+        default=None,
+        max_length=80,
+        description="Slug da distinção HA quando o poder pertence a uma Distinção.",
+    )
     categoria: Optional[str] = Field(
         default=None,
         max_length=80,
