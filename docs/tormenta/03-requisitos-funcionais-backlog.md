@@ -119,7 +119,7 @@ Rastreio transversal da Edição Jogo do Ano. Detalhe por domínio: `.cursor/req
 
 | ID | Requisito | Prioridade | Notas |
 |----|-----------|------------|-------|
-| RF-DOC-v13 | Atualizar `_meta.fonte` e secções **Gap código** desatualizadas (ex.: `09-origens-divindades-tormenta.md`) | **P2** | Refletir wizard 8 passos e itens já feitos |
+| RF-DOC-v13 | Atualizar `_meta.fonte` e secções **Gap código** desatualizadas (ex.: `09-origens-divindades-tormenta.md`) | **Feito** | Gap 01/05/09 alinhados ao código v1.3 já entregue |
 
 ### UX mesa (benchmark Roll20)
 

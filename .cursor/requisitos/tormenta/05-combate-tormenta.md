@@ -32,7 +32,7 @@ Rodadas, iniciativa, turnos, ataques, dano/cura PV, condições e testes de resi
 | RF-T05b | Rolagem ataque/dano (MVP) | P0 |
 | RF-T05c | Modificadores automáticos de condições (ataque/CA) | P1 |
 | RF-T05d | Lista condições alinhada p.394 v1.3 | P1 |
-| RF-T05e | Regras PV ≤ 0 / estabilização / morte | P2 |
+| RF-T05e | Regras PV ≤ 0 / estabilização / morte | **Feito** |
 | RF-T05f | Economia de ações, surpresa, ataque de oportunidade | P3 |
 | RF-T05g | Parceiros (animais/montarias) p.260+ | P3 |
 
@@ -44,7 +44,7 @@ Rodadas, iniciativa, turnos, ataques, dano/cura PV, condições e testes de resi
 | Modificadores condições (parcial) | **Feito** |
 | Concentração + resistência magia | **Feito** |
 | Condições vs lista p.394 v1.3 | **Feito** | Catálogo + motor ataque/CA; modal arena v1.3 |
-| Morte / 0 PV | **Feito** | PV negativo, sangramento, estabilizar, limiar de morte |
+| Morte / 0 PV | **Feito** | RF-T05e — PV negativo, sangramento, estabilizar, limiar de morte |
 | Economia de ações completa | **Não feito** |
 
 ## Gap código

@@ -292,11 +292,22 @@
             }
 
             if (aplicar) {
-                const parPv = lerPar('fichaPv');
-                const novoMaxPv = prev.pv_max;
-                const estavaCheio = parPv.atual >= parPv.max;
-                const novoAtual = estavaCheio ? novoMaxPv : Math.min(parPv.atual, novoMaxPv);
-                escreverPar('fichaPv', novoAtual, novoMaxPv);
+                const dlg = document.getElementById('t20EditarFichaDialog');
+                const editando = !!(dlg && dlg.open);
+                const salvo = window.__t20LastPersonagemPayload;
+                if (!editando && salvo && salvo.pv_max != null) {
+                    escreverPar(
+                        'fichaPv',
+                        salvo.pv_atual != null ? salvo.pv_atual : lerPar('fichaPv').atual,
+                        salvo.pv_max
+                    );
+                } else {
+                    const parPv = lerPar('fichaPv');
+                    const novoMaxPv = prev.pv_max;
+                    const estavaCheio = parPv.atual >= parPv.max;
+                    const novoAtual = estavaCheio ? novoMaxPv : Math.min(parPv.atual, novoMaxPv);
+                    escreverPar('fichaPv', novoAtual, novoMaxPv);
+                }
                 if (!isV13() && prev.pm_max != null) {
                     const parPm = lerPar('fichaPm');
                     escreverPar('fichaPm', Math.min(parPm.atual, prev.pm_max), prev.pm_max);

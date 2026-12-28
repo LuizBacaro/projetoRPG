@@ -621,12 +621,12 @@ Impacto: dados auxiliares para geração de personagem; `ficha_json.tabelas_pers
 
 | ID | Requisito | Prioridade |
 |----|-----------|------------|
-| RF-HA05a | Modelo `distincao` em `ficha_json`: slug + admissão + poderes adquiridos | P2 |
-| RF-HA05b | Catálogo de 36 distinções com admissão, pré-requisitos e árvore de poderes | P2 |
-| RF-HA05c | UI de distinção na ficha: seção separada do wizard de criação | P2 |
+| RF-HA05a | Modelo `distincao` em `ficha_json`: slug + admissão + poderes adquiridos | **Feito** |
+| RF-HA05b | Catálogo de 36 distinções com admissão, pré-requisitos e árvore de poderes | **Parcial** | 36 distinções + admissão; árvores de poderes só onde já nomeadas no plano (ex.: Cavaleiro do Corvo) |
+| RF-HA05c | UI de distinção na ficha: seção separada do wizard de criação | **Feito** |
 | RF-HA05d | Poderes de distinção disponíveis na seleção de poder de classe | P2 |
-| RF-HA05e | Validação de pré-requisito de raça (ex.: Aeronauta = goblin) | P2 |
-| RF-HA05f | Flag `admissao_concluida` controlado pelo mestre | P3 |
+| RF-HA05e | Validação de pré-requisito de raça (ex.: Aeronauta = goblin) | **Feito** |
+| RF-HA05f | Flag `admissao_concluida` controlado pelo mestre | **Parcial** | Checkbox na ficha; restrição só-mestre ainda P3 |
 
 ---
 

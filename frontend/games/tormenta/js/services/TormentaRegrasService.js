@@ -131,6 +131,23 @@ class TormentaRegrasService {
         return this._handleJson(res, 'Erro ao carregar origens v1.3');
     }
 
+    async obterDistincoes(opts = {}) {
+        let url = window.getApiUrl('/tormenta/regras/distincoes');
+        url = this._appendQuery(url, 'pre_requisito_raca', opts.preRequisitoRaca);
+        const res = await fetch(url, { headers: this._headers() });
+        return this._handleJson(res, 'Erro ao carregar distinções');
+    }
+
+    async obterDistincaoPoderes(slug) {
+        const res = await fetch(
+            window.getApiUrl(
+                `/tormenta/regras/distincoes/${encodeURIComponent(slug)}/poderes`
+            ),
+            { headers: this._headers() }
+        );
+        return this._handleJson(res, 'Erro ao carregar poderes da distinção');
+    }
+
     async agregarEfeitosFicha(body) {
         const res = await fetch(window.getApiUrl('/tormenta/regras/efeitos/agregar'), {
             method: 'POST',
