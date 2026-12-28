@@ -61,6 +61,11 @@ from app.games.tormenta.rules.devocao_divindade_t20 import (
 from app.games.tormenta.rules.dinheiro_inicial_v13_t20 import (
     preview_dinheiro_inicial_v13,
 )
+from app.games.tormenta.rules.distincoes_t20 import (
+    listar_distincoes,
+    obter_distincao,
+    poderes_de_distincao,
+)
 from app.games.tormenta.rules.duende_t20 import (
     calcular_duende,
     lista_presentes_duende,
@@ -407,6 +412,38 @@ def obter_regras_origens(
         TormentaOrigemV13Item(**row) for row in lista_origens_com_suplemento(suplemento)
     ]
     return TormentaRegrasOrigensResponse(regra_versao=rv, origens=rows)
+
+
+@router.get(
+    "/distincoes",
+    summary="Distinções Heróis de Arton (HA-5)",
+)
+def obter_regras_distincoes(
+    pre_requisito_raca: Optional[str] = Query(
+        None,
+        description="Filtra distinções exigindo esta raça; inclui também as sem restrição racial.",
+    ),
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    return {"distincoes": listar_distincoes(pre_requisito_raca=pre_requisito_raca)}
+
+
+@router.get(
+    "/distincoes/{slug}/poderes",
+    summary="Poderes de uma distinção Heróis de Arton (HA-5)",
+)
+def obter_regras_distincao_poderes(
+    slug: str,
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    item = obter_distincao(slug)
+    if not item:
+        raise HTTPException(status_code=404, detail="Distinção não encontrada")
+    return {
+        "slug": item["slug"],
+        "nome": item["nome"],
+        "poderes": poderes_de_distincao(slug),
+    }
 
 
 @router.post(

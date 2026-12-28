@@ -1,0 +1,351 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf — Distinções p.102–213",
+    "nota": "Metadados e remissão de página. Árvores de poderes completas ficam no livro; o JSON traz só o necessário para admissão, pré-requisito e ficha.",
+    "total": 36
+  },
+  "distincoes": [
+    {
+      "slug": "aeronauta_goblin",
+      "nome": "Aeronauta Goblin",
+      "pagina": 106,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ser goblin; construir uma máquina voadora",
+      "pre_requisitos": {
+        "raca": "goblin"
+      },
+      "poderes": []
+    },
+    {
+      "slug": "algoz_da_tormenta",
+      "nome": "Algoz da Tormenta",
+      "pagina": 109,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Combater lefeu; entrar em organização de caçadores",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "amazona",
+      "nome": "Amazona",
+      "pagina": 112,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Pertencer a nação amazona ou exílio de convivência",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "armadilheiro_mestre",
+      "nome": "Armadilheiro Mestre",
+      "pagina": 115,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Treinar com mestre armadilheiro",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "arqueiro_de_lenorienn",
+      "nome": "Arqueiro de Lenórienn",
+      "pagina": 118,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ser aceito por arqueiros élficos de Lenórienn",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "bruxo_da_tormenta",
+      "nome": "Bruxo da Tormenta",
+      "pagina": 121,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Frequentar instituição que estuda a Tormenta",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "cacador_de_cabecas",
+      "nome": "Caçador de Cabeças",
+      "pagina": 124,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Completar contratos de recompensa",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "cacador_de_dragoes",
+      "nome": "Caçador de Dragões",
+      "pagina": 127,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Aprendizado com mestre caçador de dragões",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "campeao_de_dojo",
+      "nome": "Campeão de Dojo",
+      "pagina": 130,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Treinar em dojo específico; torneio",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "capitao_do_conclave_pirata",
+      "nome": "Capitão do Conclave Pirata",
+      "pagina": 133,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ter um navio e tripulação; entrar no Conclave Pirata",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "carteador",
+      "nome": "Carteador",
+      "pagina": 136,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Dominar jogo de cartas",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "cavaleiro_do_corvo",
+      "nome": "Cavaleiro do Corvo",
+      "pagina": 139,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Encontrar o Ninho do Corvo; jurar a ordem",
+      "pre_requisitos": {},
+      "poderes": [
+        {
+          "slug": "lingua_dos_corvos",
+          "nome": "Língua dos Corvos",
+          "pm": 0
+        },
+        {
+          "slug": "assassinato_silencioso",
+          "nome": "Assassinato Silencioso",
+          "pm": 2
+        }
+      ],
+      "campo_extra_ficha": "nome_anterior"
+    },
+    {
+      "slug": "cavaleiro_feerico",
+      "nome": "Cavaleiro Feérico",
+      "pagina": 142,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ser aceito por Allihanna ou Rainha das Fadas",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "chapeu_preto",
+      "nome": "Chapéu-Preto",
+      "pagina": 145,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Concluir contrato de assassinato; ser aceito por organização",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "cobaia_dos_medicos_monstros",
+      "nome": "Cobaia dos Médicos Monstros",
+      "pagina": 148,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Pagar ao Grêmio; passar por operação cirúrgica",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "dracomante_real",
+      "nome": "Dracomante Real",
+      "pagina": 151,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ter encontro com dragão; obter direito de domesticação",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "drogadora",
+      "nome": "Drogadora",
+      "pagina": 154,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Aprender com mestre; misturar substâncias",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "engenhoqueiro_goblin",
+      "nome": "Engenhoqueiro Goblin",
+      "pagina": 157,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ser goblin; aprender engenhocas",
+      "pre_requisitos": {
+        "raca": "goblin"
+      },
+      "poderes": []
+    },
+    {
+      "slug": "escapista_magnifico",
+      "nome": "Escapista Magnífico",
+      "pagina": 160,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ser preso e escapar repetidamente",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "gigante_furioso",
+      "nome": "Gigante Furioso",
+      "pagina": 163,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ter sangue de gigante ou ser de tamanho Grande",
+      "pre_requisitos": {
+        "tamanho": "grande"
+      },
+      "poderes": []
+    },
+    {
+      "slug": "ginete_de_namalkah",
+      "nome": "Ginete de Namalkah",
+      "pagina": 166,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Pertencer ao povo de Namalkah; receber montaria",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "guerreiro_magico",
+      "nome": "Guerreiro Mágico",
+      "pagina": 169,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Aprender magia e combate físico",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "infiltrador_de_wynlla",
+      "nome": "Infiltrador de Wynlla",
+      "pagina": 172,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ser recrutado pela espionagem de Wynlla",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "mago_da_ordem_do_vazio",
+      "nome": "Mago da Ordem do Vazio",
+      "pagina": 175,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Entrar na Ordem do Vazio",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "mago_de_batalha_de_wynlla",
+      "nome": "Mago de Batalha de Wynlla",
+      "pagina": 178,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Treinar com o Exército de Wynlla",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "medico_de_salistick",
+      "nome": "Médico de Salistick",
+      "pagina": 181,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Estudar em Salistick; passar nos exames",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "mestre_bebado",
+      "nome": "Mestre Bêbado",
+      "pagina": 184,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Aprender com mestre o estilo bêbado",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "mestre_cozinheiro",
+      "nome": "Mestre Cozinheiro",
+      "pagina": 187,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Treinar com chef; preparar prato exigido",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "mestre_dos_desejos",
+      "nome": "Mestre dos Desejos",
+      "pagina": 190,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Admissão ligada a Qareen ou equivalente",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "mestre_mahou_jutsu",
+      "nome": "Mestre Mahou-Jutsu",
+      "pagina": 193,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Aprender o estilo de Moreania",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "mosqueteiro_de_rishantor",
+      "nome": "Mosqueteiro de Rishantor",
+      "pagina": 196,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Servir em Rishantor; ser aceito no corpo",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "mutagenista",
+      "nome": "Mutagenista",
+      "pagina": 199,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Realizar experimentos de alquimia no próprio corpo",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "pistoleiro_de_smokestone",
+      "nome": "Pistoleiro de Smokestone",
+      "pagina": 202,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ser de Smokestone ou aprender lá",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "professor_de_magia",
+      "nome": "Professor de Magia",
+      "pagina": 205,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ensinar magia; criar escola",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "senador",
+      "nome": "Senador",
+      "pagina": 208,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Ser eleito ou nomeado senador",
+      "pre_requisitos": {},
+      "poderes": []
+    },
+    {
+      "slug": "vigarista",
+      "nome": "Vigarista",
+      "pagina": 211,
+      "fonte_catalogo": "herois_arton",
+      "admissao_resumo": "Enganar alvos de alto escalão; ser aceito em guilda",
+      "pre_requisitos": {},
+      "poderes": []
+    }
+  ]
+}
