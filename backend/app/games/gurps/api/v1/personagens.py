@@ -15,6 +15,7 @@ from app.games.gurps.catalogs.equipamentos_lite import (
 )
 from app.games.gurps.catalogs.fantasy_catalog import carregar_catalogo_fantasy
 from app.games.gurps.catalogs.lite_catalog import carregar_catalogo_lite_ficha
+from app.games.gurps.catalogs.magias_catalog import carregar_catalogo_magias
 from app.games.gurps.schemas.personagem import (
     GurpsBestiarioImportRequest,
     GurpsFantasyImportRequest,
@@ -83,6 +84,14 @@ def catalogo_lite_ficha(
 ):
     """Perícias, vantagens e desvantagens (curadoria Lite) + meta de custos em pontos (Basic Set) para a ficha."""
     return carregar_catalogo_lite_ficha(db)
+
+
+@router.get("/catalogo/magias")
+def catalogo_magias(
+    _: Usuario = Depends(get_usuario_atual),
+):
+    """Grimório mecânico da lista de mágicas do Basic Set (custo, classe, pré-requisitos)."""
+    return carregar_catalogo_magias()
 
 
 @router.get("/catalogo/equipamentos")

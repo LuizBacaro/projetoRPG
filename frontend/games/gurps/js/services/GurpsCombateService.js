@@ -90,6 +90,15 @@ class GurpsCombateService {
         return this._handleResponse(res, 'Erro ao definir manobra');
     }
 
+    async conjurar(payload) {
+        const res = await fetch(this._url('/conjurar'), {
+            method: 'POST',
+            headers: this._headers(true),
+            body: JSON.stringify(payload || {}),
+        });
+        return this._handleResponse(res, 'Erro ao conjurar');
+    }
+
     async aplicarEsforco(payload) {
         const res = await fetch(this._url('/esforco'), {
             method: 'POST',

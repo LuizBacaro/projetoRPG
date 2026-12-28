@@ -7,6 +7,7 @@ from app.core.dependencies import get_gurps_combate_service
 from app.games.gurps.schemas.combate import (
     GurpsAjustePvRequest,
     GurpsAtaqueRequest,
+    GurpsConjurarRequest,
     GurpsDefinirManobraRequest,
     GurpsDefinirPosturaRequest,
     GurpsEsforcoRequest,
@@ -121,6 +122,22 @@ def ajustar_pv(
 ):
     try:
         return service.ajustar_pv_alvo(body.alvo_id, body.delta_pv)
+    except ArenaBaseException as e:
+        raise HTTPException(status_code=e.status_code, detail=e.message)
+
+
+@router.post("/conjurar")
+def conjurar(
+    body: GurpsConjurarRequest,
+    service: GurpsCombateService = Depends(get_gurps_combate_service),
+    _: object = Depends(get_usuario_atual),
+):
+    try:
+        return service.conjurar_magia(
+            nome_magia=body.nome_magia,
+            custo_pf=body.custo_pf,
+            dados=body.dados,
+        )
     except ArenaBaseException as e:
         raise HTTPException(status_code=e.status_code, detail=e.message)
 

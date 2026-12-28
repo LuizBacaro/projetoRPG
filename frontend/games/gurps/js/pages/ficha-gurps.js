@@ -384,6 +384,46 @@
         } catch (e) {
             console.warn('Catálogo Lite', e);
         }
+        try {
+            const grimorio = await svc.catalogoMagias();
+            window.__gurpsGrimorio = grimorio;
+            const dl = el('#dlGurpsMagias');
+            if (dl) {
+                dl.innerHTML = '';
+                (grimorio.itens || []).forEach((item) => {
+                    const o = document.createElement('option');
+                    o.value = item.nome;
+                    dl.appendChild(o);
+                });
+            }
+        } catch (e) {
+            console.warn('Grimório', e);
+        }
+    }
+
+    function itemGrimorio(nome) {
+        const itens = (window.__gurpsGrimorio && window.__gurpsGrimorio.itens) || [];
+        const alvo = String(nome || '').trim().toLowerCase();
+        return itens.find((x) => String(x.nome || '').trim().toLowerCase() === alvo) || null;
+    }
+
+    function atualizarHintMagia(row) {
+        const hint = el('#fg_mag_prereq_hint');
+        if (!hint || !row) return;
+        const item = itemGrimorio(row.querySelector('.fg-mag-nome')?.value);
+        if (!item) {
+            hint.hidden = true;
+            hint.textContent = '';
+            return;
+        }
+        const partes = [
+            item.escola,
+            item.classe,
+            item.custo_texto ? `custo ${item.custo_texto}` : '',
+            item.pre_requisitos ? `pré-requisitos: ${item.pre_requisitos}` : 'sem pré-requisito',
+        ].filter(Boolean);
+        hint.hidden = false;
+        hint.textContent = `${item.nome}: ${partes.join(' · ')}`;
     }
 
     function atualizarHintPrereqVant(row, item) {
@@ -1874,7 +1914,7 @@
         const tr = document.createElement('tr');
         tr.className = 'fg-row-mag';
         tr.innerHTML =
-            '<td><input class="fg-mag-nome" type="text" placeholder="Magia" /></td>' +
+            '<td><input class="fg-mag-nome" type="text" placeholder="Magia" list="dlGurpsMagias" autocomplete="off" /></td>' +
             '<td><input class="fg-mag-nh" type="number" value="12" /></td>' +
             '<td><input class="fg-mag-custo" type="number" value="1" /></td>' +
             '<td><button type="button" class="ficha-btn ficha-btn--icon ficha-btn--ghost" aria-label="Remover">✕</button></td>';
@@ -1883,11 +1923,21 @@
             tr.querySelector('.fg-mag-nh').value = dados.nh != null ? dados.nh : 12;
             tr.querySelector('.fg-mag-custo').value = dados.custo != null ? dados.custo : 1;
         }
+        const aplicarCatalogo = () => {
+            const item = itemGrimorio(tr.querySelector('.fg-mag-nome')?.value);
+            if (item && item.custo_pf != null && !dados) {
+                tr.querySelector('.fg-mag-custo').value = item.custo_pf;
+            }
+            atualizarHintMagia(tr);
+        };
+        tr.querySelector('.fg-mag-nome').addEventListener('change', aplicarCatalogo);
+        tr.querySelector('.fg-mag-nome').addEventListener('focus', () => atualizarHintMagia(tr));
         tr.querySelector('button').addEventListener('click', () => {
             tr.remove();
             atualizarResumoPontosListas();
         });
         tr.querySelector('.fg-mag-custo').addEventListener('input', atualizarResumoPontosListas);
+        if (dados) atualizarHintMagia(tr);
         tb.appendChild(tr);
         atualizarResumoPontosListas();
     }

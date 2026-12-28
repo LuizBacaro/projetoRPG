@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/games/dnd35/css/layout.css" />
     <link rel="stylesheet" href="/games/dnd35/css/dashboard.css?v=22" />
     <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20260724m" />
-    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261228g17" />
+    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261228g18" />
 </head>
 <body class="ficha-gurps-body">
 
@@ -255,10 +255,11 @@
                 <section class="ficha-block" data-modulo="magia" hidden>
                     <h2 class="ficha-block-title">Magias</h2>
                     <div class="ficha-block-body ficha-block-body--scroll-x">
-                        <p class="ficha-hint">Nome, NH e custo em pontos. A mesa usa o livro de magia da campanha.</p>
+                        <p class="ficha-hint">Escolha a magia no grimório. Sem Aptidão Mágica a ficha não grava a lista. Custo em PF; NH é o da perícia da magia.</p>
+                        <p class="ficha-hint" id="fg_mag_prereq_hint" hidden></p>
                         <table class="ficha-skills-table">
                             <thead>
-                                <tr><th>Magia</th><th>NH</th><th>Custo</th><th></th></tr>
+                                <tr><th>Magia</th><th>NH</th><th>Custo PF</th><th></th></tr>
                             </thead>
                             <tbody id="fg_mag_wrap"></tbody>
                         </table>
@@ -370,6 +371,7 @@
 <datalist id="dlGurpsLitePericias"></datalist>
 <datalist id="dlGurpsLiteVantagens"></datalist>
 <datalist id="dlGurpsLiteDesvantagens"></datalist>
+<datalist id="dlGurpsMagias"></datalist>
 
 <script src="/js/shared/render-api-origin-boot.js?v=2"></script>
 <script src="/games/dnd35/js/config/api-url-global.js?v=2"></script>
@@ -380,8 +382,8 @@
 </script>
 <script src="../js/services/GurpsCampanhaService.js?v=20260707solic"></script>
 <script src="../js/gurps-ficha-campanha-solicitacao.js?v=20260707solic"></script>
-<script src="../js/services/GurpsPersonagemService.js"></script>
+<script src="../js/services/GurpsPersonagemService.js?v=20261228g18"></script>
 <script src="../js/gurps-ficha-modulos.js?v=20261228g16"></script>
-<script src="../js/pages/ficha-gurps.js?v=20261228g16"></script>
+<script src="../js/pages/ficha-gurps.js?v=20261228g18"></script>
 </body>
 </html>

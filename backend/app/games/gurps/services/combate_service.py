@@ -3,6 +3,7 @@
 import re
 from typing import Any, Dict, List, Optional
 
+from app.games.gurps.catalogs.magias_catalog import obter_magia_por_nome
 from app.games.gurps.core.rolagem import (
     avaliar_teste_3d6,
     parse_expressao_dano,
@@ -10,8 +11,18 @@ from app.games.gurps.core.rolagem import (
 )
 from app.games.gurps.models.combate import GurpsCombate
 from app.games.gurps.ports import (
+    GurpsCampanhaRepositoryProtocol,
     GurpsCombateRepositoryProtocol,
     GurpsPersonagemRepositoryProtocol,
+)
+from app.games.gurps.rules.magia import (
+    custo_apos_resultado,
+    custo_energia_efetivo,
+    mana_impede_conjuracao,
+    mana_permite_leigo,
+    modificador_mana,
+    nivel_aptidao_magica,
+    normalizar_nome_magia,
 )
 from app.games.gurps.schemas.personagem import GurpsPersonagemResponse
 from app.repositories.base import commit_with_rollback
@@ -27,9 +38,11 @@ class GurpsCombateService:
         self,
         combate_repo: GurpsCombateRepositoryProtocol,
         personagem_repo: GurpsPersonagemRepositoryProtocol,
+        campanha_repo: GurpsCampanhaRepositoryProtocol | None = None,
     ):
         self.combate_repo = combate_repo
         self.personagem_repo = personagem_repo
+        self.campanha_repo = campanha_repo
         self._manobra_default = "fazer_nada"
         self._postura_default = "em_pe"
         self._bonus_esquiva_defesa_total = 2
@@ -556,4 +569,157 @@ class GurpsCombateService:
             "fadiga_antes": fadiga_antes,
             "fadiga_depois": fadiga_depois,
             "fadiga_max": int(personagem.fadiga_valor or fadiga_antes),
+        }
+
+    def _mana_da_campanha(self, personagem: Any) -> str:
+        campanha_id = getattr(personagem, "campanha_id", None)
+        if not campanha_id or self.campanha_repo is None:
+            return ""
+        campanha = self.campanha_repo.obter_por_id(int(campanha_id))
+        if campanha is None:
+            return ""
+        return str(getattr(campanha, "mana_nivel", "") or "")
+
+    def _magia_na_ficha(
+        self, personagem: Any, nome_magia: str
+    ) -> dict[str, Any] | None:
+        extras = (
+            personagem.extras_json if isinstance(personagem.extras_json, dict) else {}
+        )
+        alvo = normalizar_nome_magia(nome_magia)
+        for item in extras.get("magias") or []:
+            if not isinstance(item, dict):
+                continue
+            if normalizar_nome_magia(item.get("nome")) == alvo:
+                return item
+        return None
+
+    def conjurar_magia(
+        self,
+        *,
+        nome_magia: str,
+        custo_pf: int | None = None,
+        dados: Optional[List[int]] = None,
+    ) -> Dict[str, Any]:
+        combate = self.obter_combate_ativo()
+        if not combate:
+            raise CombateNotFoundError("Nenhum combate GURPS ativo")
+        ativo_id = combate.obter_personagem_ativo_id()
+        if ativo_id is None:
+            raise CombateNotFoundError("Combate sem personagem ativo")
+        personagem = self.personagem_repo.get_by_id(ativo_id)
+        if personagem is None:
+            raise ArenaBaseException("Personagem ativo não encontrado", status_code=404)
+        if not personagem.esta_consciente():
+            raise ArenaBaseException(
+                "Personagem inconsciente não pode conjurar", status_code=422
+            )
+        condicao_ativa = (combate.condicoes_por_personagem or {}).get(
+            str(ativo_id), self._condicao_default
+        )
+        if condicao_ativa == "atordoado":
+            raise ArenaBaseException(
+                "Personagem atordoado só pode usar Fazer Nada",
+                status_code=422,
+            )
+
+        magia_ficha = self._magia_na_ficha(personagem, nome_magia)
+        if magia_ficha is None:
+            raise ArenaBaseException(
+                "A magia precisa estar no grimório da ficha", status_code=422
+            )
+
+        mana = self._mana_da_campanha(personagem)
+        if mana_impede_conjuracao(mana):
+            raise ArenaBaseException(
+                "Mana nula: ninguém consegue conjurar nesta campanha",
+                status_code=422,
+            )
+
+        vantagens = [
+            {"nome": v.nome, "custo": v.custo} for v in (personagem.vantagens or [])
+        ]
+        extras = (
+            personagem.extras_json if isinstance(personagem.extras_json, dict) else {}
+        )
+        magery = nivel_aptidao_magica(vantagens, extras)
+        if magery is None and not mana_permite_leigo(mana):
+            raise ArenaBaseException(
+                "Só magos conjuram com mana normal ou baixo",
+                status_code=422,
+            )
+
+        catalogo = obter_magia_por_nome(str(magia_ficha.get("nome") or nome_magia))
+        nh_base = int(magia_ficha.get("nh") or 0)
+        if nh_base <= 0:
+            raise ArenaBaseException("NH da magia inválido na ficha", status_code=422)
+        mod_mana = modificador_mana(mana)
+        nh_efetivo = nh_base + mod_mana
+        nh_para_custo = nh_base + mod_mana
+
+        if custo_pf is not None:
+            custo_base = int(custo_pf)
+        elif magia_ficha.get("custo") is not None:
+            custo_base = int(magia_ficha.get("custo") or 0)
+        elif catalogo and catalogo.get("custo_pf") is not None:
+            custo_base = int(catalogo.get("custo_pf") or 0)
+        else:
+            custo_base = 1
+        custo_efetivo = custo_energia_efetivo(custo_base, nh_para_custo)
+        fadiga_antes = int(personagem.fadiga_atual or 0)
+        if custo_efetivo > 0 and fadiga_antes <= 0:
+            raise ArenaBaseException(
+                "PF insuficiente para o custo desta conjuração",
+                status_code=422,
+            )
+
+        mapa_manobras = dict(combate.manobras_por_personagem or {})
+        mapa_manobras[str(ativo_id)] = "concentrar"
+        combate.manobras_por_personagem = mapa_manobras
+        self.combate_repo.update(combate)
+
+        teste = avaliar_teste_3d6(nh_efetivo, dados=dados)
+        informacao = bool(catalogo and catalogo.get("informacao"))
+        gasto = custo_apos_resultado(
+            custo_efetivo=custo_efetivo,
+            sucesso=bool(teste.sucesso),
+            sucesso_decisivo=bool(teste.sucesso_decisivo),
+            falha_critica=bool(teste.falha_critica),
+            informacao=informacao,
+            mana_nivel=mana,
+        )
+        if gasto > fadiga_antes:
+            raise ArenaBaseException(
+                "PF insuficiente para o custo desta conjuração",
+                status_code=422,
+            )
+        personagem.fadiga_atual = fadiga_antes - gasto
+        self.personagem_repo.db.add(personagem)
+        commit_with_rollback(self.personagem_repo.db)
+
+        return {
+            "personagem_id": ativo_id,
+            "nome_magia": magia_ficha.get("nome") or nome_magia,
+            "manobra": "concentrar",
+            "mana_nivel": mana or "normal",
+            "nh_base": nh_base,
+            "nh_efetivo": nh_efetivo,
+            "mod_mana": mod_mana,
+            "teste": {
+                "total": teste.total,
+                "dados": teste.dados,
+                "sucesso": teste.sucesso,
+                "margem": teste.margem,
+                "sucesso_decisivo": teste.sucesso_decisivo,
+                "falha_critica": teste.falha_critica
+                or (
+                    (not teste.sucesso)
+                    and str(mana or "").strip().lower() == "muito_alto"
+                ),
+            },
+            "custo_base": custo_base,
+            "custo_efetivo": custo_efetivo,
+            "pf_gastos": gasto,
+            "fadiga_antes": fadiga_antes,
+            "fadiga_depois": int(personagem.fadiga_atual or 0),
         }

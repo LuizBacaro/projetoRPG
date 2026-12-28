@@ -10,14 +10,11 @@ Magia da 4E no Basic Set: Aptidão Mágica, nível de mana da campanha, magias c
 - Mana da campanha (`mana_nivel`: baixo / normal / alto, e nenhum) altera a conjuração
 
 ## Estado atual na plataforma
-- Ficha: módulo Magia; lista em `extras.magias` (nome, NH, custo)
+- Ficha: módulo Magia; lista em `extras.magias` (nome, NH, custo) com autocomplete do grimório
+- Catálogo: `GET /gurps/personagens/catalogo/magias` (93 magias mecânicas do Basic Set)
+- Gravar a lista exige Aptidão Mágica e os pré-requisitos do catálogo
 - Campanha: `mana_nivel` (Fantasy/Yrth incluso)
-- Arena: ainda não resolve conjuração completa
-
-## Próxima entrega (grimório)
-- Catálogo de magias com custo, tempo, duração, classe e pré-requisitos mecânicos
-- Validar Aptidão Mágica e pré-requisitos ao gravar a lista
-- Na arena: manobra Concentrar, gasto de PF, teste 3d6
+- Arena: manobra Concentrar, `POST /gurps/combate/conjurar` (3d6, PF, mana)
 
 ## Campos previstos
 - vantagem Aptidão Mágica (nível)
