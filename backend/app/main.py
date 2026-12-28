@@ -853,6 +853,10 @@ def _inicializar_banco_schema_guards() -> None:
             _garantir_colunas_tormenta_campanha_convite,
         ),
         (
+            "garantir_coluna_gurps_campanha_mana",
+            _garantir_coluna_gurps_campanha_mana,
+        ),
+        (
             "garantir_coluna_pericia_destaque_arena",
             _garantir_coluna_pericia_destaque_arena,
         ),
@@ -1385,6 +1389,26 @@ def _garantir_colunas_tormenta_campanha_convite() -> None:
                     "ON tormenta_campanhas (convite_token)"
                 )
             )
+
+
+def _garantir_coluna_gurps_campanha_mana() -> None:
+    """Garante gurps_campanhas.mana_nivel em bancos sem a migration r3s4."""
+    inspector = inspect(engine)
+    if "gurps_campanhas" not in set(inspector.get_table_names()):
+        return
+    colunas = {col["name"] for col in inspector.get_columns("gurps_campanhas")}
+    if "mana_nivel" in colunas:
+        return
+    logger.warning(
+        "⚠️  coluna gurps_campanhas.mana_nivel ausente; aplicando schema guard"
+    )
+    with engine.begin() as conn:
+        conn.execute(
+            text(
+                "ALTER TABLE gurps_campanhas ADD COLUMN mana_nivel "
+                "VARCHAR(20) NOT NULL DEFAULT ''"
+            )
+        )
 
 
 def _garantir_colunas_armaduras_protecao() -> None:

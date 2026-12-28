@@ -11,6 +11,17 @@ from app.repositories.base import commit_with_rollback
 from app.shared.exceptions.custom_exceptions import ArenaBaseException, DadosInvalidos
 from app.shared.models.usuario import PerfilUsuario
 
+_MANA_NIVEIS = frozenset({"", "nenhum", "baixo", "normal", "alto", "muito_alto"})
+
+
+def _normalizar_mana_nivel(valor: str | None) -> str:
+    nivel = str(valor or "").strip().lower()
+    if nivel not in _MANA_NIVEIS:
+        raise DadosInvalidos(
+            "Nível de mana inválido. Use nenhum, baixo, normal, alto ou muito_alto."
+        )
+    return nivel
+
 
 class GurpsCampanhaService:
     def __init__(
@@ -59,6 +70,7 @@ class GurpsCampanhaService:
         nome: str,
         descricao: str = "",
         personagem_ids: List[int] | None = None,
+        mana_nivel: str | None = "",
     ) -> GurpsCampanha:
         nome_limpo = str(nome or "").strip()
         if not nome_limpo:
@@ -68,6 +80,7 @@ class GurpsCampanhaService:
             mestre_id=mestre_id,
             nome=nome_limpo,
             descricao=str(descricao or "").strip(),
+            mana_nivel=_normalizar_mana_nivel(mana_nivel),
         )
         criada = self.campanha_repository.create(entidade)
         if personagem_ids:
@@ -93,6 +106,7 @@ class GurpsCampanhaService:
         nome: str | None = None,
         descricao: str | None = None,
         personagem_ids: List[int] | None = None,
+        mana_nivel: str | None = None,
     ) -> GurpsCampanha:
         campanha = self._campanha_gestao(campanha_id, usuario_id, perfil)
         if nome is not None:
@@ -102,6 +116,8 @@ class GurpsCampanhaService:
             campanha.nome = nome_limpo
         if descricao is not None:
             campanha.descricao = str(descricao).strip()
+        if mana_nivel is not None:
+            campanha.mana_nivel = _normalizar_mana_nivel(mana_nivel)
 
         if personagem_ids is not None:
             self._substituir_personagens(

@@ -267,6 +267,7 @@ def criar(
             nome=payload.nome,
             descricao=payload.descricao or "",
             personagem_ids=payload.personagem_ids,
+            mana_nivel=payload.mana_nivel or "",
         )
         return GurpsCampanhaResponse.model_validate(c)
     except ArenaBaseException as exc:
@@ -288,6 +289,7 @@ def atualizar(
             nome=payload.nome,
             descricao=payload.descricao,
             personagem_ids=payload.personagem_ids,
+            mana_nivel=payload.mana_nivel,
         )
         return GurpsCampanhaResponse.model_validate(c)
     except ArenaBaseException as exc:

@@ -8,15 +8,15 @@
     <link rel="stylesheet" href="/games/dnd35/css/layout.css" />
     <link rel="stylesheet" href="/games/dnd35/css/dashboard.css?v=22" />
     <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20260724m" />
-    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20260724vd4" />
+    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261228g2" />
 </head>
 <body class="ficha-gurps-body">
 
 <header class="dashboard-header gurps-dash-header">
     <div class="header-nav">
         <div class="header-titulo">
-            <h1>📋 Ficha GURPS</h1>
-            <p>Arena TTRPG · sistema genérico — edição de personagem</p>
+            <h1 id="fg_header_titulo">📋 Ficha GURPS</h1>
+            <p id="fg_header_lead">Preencha o nome, os atributos e o equipamento. Depois clique em Salvar ficha.</p>
         </div>
         <div class="header-usuario-container">
             <div class="header-usuario">
@@ -36,6 +36,7 @@
             <h1 class="ficha-brand">GURPS</h1>
             <p class="ficha-subbrand">Ficha de personagem</p>
             <span id="fg_titulo_sub"></span>
+            <p class="ficha-hint ficha-passos">1. Nome e conceito · 2. Atributos · 3. Equipamento e perícias · 4. Salvar ficha</p>
         </div>
 
         <!-- Identidade (planilha: topo) -->
@@ -64,13 +65,43 @@
                 <span class="ficha-label">XP total (espelho)</span>
                 <div id="fg_xp_top_mirror" class="ficha-xp-mirror">0</div>
             </div>
+            <div class="ficha-cell">
+                <span class="ficha-label">Status</span>
+                <input id="fg_status" type="text" placeholder="ex.: 1" />
+            </div>
+            <div class="ficha-cell">
+                <span class="ficha-label">Reputação</span>
+                <input id="fg_reputacao" type="text" placeholder="ex.: +2" />
+            </div>
             <div class="ficha-cell ficha-cell--wide">
-                <span class="ficha-label">Aparência / status / reputação (notas)</span>
+                <span class="ficha-label">Aparência (notas)</span>
                 <textarea id="fg_aparencia_long" rows="2" placeholder="Texto livre (salvo na ficha ao clicar em Salvar)."></textarea>
             </div>
             <div class="ficha-cell ficha-cell--reação">
                 <span class="ficha-label">Reação</span>
                 <input id="fg_reacao" type="text" placeholder="+4/+2" />
+            </div>
+            <div class="ficha-cell">
+                <span class="ficha-label">Ambientação</span>
+                <select id="fg_ambientacao">
+                    <option value="generico">GURPS genérico</option>
+                    <option value="fantasy">Fantasy (Yrth)</option>
+                </select>
+            </div>
+            <div class="ficha-cell" id="fg_raca_wrap">
+                <span class="ficha-label">Raça</span>
+                <select id="fg_raca">
+                    <option value="humano">Humano</option>
+                </select>
+                <p class="ficha-hint" id="fg_raca_hint">Escolha a raça e aplique os modificadores uma vez.</p>
+                <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_raca_aplicar">Aplicar raça nos atributos</button>
+            </div>
+            <div class="ficha-cell" id="fg_template_wrap" hidden>
+                <span class="ficha-label">Tipo de personagem</span>
+                <select id="fg_template">
+                    <option value="">— escolher —</option>
+                </select>
+                <p class="ficha-hint" id="fg_template_hint">Opcional. Preenche o conceito se estiver vazio.</p>
             </div>
         </section>
 
@@ -138,11 +169,25 @@
                 </section>
 
                 <section class="ficha-block">
-                    <h2 class="ficha-block-title">Arma em uso (resumo)</h2>
-                    <div class="ficha-block-body ficha-weapons-row">
-                        <div><label>GOLP</label><input type="text" class="ficha-local-arma" id="fg_arma_golp" /></div>
-                        <div><label>BAL</label><input type="text" class="ficha-local-arma" id="fg_arma_bal" /></div>
-                        <div><label>NH</label><input type="text" class="ficha-local-arma" id="fg_arma_nh" /></div>
+                    <h2 class="ficha-block-title">Equipamento de combate</h2>
+                    <div class="ficha-block-body">
+                        <p class="ficha-hint">Escolha armadura, escudo e arma. A RD entra no combate. <span id="fg_rd_total">RD total: 0</span></p>
+                        <div class="ficha-equip-grid">
+                            <label>Armadura
+                                <select id="fg_armadura_slug"><option value="">Nenhuma</option></select>
+                            </label>
+                            <label>Escudo
+                                <select id="fg_escudo_slug"><option value="">Nenhum</option></select>
+                            </label>
+                            <label>Arma
+                                <select id="fg_arma_slug"><option value="">Nenhuma</option></select>
+                            </label>
+                        </div>
+                        <div class="ficha-weapons-row">
+                            <div><label>GOLP</label><input type="text" class="ficha-local-arma" id="fg_arma_golp" /></div>
+                            <div><label>BAL</label><input type="text" class="ficha-local-arma" id="fg_arma_bal" /></div>
+                            <div><label>NH</label><input type="text" class="ficha-local-arma" id="fg_arma_nh" /></div>
+                        </div>
                     </div>
                 </section>
 
@@ -197,7 +242,7 @@
                                 <tr><td>Atributos (primários + secundários)</td><td><input id="fg_pt_attr" type="number" value="0" readonly tabindex="-1" title="Soma automática dos XP da grade (ST/DX/IQ/HT, PV, PER, VON, FAD, VB/Desl. se comprados)." /></td></tr>
                                 <tr><td>Perícias</td><td><input id="fg_pt_per" type="number" value="0" /></td></tr>
                                 <tr><td>Vantagens</td><td><input id="fg_pt_vant" type="number" value="0" /></td></tr>
-                                <tr><td>Magias</td><td><input id="fg_pt_magias" type="number" value="0" readonly title="Somente visual; API em breve" /></td></tr>
+                                <tr><td>Magias</td><td><input id="fg_pt_magias" type="number" value="0" readonly title="Soma dos custos das magias da lista." /></td></tr>
                                 <tr><td>Desvantagens</td><td><input id="fg_pt_desv" type="number" value="0" /></td></tr>
                                 <tr><td>Peculiaridades</td><td><input id="fg_pt_pec" type="number" value="0" readonly /></td></tr>
                                 <tr><td>Familiaridade cultural</td><td><input id="fg_pt_cult" type="number" value="0" readonly /></td></tr>
@@ -257,9 +302,24 @@
                 </section>
 
                 <section class="ficha-block">
-                    <h2 class="ficha-block-title">Equipamentos</h2>
+                    <h2 class="ficha-block-title">Magias</h2>
                     <div class="ficha-block-body">
-                        <textarea id="fg_equipamento" class="ficha-equip-area" placeholder="Lista de equipamento (salvo na ficha ao clicar em Salvar)."></textarea>
+                        <p class="ficha-hint">Nome, NH e custo em pontos. Sem grimório fechado: a mesa usa o livro de magia da campanha.</p>
+                        <table class="ficha-skills-table">
+                            <thead>
+                                <tr><th>Magia</th><th>NH</th><th>Custo</th><th></th></tr>
+                            </thead>
+                            <tbody id="fg_mag_wrap"></tbody>
+                        </table>
+                        <div class="ficha-lines-toolbar">
+                            <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_mag_add">+ Magia</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="ficha-block">
+                    <h2 class="ficha-block-title">Outros equipamentos</h2>
+                    <div class="ficha-block-body">
+                        <textarea id="fg_equipamento" class="ficha-equip-area" placeholder="Mochila, dinheiro, itens diversos."></textarea>
                     </div>
                 </section>
             </div>
@@ -291,7 +351,7 @@
 
 <script src="/js/shared/render-api-origin-boot.js?v=2"></script>
 <script src="/games/dnd35/js/config/api-url-global.js?v=2"></script>
-<script src="/games/dnd35/js/services/AuthService.js"></script>
+<script src="/games/dnd35/js/services/AuthService.js?v=20261228g2"></script>
 <script src="/games/dnd35/js/ui/Toast.js"></script>
 <script>
     if (!AuthService.exigirJogo('gurps')) {}
@@ -299,6 +359,6 @@
 <script src="../js/services/GurpsCampanhaService.js?v=20260707solic"></script>
 <script src="../js/gurps-ficha-campanha-solicitacao.js?v=20260707solic"></script>
 <script src="../js/services/GurpsPersonagemService.js"></script>
-<script src="../js/pages/ficha-gurps.js?v=20260724vd4"></script>
+<script src="../js/pages/ficha-gurps.js?v=20261228g4"></script>
 </body>
 </html>

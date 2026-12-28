@@ -174,6 +174,16 @@ class GurpsPersonagemCreate(GurpsPersonagemBase):
         return validar_extras_json_serializavel_e_tamanho(v)
 
 
+class GurpsBestiarioImportRequest(BaseModel):
+    slug: str = Field(..., min_length=1, max_length=80)
+    nome: Optional[str] = Field(None, max_length=120)
+
+
+class GurpsFantasyImportRequest(BaseModel):
+    slug: str = Field(..., min_length=1, max_length=80)
+    nome: Optional[str] = Field(None, max_length=120)
+
+
 class GurpsPersonagemUpdate(BaseModel):
     tipo: Optional[str] = Field(None, max_length=20)
     nome: Optional[str] = Field(None, max_length=120)

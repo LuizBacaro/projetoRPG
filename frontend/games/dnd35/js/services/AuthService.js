@@ -20,6 +20,7 @@ class AuthService {
         dnd5e: 'D&D 5e',
         tormenta: 'Tormenta RPG',
         gurps: 'GURPS',
+        gurps_fantasy: 'GURPS Fantasy',
     };
 
     static GAME_ICONS = {
@@ -27,6 +28,7 @@ class AuthService {
         dnd5e: '🐲',
         tormenta: '🎲',
         gurps: '⚔️',
+        gurps_fantasy: '🏰',
     };
 
     // ── Token 
@@ -64,7 +66,10 @@ class AuthService {
             return false;
         }
         const ativo = this.getGameSlugAtivo();
-        if (!ativo || ativo !== slugEsperado) {
+        const gurpsOk =
+            slugEsperado === 'gurps' &&
+            (ativo === 'gurps' || ativo === 'gurps_fantasy');
+        if (!ativo || (ativo !== slugEsperado && !gurpsOk)) {
             window.location.href = '/pages/selecionar-jogo.html';
             return false;
         }

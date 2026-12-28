@@ -411,12 +411,13 @@ body {
 /* Palco: logo ao centro; raio grande o suficiente para os satélites não colarem no logo */
 .hub-orbit-stage {
     position: relative;
-    width: min(96vw, 640px);
+    width: min(98vw, 640px, calc(100dvh - 12.5rem));
     aspect-ratio: 1;
-    margin: 1rem auto 2.25rem;
+    margin: 0.75rem auto 2.4rem;
     isolation: isolate;
-    /* Metade do logo (~) + metade do ícone + folga — evita sobreposição visual */
-    --hub-orbit-r: min(50vw, 244px);
+    overflow: visible;
+    /* Cinco satélites: o palco cabe na viewport; o raio usa comprimento (translateY % seria 0 no slot). */
+    --hub-orbit-r: min(28vw, 188px);
 }
 
 .hub-orbit-stage::before {
@@ -490,7 +491,7 @@ body {
 
 /* Suaviza cantos do quadrado do ficheiro sem esconder o escudo (máscara radial) */
 .hub-central {
-    width: min(68vw, 340px);
+    width: min(52%, 280px);
     height: auto;
     max-width: 100%;
     display: block;
@@ -553,7 +554,7 @@ body {
 }
 
 .hub-satellite img {
-    width: min(34vw, 148px);
+    width: min(22vw, 112px);
     height: auto;
     display: block;
     border-radius: 50%;
@@ -581,8 +582,14 @@ body {
     border-radius: 50%;
     object-fit: cover;
     aspect-ratio: 1;
-    width: min(34vw, 148px);
-    height: min(34vw, 148px);
+    width: min(22vw, 112px);
+    height: min(22vw, 112px);
+}
+
+.hub-satellite--gurps-fantasy img {
+    border-radius: 50%;
+    object-fit: cover;
+    aspect-ratio: 1;
 }
 
 /*
@@ -603,8 +610,8 @@ body {
     border-radius: 50%;
     object-fit: cover;
     aspect-ratio: 1;
-    width: min(34vw, 148px);
-    height: min(34vw, 148px);
+    width: min(22vw, 112px);
+    height: min(22vw, 112px);
     display: block;
     transform: scale(0.955);
     transform-origin: center center;
@@ -631,6 +638,10 @@ body {
 
 .hub-orbit-slot:nth-child(4) .hub-satellite:not(:disabled) img {
     animation-delay: 1.6s;
+}
+
+.hub-orbit-slot:nth-child(5) .hub-satellite:not(:disabled) img {
+    animation-delay: 2.1s;
 }
 
 .hub-satellite:hover:not(:disabled) img,
@@ -689,19 +700,19 @@ body {
 
 @media (min-width: 720px) {
     .hub-orbit-stage {
-        --hub-orbit-r: min(38vw, 312px);
-        width: min(92vw, 720px);
+        --hub-orbit-r: min(20vw, 198px);
+        width: min(90vw, 680px, calc(100dvh - 12rem));
     }
 
     .hub-central {
-        width: min(42vw, 420px);
+        width: min(48%, 320px);
     }
 
     .hub-satellite img,
     .hub-satellite--dnd5e img.hub-img-dd5,
     .hub-satellite--tormenta img.hub-img-tormenta {
-        width: min(24vw, 172px);
-        height: min(24vw, 172px);
+        width: min(16vw, 124px);
+        height: min(16vw, 124px);
     }
 
     .hub-satellite-label {

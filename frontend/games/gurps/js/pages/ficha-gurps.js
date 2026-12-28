@@ -274,15 +274,23 @@
         if (inp) inp.value = String(Math.trunc(sum));
     }
 
+    function ehFichaBestiario() {
+        return Boolean(
+            window.__gurpsBestiarioSlug || window.__gurpsFantasyCriaturaSlug
+        );
+    }
+
     /** Recalcula na ficha o que o backend deriva (Lite). */
     function aplicarDerivadosGurpsLiteFicha() {
         /* Sincronizar valores “grátis” antes de recalcular XP (evita custo negativo ao subir ST/IQ). */
-        aplicarPvMaxPorSt();
-        aplicarFadMaxPorHt();
-        aplicarVonPerPorIq();
+        if (!ehFichaBestiario()) {
+            aplicarPvMaxPorSt();
+            aplicarFadMaxPorHt();
+            aplicarVonPerPorIq();
+            aplicarVelocidadeBasicaDerivada();
+            aplicarDanoThrSwPorSt();
+        }
         aplicarCustosXpBasicSet();
-        aplicarVelocidadeBasicaDerivada();
-        aplicarDanoThrSwPorSt();
         sincronizarPontosAtributosResumo();
         atualizarResumoPontosListas();
     }
@@ -905,6 +913,8 @@
         const per = soma('.fg-per-custo');
         const vant = soma('.fg-vant-custo');
         const desv = soma('.fg-desv-custo');
+        const mag = soma('.fg-mag-custo');
+        const raca = Number(window.__gurpsRacaCusto || 0) || 0;
         const setValNum = (sel, value) => {
             const inp = el(sel);
             if (inp) inp.value = String(Math.trunc(value));
@@ -912,10 +922,11 @@
         setValNum('#fg_pt_per', per);
         setValNum('#fg_pt_vant', vant);
         setValNum('#fg_pt_desv', desv);
+        setValNum('#fg_pt_magias', mag);
         const totalInp = el('#fg_pt_total');
         if (totalInp) {
             const attr = Number(el('#fg_pt_attr')?.value || 0) || 0;
-            totalInp.value = String(Math.trunc(attr + per + vant + desv));
+            totalInp.value = String(Math.trunc(attr + per + vant + desv + mag + raca));
         }
         syncXpMirror();
     }
@@ -937,11 +948,46 @@
             const p = inp.getAttribute('data-part');
             if (p) hit[p] = inp.value;
         });
+        const armadura = itemCatalogoEquip('armaduras', str('#fg_armadura_slug'));
+        const escudoItem = itemCatalogoEquip('escudos', str('#fg_escudo_slug'));
+        const armaItem = itemCatalogoEquip('armas', str('#fg_arma_slug'));
+        const rdArmadura = armadura ? Number(armadura.rd || 0) : 0;
+        const rdRaca = rdRacialAtual();
+        const rdNatural = Number(window.__gurpsRdNatural || 0) || 0;
+        const rd = rdNatural + rdArmadura + rdRaca;
         return {
             criacao: str('#fg_criacao'),
             aparencia_long: el('#fg_aparencia_long')?.value || '',
+            status: str('#fg_status'),
+            reputacao: str('#fg_reputacao'),
             equipamento: el('#fg_equipamento')?.value || '',
-            escudo: str('#fg_escudo'),
+            escudo: escudoItem ? `+${escudoItem.bd}` : str('#fg_escudo'),
+            ambientacao: str('#fg_ambientacao') || 'generico',
+            raca: str('#fg_raca') || 'humano',
+            raca_custo: Number(window.__gurpsRacaCusto || 0) || 0,
+            raca_aplicada: window.__gurpsRacaAplicada || '',
+            template_fantasy: str('#fg_template'),
+            rd,
+            rd_natural: rdNatural,
+            rd_raca: rdRaca,
+            armadura_rd: rdArmadura,
+            bestiario_slug: window.__gurpsBestiarioSlug || '',
+            fantasy_criatura_slug: window.__gurpsFantasyCriaturaSlug || '',
+            bestiario_fonte: window.__gurpsBestiarioFonte || '',
+            pagina: window.__gurpsBestiarioPagina ?? null,
+            ataques: Array.isArray(window.__gurpsBestiarioAtaques)
+                ? window.__gurpsBestiarioAtaques
+                : [],
+            armadura: armadura
+                ? { slug: armadura.slug, nome: armadura.nome, rd: armadura.rd }
+                : null,
+            escudo_item: escudoItem
+                ? { slug: escudoItem.slug, nome: escudoItem.nome, bd: escudoItem.bd }
+                : null,
+            arma_item: armaItem
+                ? { slug: armaItem.slug, nome: armaItem.nome, dano: armaItem.dano }
+                : null,
+            magias: coletarMagias(),
             enc,
             hit,
             arma: {
@@ -966,10 +1012,37 @@
         if (o.aparencia_long != null && el('#fg_aparencia_long')) {
             el('#fg_aparencia_long').value = o.aparencia_long;
         }
+        if (o.status != null) setVal('#fg_status', o.status);
+        if (o.reputacao != null) setVal('#fg_reputacao', o.reputacao);
         if (o.equipamento != null && el('#fg_equipamento')) {
             el('#fg_equipamento').value = o.equipamento;
         }
         if (o.escudo != null) setVal('#fg_escudo', o.escudo);
+        if (o.ambientacao) setVal('#fg_ambientacao', o.ambientacao);
+        if (o.raca) setVal('#fg_raca', o.raca);
+        if (o.raca_custo != null) window.__gurpsRacaCusto = Number(o.raca_custo) || 0;
+        if (o.raca_aplicada) window.__gurpsRacaAplicada = String(o.raca_aplicada);
+        if (o.template_fantasy) setVal('#fg_template', o.template_fantasy);
+        window.__gurpsBestiarioSlug = o.bestiario_slug ? String(o.bestiario_slug) : '';
+        window.__gurpsFantasyCriaturaSlug = o.fantasy_criatura_slug
+            ? String(o.fantasy_criatura_slug)
+            : '';
+        window.__gurpsBestiarioFonte = o.bestiario_fonte ? String(o.bestiario_fonte) : '';
+        window.__gurpsBestiarioPagina = o.pagina ?? null;
+        window.__gurpsBestiarioAtaques = Array.isArray(o.ataques) ? o.ataques : [];
+        const rdNat =
+            o.rd_natural != null
+                ? Number(o.rd_natural)
+                : o.bestiario_slug || o.fantasy_criatura_slug
+                  ? Number(o.rd || 0)
+                  : 0;
+        window.__gurpsRdNatural = Number.isFinite(rdNat) ? Math.max(0, rdNat) : 0;
+        if (o.armadura && o.armadura.slug) setVal('#fg_armadura_slug', o.armadura.slug);
+        if (o.escudo_item && o.escudo_item.slug) setVal('#fg_escudo_slug', o.escudo_item.slug);
+        if (o.arma_item && o.arma_item.slug) setVal('#fg_arma_slug', o.arma_item.slug);
+        if (Array.isArray(o.magias)) preencherMagias(o.magias);
+        atualizarHintRaca();
+        atualizarRdTotal();
         if (o.arma) {
             setVal('#fg_arma_golp', o.arma.golp);
             setVal('#fg_arma_bal', o.arma.bal);
@@ -1013,6 +1086,9 @@
         const t = (v) => (v == null ? '' : String(v)).trim();
         if (t(ex.criacao)) return false;
         if (t(ex.aparencia_long)) return false;
+        if (t(ex.status)) return false;
+        if (t(ex.reputacao)) return false;
+        if (t(ex.raca) && t(ex.raca) !== 'humano') return false;
         if (t(ex.equipamento)) return false;
         if (t(ex.escudo)) return false;
         if (ex.arma && (t(ex.arma.golp) || t(ex.arma.bal) || t(ex.arma.nh))) return false;
@@ -1384,7 +1460,9 @@
     document.addEventListener('DOMContentLoaded', async () => {
         AuthService.configurarHeaderUsuario();
         await popularDatalistsLite();
+        await popularCatalogosExtras();
         await carregar();
+        aplicarAmbientacaoInicial();
         el('#btnSalvarFicha')?.addEventListener('click', salvar);
         el('#fg_pt_total')?.addEventListener('input', syncXpMirror);
         el('#fg_ht_valor')?.addEventListener('input', onHtValorInput);
@@ -1491,5 +1569,290 @@
                 positionAutocomplete(autoState.input);
             }
         }, true);
+
+        el('#fg_ambientacao')?.addEventListener('change', () => {
+            atualizarVisibilidadeRaca();
+            salvarLocal();
+        });
+        el('#fg_raca')?.addEventListener('change', () => {
+            atualizarHintRaca();
+            salvarLocal();
+        });
+        el('#fg_raca_aplicar')?.addEventListener('click', aplicarModsRaca);
+        el('#fg_armadura_slug')?.addEventListener('change', () => {
+            atualizarRdTotal();
+            salvarLocal();
+        });
+        el('#fg_template')?.addEventListener('change', aplicarTemplateFantasy);
+        el('#fg_escudo_slug')?.addEventListener('change', () => {
+            const item = itemCatalogoEquip('escudos', str('#fg_escudo_slug'));
+            if (item) setVal('#fg_escudo', `+${item.bd}`);
+            salvarLocal();
+        });
+        el('#fg_arma_slug')?.addEventListener('change', aplicarArmaCatalogo);
+        el('#fg_mag_add')?.addEventListener('click', () => addRowMagia());
     });
+
+    function itemCatalogoEquip(chave, slug) {
+        const cat = window.__gurpsEquipCatalogo;
+        if (!cat || !slug) return null;
+        return (cat[chave] || []).find((x) => x.slug === slug) || null;
+    }
+
+    function racaAtual() {
+        const slug = str('#fg_raca') || 'humano';
+        return (window.__gurpsFantasyRacas || []).find((x) => x.slug === slug) || null;
+    }
+
+    function atualizarHintRaca() {
+        const hint = el('#fg_raca_hint');
+        const raca = racaAtual();
+        window.__gurpsRacaCusto = raca ? Number(raca.custo || 0) : 0;
+        if (!hint) return;
+        const aplicada = window.__gurpsRacaAplicada;
+        if (!raca || raca.slug === 'humano') {
+            hint.textContent = aplicada === 'humano'
+                ? 'Humano: sem custo racial.'
+                : 'Humano: sem custo racial. Clique no botão só se quiser registrar a raça.';
+        } else {
+            const mods = raca.mods || {};
+            const partes = Object.keys(mods).map((k) => `${k.toUpperCase()} ${mods[k] > 0 ? '+' : ''}${mods[k]}`);
+            const tracos = (raca.tracos || []).join(', ');
+            const rd = raca.rd ? ` RD racial ${raca.rd}.` : '';
+            const ja = aplicada === raca.slug ? ' Já aplicada nesta ficha.' : '';
+            hint.textContent = `${raca.nome}: ${raca.custo} pts. ${partes.join(', ') || 'sem mods de atributo'}.${rd}${tracos ? ` Traços: ${tracos}.` : ''}${ja}`;
+        }
+        atualizarResumoPontosListas();
+        atualizarRdTotal();
+        const btn = el('#fg_raca_aplicar');
+        if (btn) btn.disabled = Boolean(aplicada && aplicada === (raca && raca.slug));
+    }
+
+    function atualizarVisibilidadeRaca() {
+        const wrap = el('#fg_raca_wrap');
+        const tplWrap = el('#fg_template_wrap');
+        const fantasy = str('#fg_ambientacao') === 'fantasy';
+        if (wrap) wrap.hidden = !fantasy;
+        if (tplWrap) tplWrap.hidden = !fantasy;
+        if (!fantasy) {
+            setVal('#fg_raca', 'humano');
+            window.__gurpsRacaCusto = 0;
+        }
+        atualizarHintRaca();
+        atualizarMarcaFicha(fantasy);
+    }
+
+    function atualizarMarcaFicha(fantasy) {
+        const titulo = el('#fg_header_titulo');
+        const lead = el('#fg_header_lead');
+        const brand = document.querySelector('.ficha-brand');
+        const sub = document.querySelector('.ficha-subbrand');
+        const badge = el('#badgeJogo');
+        if (fantasy) {
+            if (titulo) titulo.textContent = '🏰 Ficha GURPS Fantasy';
+            if (lead) lead.textContent = 'Escolha a raça de Yrth, aplique os atributos e salve a ficha.';
+            if (brand) brand.textContent = 'GURPS Fantasy';
+            if (sub) sub.textContent = 'Yrth · ficha de personagem';
+            if (badge) badge.textContent = 'GURPS Fantasy';
+            document.title = 'Ficha de personagem — GURPS Fantasy · Arena TTRPG';
+        }
+    }
+
+    function aplicarAmbientacaoInicial() {
+        const params = new URLSearchParams(window.location.search);
+        const slugJogo = AuthService.getGameSlugAtivo();
+        if (params.get('ambientacao') === 'fantasy' || slugJogo === 'gurps_fantasy') {
+            setVal('#fg_ambientacao', 'fantasy');
+        }
+        atualizarVisibilidadeRaca();
+    }
+
+    function rdRacialAtual() {
+        if (str('#fg_ambientacao') !== 'fantasy') return 0;
+        const raca = racaAtual();
+        return raca ? Number(raca.rd || 0) || 0 : 0;
+    }
+
+    function atualizarRdTotal() {
+        const box = el('#fg_rd_total');
+        if (!box) return;
+        const armadura = itemCatalogoEquip('armaduras', str('#fg_armadura_slug'));
+        const rdNatural = Number(window.__gurpsRdNatural || 0) || 0;
+        const rd = rdNatural + (armadura ? Number(armadura.rd || 0) : 0) + rdRacialAtual();
+        box.textContent = `RD total: ${rd}`;
+    }
+
+    function aplicarModsRaca() {
+        const raca = racaAtual();
+        if (!raca) return;
+        if (window.__gurpsRacaAplicada === raca.slug) {
+            Toast.info('Os modificadores desta raça já foram aplicados.');
+            return;
+        }
+        if (window.__gurpsRacaAplicada && window.__gurpsRacaAplicada !== raca.slug) {
+            Toast.error('Já há uma raça aplicada. Se trocar de raça, ajuste os atributos à mão.');
+            return;
+        }
+        const mods = raca.mods || {};
+        const bump = (sel, delta) => {
+            if (!delta) return;
+            const n = el(sel);
+            if (!n) return;
+            n.value = String((Number(n.value || 0) || 0) + Number(delta));
+            n.dispatchEvent(new Event('input'));
+        };
+        bump('#fg_st_valor', mods.st);
+        bump('#fg_dx_valor', mods.dx);
+        bump('#fg_iq_valor', mods.iq);
+        bump('#fg_ht_valor', mods.ht);
+        bump('#fg_hp_valor', mods.pv);
+        bump('#fg_fp_valor', mods.fadiga);
+        if (raca.deslocamento) bump('#fg_mov_valor', raca.deslocamento);
+        window.__gurpsRacaAplicada = raca.slug;
+        atualizarHintRaca();
+        salvarLocal();
+        Toast.success(`Raça ${raca.nome} aplicada. Confira os valores e salve a ficha.`);
+    }
+
+    function nhDaPericia(nomePericia) {
+        const alvo = String(nomePericia || '').trim().toLowerCase();
+        if (!alvo) return null;
+        const rows = Array.from(document.querySelectorAll('.fg-row-per'));
+        for (const row of rows) {
+            const nome = String(row.querySelector('.fg-per-nome')?.value || '').trim().toLowerCase();
+            if (nome && (nome === alvo || nome.includes(alvo) || alvo.includes(nome))) {
+                const nh = Number(row.querySelector('.fg-per-nh')?.value || 0);
+                if (Number.isFinite(nh) && nh > 0) return nh;
+            }
+        }
+        return null;
+    }
+
+    function aplicarArmaCatalogo() {
+        const item = itemCatalogoEquip('armas', str('#fg_arma_slug'));
+        if (!item) {
+            salvarLocal();
+            return;
+        }
+        const dano = String(item.dano || '');
+        if (dano.startsWith('gdp')) setVal('#fg_arma_golp', dano.replace('gdp', 'GDP'));
+        if (dano.startsWith('bal')) setVal('#fg_arma_bal', dano.replace('bal', 'BAL'));
+        if (/^\d+d/.test(dano)) setVal('#fg_arma_golp', dano);
+        const nh = nhDaPericia(item.pericia) || Number(el('#fg_dx_valor')?.value || 10);
+        if (nh) setVal('#fg_arma_nh', String(nh));
+        salvarLocal();
+    }
+
+    function aplicarTemplateFantasy() {
+        const slug = str('#fg_template');
+        const item = (window.__gurpsFantasyTemplates || []).find((x) => x.slug === slug);
+        const hint = el('#fg_template_hint');
+        if (!item) {
+            if (hint) hint.textContent = 'Opcional. Preenche o conceito se estiver vazio.';
+            salvarLocal();
+            return;
+        }
+        if (hint) hint.textContent = `${item.nome}: cerca de ${item.pontos} pontos.`;
+        const conceito = el('#fg_conceito');
+        if (conceito && !String(conceito.value || '').trim()) conceito.value = item.nome;
+        salvarLocal();
+    }
+
+    function coletarMagias() {
+        return Array.from(document.querySelectorAll('.fg-row-mag')).map((row) => {
+            const nome = row.querySelector('.fg-mag-nome')?.value?.trim();
+            if (!nome) return null;
+            return {
+                nome,
+                nh: Number(row.querySelector('.fg-mag-nh')?.value || 0) || 0,
+                custo: Number(row.querySelector('.fg-mag-custo')?.value || 0) || 0,
+            };
+        }).filter(Boolean);
+    }
+
+    function addRowMagia(dados) {
+        const tb = el('#fg_mag_wrap');
+        if (!tb) return;
+        const tr = document.createElement('tr');
+        tr.className = 'fg-row-mag';
+        tr.innerHTML =
+            '<td><input class="fg-mag-nome" type="text" placeholder="Magia" /></td>' +
+            '<td><input class="fg-mag-nh" type="number" value="12" /></td>' +
+            '<td><input class="fg-mag-custo" type="number" value="1" /></td>' +
+            '<td><button type="button" class="ficha-btn ficha-btn--icon ficha-btn--ghost" aria-label="Remover">✕</button></td>';
+        if (dados) {
+            tr.querySelector('.fg-mag-nome').value = dados.nome || '';
+            tr.querySelector('.fg-mag-nh').value = dados.nh != null ? dados.nh : 12;
+            tr.querySelector('.fg-mag-custo').value = dados.custo != null ? dados.custo : 1;
+        }
+        tr.querySelector('button').addEventListener('click', () => {
+            tr.remove();
+            atualizarResumoPontosListas();
+        });
+        tr.querySelector('.fg-mag-custo').addEventListener('input', atualizarResumoPontosListas);
+        tb.appendChild(tr);
+        atualizarResumoPontosListas();
+    }
+
+    function preencherMagias(lista) {
+        const tb = el('#fg_mag_wrap');
+        if (!tb) return;
+        tb.innerHTML = '';
+        (lista || []).forEach((m) => addRowMagia(m));
+    }
+
+    async function popularCatalogosExtras() {
+        try {
+            const eq = await svc.catalogoEquipamentos();
+            window.__gurpsEquipCatalogo = eq;
+            const fill = (sel, itens, vazio) => {
+                const n = el(sel);
+                if (!n) return;
+                n.innerHTML = `<option value="">${vazio}</option>`;
+                (itens || []).forEach((item) => {
+                    const o = document.createElement('option');
+                    o.value = item.slug;
+                    o.textContent = item.rd != null
+                        ? `${item.nome} (RD ${item.rd})`
+                        : item.bd != null
+                            ? `${item.nome} (BD +${item.bd})`
+                            : `${item.nome} (${item.dano || ''})`;
+                    n.appendChild(o);
+                });
+            };
+            fill('#fg_armadura_slug', eq.armaduras, 'Nenhuma');
+            fill('#fg_escudo_slug', eq.escudos, 'Nenhum');
+            fill('#fg_arma_slug', eq.armas, 'Nenhuma');
+            atualizarRdTotal();
+        } catch (e) {
+            console.warn('Catálogo de equipamentos', e);
+        }
+        try {
+            const fan = await svc.catalogoFantasy();
+            window.__gurpsFantasyRacas = fan.racas || [];
+            window.__gurpsFantasyTemplates = fan.templates || [];
+            const sel = el('#fg_raca');
+            if (sel) {
+                sel.innerHTML = '';
+                window.__gurpsFantasyRacas.forEach((r) => {
+                    const o = document.createElement('option');
+                    o.value = r.slug;
+                    o.textContent = `${r.nome} (${r.custo} pts)`;
+                    sel.appendChild(o);
+                });
+            }
+            const tpl = el('#fg_template');
+            if (tpl) {
+                tpl.innerHTML = '<option value="">— escolher —</option>';
+                window.__gurpsFantasyTemplates.forEach((item) => {
+                    const o = document.createElement('option');
+                    o.value = item.slug;
+                    o.textContent = `${item.nome} (${item.pontos} pts)`;
+                    tpl.appendChild(o);
+                });
+            }
+        } catch (e) {
+            console.warn('Catálogo Fantasy', e);
+        }
+    }
 })();

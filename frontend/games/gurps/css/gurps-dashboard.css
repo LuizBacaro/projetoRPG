@@ -186,9 +186,218 @@ a.gurps-btn-novo {
     transition: filter 0.2s, transform 0.15s;
 }
 
-a.gurps-btn-novo:hover {
+a.gurps-btn-novo:hover,
+button.gurps-btn-novo:hover {
     filter: brightness(1.12);
     transform: translateY(-1px);
+}
+
+button.gurps-btn-novo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #3d522f 0%, var(--gurps-dash-olive) 50%, #243018 100%);
+    border: 2px solid var(--gurps-dash-tan);
+    color: var(--gurps-dash-gold-bright);
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    font-family: var(--fonte-titulo);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.15s;
+}
+
+.gurps-bestiario-modal {
+    margin: auto;
+    padding: 0;
+    max-width: 52rem;
+    width: calc(100% - 1.5rem);
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(155deg, var(--gurps-dash-panel) 0%, var(--gurps-dash-panel-inner) 100%);
+    color: var(--texto-principal, #e8efe6);
+    box-shadow:
+        0 0 0 1px rgba(212, 175, 55, 0.18),
+        0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.gurps-bestiario-modal::backdrop {
+    background: rgba(5, 8, 4, 0.78);
+}
+
+.gurps-bestiario-modal-inner {
+    padding: 1.1rem 1.15rem 1.2rem;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.gurps-bestiario-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.gurps-bestiario-hd h2 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.05rem;
+    color: var(--gurps-dash-gold-bright);
+}
+
+.gurps-bestiario-fechar {
+    background: transparent;
+    border: 0;
+    color: #c5d4c0;
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.gurps-bestiario-hint {
+    margin: 0;
+    color: #b7c4b2;
+    font-size: 0.86rem;
+}
+
+.gurps-bestiario-filtros {
+    display: grid;
+    grid-template-columns: 1fr 12rem;
+    gap: 0.65rem;
+}
+
+.gurps-bestiario-filtros label {
+    display: block;
+    font-size: 0.78rem;
+    margin-bottom: 0.25rem;
+    color: #c5d4c0;
+}
+
+.gurps-bestiario-nome label {
+    display: block;
+    font-size: 0.78rem;
+    margin-bottom: 0.25rem;
+    color: #c5d4c0;
+}
+
+.gurps-bestiario-filtros input,
+.gurps-bestiario-filtros select,
+.gurps-bestiario-nome input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.45rem 0.55rem;
+    border-radius: 6px;
+    border: 1px solid var(--gurps-dash-border);
+    background: rgba(0, 0, 0, 0.28);
+    color: inherit;
+}
+
+.gurps-bestiario-layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 16rem) 1fr;
+    gap: 0.75rem;
+    min-height: 16rem;
+}
+
+.gurps-bestiario-lista {
+    max-height: 18rem;
+    overflow: auto;
+    border: 1px solid var(--gurps-dash-border);
+    border-radius: 8px;
+    padding: 0.35rem;
+}
+
+.gurps-bestiario-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    padding: 0.4rem 0.45rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.gurps-bestiario-item:hover,
+.gurps-bestiario-item.is-active {
+    background: rgba(47, 62, 38, 0.55);
+}
+
+.gurps-bestiario-item-nome {
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.gurps-bestiario-item-meta {
+    font-size: 0.74rem;
+    color: #b7c4b2;
+}
+
+.gurps-bestiario-preview {
+    border: 1px solid var(--gurps-dash-border);
+    border-radius: 8px;
+    padding: 0.7rem 0.8rem;
+    min-height: 12rem;
+}
+
+.gurps-bestiario-prev-nome {
+    margin: 0 0 0.25rem;
+    color: var(--gurps-dash-gold-bright);
+}
+
+.gurps-bestiario-prev-meta,
+.gurps-bestiario-prev-linha {
+    margin: 0.2rem 0;
+    font-size: 0.86rem;
+}
+
+.gurps-bestiario-aviso {
+    margin: 0.4rem 0;
+    color: #e8c547;
+    font-size: 0.86rem;
+}
+
+.gurps-bestiario-atq {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.45rem;
+    font-size: 0.82rem;
+}
+
+.gurps-bestiario-atq th,
+.gurps-bestiario-atq td {
+    text-align: left;
+    padding: 0.25rem 0.3rem;
+    border-bottom: 1px solid rgba(59, 77, 49, 0.7);
+}
+
+.gurps-bestiario-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.55rem;
+}
+
+.gurps-bestiario-acoes button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+    .gurps-bestiario-filtros,
+    .gurps-bestiario-layout {
+        grid-template-columns: 1fr;
+    }
+
+    button.gurps-btn-novo {
+        width: 100%;
+        min-height: 44px;
+    }
 }
 
 /* Tabela — eco .tabela-combatentes com moldura GURPS */
@@ -472,7 +681,8 @@ button.gurps-btn-secondary:hover {
         align-items: stretch;
     }
 
-    a.gurps-btn-novo {
+    a.gurps-btn-novo,
+    button.gurps-btn-novo {
         width: 100%;
         min-height: 44px;
         box-sizing: border-box;

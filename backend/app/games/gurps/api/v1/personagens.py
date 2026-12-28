@@ -6,8 +6,18 @@ from fastapi import APIRouter, Depends, File, HTTPException, Query, Response, Up
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import get_file_service, get_gurps_personagem_service
+from app.games.gurps.catalogs.bestiario_catalog import (
+    filtrar_bestiario,
+    obter_bestiario_por_slug,
+)
+from app.games.gurps.catalogs.equipamentos_lite import (
+    carregar_catalogo_equipamentos_lite,
+)
+from app.games.gurps.catalogs.fantasy_catalog import carregar_catalogo_fantasy
 from app.games.gurps.catalogs.lite_catalog import carregar_catalogo_lite_ficha
 from app.games.gurps.schemas.personagem import (
+    GurpsBestiarioImportRequest,
+    GurpsFantasyImportRequest,
     GurpsPersonagemCreate,
     GurpsPersonagemResponse,
     GurpsPersonagemUpdate,
@@ -73,6 +83,108 @@ def catalogo_lite_ficha(
 ):
     """Perícias, vantagens e desvantagens (curadoria Lite) + meta de custos em pontos (Basic Set) para a ficha."""
     return carregar_catalogo_lite_ficha(db)
+
+
+@router.get("/catalogo/equipamentos")
+def catalogo_equipamentos(
+    _: Usuario = Depends(get_usuario_atual),
+):
+    """Armas, armaduras e escudos do GURPS Lite para a ficha e a arena."""
+    return carregar_catalogo_equipamentos_lite()
+
+
+@router.get("/catalogo/fantasy")
+def catalogo_fantasy(
+    _: Usuario = Depends(get_usuario_atual),
+):
+    """Raças da ambientação GURPS Fantasy (Yrth) para a ficha."""
+    return carregar_catalogo_fantasy()
+
+
+@router.get("/catalogo/bestiario")
+def catalogo_bestiario(
+    q: Optional[str] = None,
+    classe: Optional[str] = None,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(200, ge=1, le=300),
+    response: Response = None,
+    _: Usuario = Depends(get_usuario_atual),
+):
+    """Criaturas do GURPS 4e Bestiário 1 (stats e página)."""
+    itens, total = filtrar_bestiario(q, classe, skip=skip, limit=limit)
+    if response is not None:
+        response.headers["X-Total-Count"] = str(total)
+        response.headers["X-Skip"] = str(skip)
+        response.headers["X-Limit"] = str(limit)
+    return {"itens": itens, "total": total}
+
+
+@router.get("/catalogo/bestiario/{slug}")
+def catalogo_bestiario_detalhe(
+    slug: str,
+    _: Usuario = Depends(get_usuario_atual),
+):
+    row = obter_bestiario_por_slug(slug)
+    if not row:
+        raise HTTPException(
+            status_code=404, detail="Criatura não encontrada no bestiário"
+        )
+    return row
+
+
+@router.post(
+    "/importar-bestiario",
+    response_model=GurpsPersonagemResponse,
+    status_code=201,
+)
+def importar_bestiario(
+    payload: GurpsBestiarioImportRequest,
+    service: GurpsPersonagemService = Depends(get_gurps_personagem_service),
+    usuario_atual: Usuario = Depends(get_usuario_atual),
+):
+    try:
+        return service.importar_do_bestiario(usuario_atual, payload.slug, payload.nome)
+    except (ArenaBaseException, DadosInvalidos) as e:
+        code = getattr(e, "status_code", 422)
+        raise HTTPException(status_code=code, detail=getattr(e, "message", str(e)))
+
+
+@router.post(
+    "/importar-fantasy-criatura",
+    response_model=GurpsPersonagemResponse,
+    status_code=201,
+)
+def importar_fantasy_criatura(
+    payload: GurpsFantasyImportRequest,
+    service: GurpsPersonagemService = Depends(get_gurps_personagem_service),
+    usuario_atual: Usuario = Depends(get_usuario_atual),
+):
+    try:
+        return service.importar_fantasy_criatura(
+            usuario_atual, payload.slug, payload.nome
+        )
+    except (ArenaBaseException, DadosInvalidos) as e:
+        code = getattr(e, "status_code", 422)
+        raise HTTPException(status_code=code, detail=getattr(e, "message", str(e)))
+
+
+@router.post(
+    "/importar-fantasy-template",
+    response_model=GurpsPersonagemResponse,
+    status_code=201,
+)
+def importar_fantasy_template(
+    payload: GurpsFantasyImportRequest,
+    service: GurpsPersonagemService = Depends(get_gurps_personagem_service),
+    usuario_atual: Usuario = Depends(get_usuario_atual),
+):
+    try:
+        return service.importar_fantasy_template(
+            usuario_atual, payload.slug, payload.nome
+        )
+    except (ArenaBaseException, DadosInvalidos) as e:
+        code = getattr(e, "status_code", 422)
+        raise HTTPException(status_code=code, detail=getattr(e, "message", str(e)))
 
 
 @router.get("/{personagem_id}", response_model=GurpsPersonagemResponse)

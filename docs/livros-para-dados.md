@@ -19,6 +19,8 @@ PDFs e planilhas ficam em **`livros/`** e **`helpers/`** (`.gitignore`). Este do
 | `GURPS 4E - Módulo Básico - Lite.pdf` | GURPS | Roadmap Lite — skill GURPS |
 | `GURPS 4E - Módulo Básico - Personagens.pdf` | GURPS | Extração catálogo (script abaixo) |
 | `GURPS 4E - Ficha de Personagem (Aprimorada 1).pdf` | GURPS | Referência UI |
+| `gurps-3e-fantasy-biblioteca-elfica.pdf` | GURPS Fantasy 3e | Raças de Yrth → `gurps_fantasy_racas.json` (scan; OCR local) |
+| `gurps---gurps-4ed-bestiario-1.pdf` | GURPS 4e | Bestiário → `gurps_bestiario1.json` (`python3 scripts/extrair_bestiario_gurps.py`) |
 
 ---
 

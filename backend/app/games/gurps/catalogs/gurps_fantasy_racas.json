@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "fonte": "GURPS Fantasy 3e (Devir), capítulo Personagens, raças não-humanas.",
+    "ambientacao": "Yrth",
+    "nota_legal": "Somente custo, página e modificadores mecânicos; sem texto do livro.",
+    "edicao_origem": "3e",
+    "uso_na_arena": "Catálogo de ambientação Fantasy sobre a ficha GURPS 4e já existente."
+  },
+  "racas": [
+    {"slug": "humano", "nome": "Humano", "custo": 0, "pagina": 111, "mods": {}, "rd": 0, "tracos": []},
+    {"slug": "centauro", "nome": "Centauro", "custo": 65, "pagina": 119, "mods": {"st": 3, "ht": 2, "iq": -1}, "rd": 1, "tracos": ["Prontidão +1"]},
+    {"slug": "anao", "nome": "Anão", "custo": 30, "pagina": 120, "mods": {"st": 2, "fadiga": 2}, "rd": 1, "deslocamento": -1, "tracos": ["Longevidade"]},
+    {"slug": "elfo", "nome": "Elfo", "custo": 40, "pagina": 120, "mods": {"iq": 1, "dx": 1, "st": -1}, "rd": 0, "tracos": ["Carisma", "Aptidão Mágica +1", "Reflexos em Combate"]},
+    {"slug": "elfo_negro", "nome": "Elfo Negro", "custo": 30, "pagina": 120, "mods": {"iq": 1, "dx": 1, "st": -1}, "rd": 0, "tracos": ["Intolerância"]},
+    {"slug": "meio_elfo", "nome": "Meio-Elfo", "custo": 30, "pagina": 120, "mods": {"iq": 1}, "rd": 0, "tracos": ["Aptidão Mágica", "Longevidade"]},
+    {"slug": "gigante", "nome": "Gigante", "custo": 175, "pagina": 120, "mods": {"st": 16, "dx": -1, "ht": 4, "pv": 3}, "rd": 2, "tracos": ["Hipoalgia"]},
+    {"slug": "gnomo", "nome": "Gnomo", "custo": 20, "pagina": 121, "mods": {"fadiga": 1}, "rd": 1, "deslocamento": -1, "tracos": ["Longevidade"]},
+    {"slug": "goblin", "nome": "Goblin", "custo": 5, "pagina": 121, "mods": {"st": -2, "dx": 1, "iq": 1}, "rd": 0, "tracos": ["Visão Noturna", "Impulsividade"]},
+    {"slug": "hobgoblin", "nome": "Hobgoblin", "custo": -25, "pagina": 121, "mods": {"st": 2, "dx": 1, "ht": 1}, "rd": 0, "tracos": ["Visão Noturna", "Teimosia", "Pobreza"]},
+    {"slug": "halfling", "nome": "Halfling", "custo": 10, "pagina": 121, "mods": {"dx": 1, "ht": 1, "st": -3}, "rd": 0, "deslocamento": -1, "tracos": ["Gula"]},
+    {"slug": "kobold", "nome": "Kobold", "custo": -30, "pagina": 121, "mods": {"iq": -2, "st": -2, "dx": 1}, "rd": 0, "tracos": ["Vontade Fraca -1"]},
+    {"slug": "minotauro", "nome": "Minotauro", "custo": 75, "pagina": 122, "mods": {"st": 3, "dx": 1, "ht": 3, "iq": -2}, "rd": 3, "tracos": ["Senso de Direção"]},
+    {"slug": "ogro", "nome": "Ogro", "custo": 90, "pagina": 122, "mods": {"st": 10, "ht": 4, "dx": -1, "iq": -3}, "rd": 3, "tracos": ["Hipoalgia", "Visão Noturna"]},
+    {"slug": "orc", "nome": "Orc", "custo": -10, "pagina": 122, "mods": {"iq": -2, "ht": 1, "pv": 2}, "rd": 0, "tracos": ["Ouvido Aguçado"]},
+    {"slug": "meio_orc", "nome": "Meio-Orc", "custo": 0, "pagina": 122, "mods": {"ht": 1, "iq": -1, "pv": 1}, "rd": 0, "tracos": ["Ouvido Aguçado +1"]},
+    {"slug": "reptante", "nome": "Reptante", "custo": 75, "pagina": 122, "mods": {"st": 4, "ht": 2, "iq": -2}, "rd": 1, "tracos": ["Visão Periférica"]},
+    {"slug": "vampiro", "nome": "Vampiro", "custo": 100, "pagina": 123, "mods": {"ht": 5}, "rd": 2, "tracos": ["Visão Noturna", "Imunidade"], "nota": "ST racial dobra; aplicar na mesa."}
+  ],
+  "templates": [
+    {"slug": "administrador", "nome": "Administrador", "pontos": 100, "pagina": 116},
+    {"slug": "assassino", "nome": "Assassino", "pontos": 125, "pagina": 116},
+    {"slug": "artista", "nome": "Artista", "pontos": 100, "pagina": 116},
+    {"slug": "clerigo", "nome": "Clérigo", "pontos": 100, "pagina": 116},
+    {"slug": "trovador", "nome": "Trovador", "pontos": 100, "pagina": 116},
+    {"slug": "diplomata", "nome": "Diplomata", "pontos": 100, "pagina": 117},
+    {"slug": "curandeiro", "nome": "Curandeiro", "pontos": 100, "pagina": 117},
+    {"slug": "cavaleiro", "nome": "Cavaleiro", "pontos": 100, "pagina": 117},
+    {"slug": "mercenario", "nome": "Mercenário", "pontos": 100, "pagina": 117},
+    {"slug": "mercador", "nome": "Mercador", "pontos": 100, "pagina": 117},
+    {"slug": "monge", "nome": "Monge", "pontos": 100, "pagina": 118},
+    {"slug": "nobre", "nome": "Nobre", "pontos": 100, "pagina": 118},
+    {"slug": "ranger", "nome": "Ranger", "pontos": 100, "pagina": 118},
+    {"slug": "paladino", "nome": "Paladino", "pontos": 100, "pagina": 118},
+    {"slug": "escolastico", "nome": "Escolástico", "pontos": 100, "pagina": 118},
+    {"slug": "espiao", "nome": "Espião", "pontos": 100, "pagina": 118}
+  ],
+  "criaturas": [
+    {"slug": "dragao_bebe", "nome": "Dragão bebê", "pagina": 126, "st": 12, "dx": 9, "iq": 10, "ht": 12, "rd": 1, "dano": "1d-1", "deslocamento": 8, "nota": "ST/HT no meio da faixa do livro"},
+    {"slug": "dragao_jovem", "nome": "Dragão jovem", "pagina": 126, "st": 20, "dx": 11, "iq": 11, "ht": 18, "rd": 2, "dano": "1d+1", "deslocamento": 10, "nota": "ST/HT no meio da faixa do livro"},
+    {"slug": "dragao_adulto", "nome": "Dragão adulto", "pagina": 126, "st": 32, "dx": 12, "iq": 12, "ht": 28, "rd": 3, "dano": "2d", "deslocamento": 12, "nota": "ST/HT no meio da faixa do livro"},
+    {"slug": "dragao_anciao", "nome": "Dragão ancião", "pagina": 126, "st": 55, "dx": 14, "iq": 14, "ht": 60, "rd": 4, "dano": "3d", "deslocamento": 18, "nota": "ST/HT no meio da faixa do livro"}
+  ],
+  "mana_niveis": [
+    {"slug": "nenhum", "nome": "Sem mana", "pagina": 134},
+    {"slug": "baixo", "nome": "Mana baixa", "pagina": 134},
+    {"slug": "normal", "nome": "Mana normal", "pagina": 134},
+    {"slug": "alto", "nome": "Mana alta", "pagina": 134},
+    {"slug": "muito_alto", "nome": "Mana muito alta", "pagina": 134}
+  ]
+}

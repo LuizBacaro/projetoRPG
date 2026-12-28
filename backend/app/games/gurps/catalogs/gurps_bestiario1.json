@@ -1,0 +1,7244 @@
+{
+  "meta": {
+    "fonte": "gurps---gurps-4ed-bestiario-1.pdf",
+    "titulo": "GURPS 4e Bestiário 1",
+    "nota_legal": "Somente stats mecânicos e página; sem prosa do livro.",
+    "total": 152
+  },
+  "criaturas": [
+    {
+      "slug": "arminho_atroz",
+      "nome": "Arminho Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 14,
+      "dx": 14,
+      "iq": 4,
+      "ht": 10,
+      "pv": 17,
+      "vont": 10,
+      "per": 12,
+      "pf": 11,
+      "vb": 6.0,
+      "esquiva": 10,
+      "deslocamento": 7,
+      "deslocamento_nota": "7",
+      "rd": 2,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Garras",
+          "nh": 16,
+          "dano": "1d",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "1d",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 16,
+          "tipo": "—"
+        },
+        {
+          "nome": "Observação",
+          "nh": 14,
+          "tipo": "—"
+        },
+        {
+          "nome": "Rastreamento-14.               comer são os elfos (e eles não gostam do sabor dos anões)",
+          "nh": 0,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "carcaju_atroz",
+      "nome": "Carcaju Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 27,
+      "dx": 13,
+      "iq": 4,
+      "ht": 14,
+      "pv": 32,
+      "vont": 11,
+      "per": 12,
+      "pf": 15,
+      "vb": 6.75,
+      "esquiva": 10,
+      "deslocamento": 5,
+      "deslocamento_nota": "5",
+      "rd": 4,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Garras",
+          "nh": 16,
+          "dano": "3d+1",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "3d+1",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Escalada",
+          "nh": 15,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "gorila_atroz",
+      "nome": "Gorila Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 26,
+      "dx": 13,
+      "iq": 5,
+      "ht": 12,
+      "pv": 31,
+      "vont": 10,
+      "per": 11,
+      "pf": 14,
+      "vb": 6.25,
+      "esquiva": 10,
+      "deslocamento": 6,
+      "deslocamento_nota": "6",
+      "rd": 4,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Pancadas",
+          "nh": 15,
+          "dano": "2d+3",
+          "tipo_dano": "contusão"
+        },
+        {
+          "nome": "Mordida",
+          "nh": 15,
+          "dano": "2d+3",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 15,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Escalada",
+          "nh": 18,
+          "tipo": "—"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 14,
+          "tipo": "—"
+        },
+        {
+          "nome": "Sobrevivência (Selvas).           Quando está escavando",
+          "nh": 0,
+          "tipo": "—"
+        },
+        {
+          "nome": "um bulette confia no seu sentido sísmico para detectar suas",
+          "nh": 0,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "javali_atroz",
+      "nome": "Javali Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 32,
+      "dx": 10,
+      "iq": 5,
+      "ht": 13,
+      "pv": 40,
+      "vont": 12,
+      "per": 14,
+      "pf": 15,
+      "vb": 5.75,
+      "esquiva": 9,
+      "deslocamento": 6,
+      "deslocamento_nota": "6",
+      "rd": 6,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 15,
+          "dano": "3d+3",
+          "tipo_dano": "contusão"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 15,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Sobrevivência (Florestas)-14.                                  presas (qualquer coisa que se mova). Uma vez que detecte algo ele quebra a superfície",
+          "nh": 0,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "leao_atroz",
+      "nome": "Leão Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 30,
+      "dx": 12,
+      "iq": 4,
+      "ht": 13,
+      "pv": 38,
+      "vont": 12,
+      "per": 13,
+      "pf": 12,
+      "vb": 6.25,
+      "esquiva": 10,
+      "deslocamento": 7,
+      "deslocamento_nota": "7",
+      "rd": 4,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Garras",
+          "nh": 17,
+          "dano": "3d+2",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "3d+2",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Corrida-15.                                                      e começa o ataque",
+          "nh": 0,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "lobo_atroz",
+      "nome": "Lobo Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 29,
+      "dx": 13,
+      "iq": 4,
+      "ht": 13,
+      "pv": 35,
+      "vont": 12,
+      "per": 15,
+      "pf": 13,
+      "vb": 6.5,
+      "esquiva": 10,
+      "deslocamento": 9,
+      "deslocamento_nota": "9",
+      "rd": 3,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 18,
+          "dano": "3d+2",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 18,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 15,
+          "tipo": "—"
+        },
+        {
+          "nome": "Observação",
+          "nh": 16,
+          "tipo": "—"
+        },
+        {
+          "nome": "Rastreamento",
+          "nh": 20,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "morcego_atroz",
+      "nome": "Morcego Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 25,
+      "dx": 16,
+      "iq": 3,
+      "ht": 13,
+      "pv": 29,
+      "vont": 10,
+      "per": 14,
+      "pf": 13,
+      "vb": 7.25,
+      "esquiva": 11,
+      "deslocamento": 2,
+      "deslocamento_nota": "2 / 12 Voo",
+      "rd": 4,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 19,
+          "dano": "2d+3",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 19,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 19,
+          "tipo": "—"
+        },
+        {
+          "nome": "Voo-14                                        DX: 12 [24]      Vont: 12 [50]    Desl. Básico: 7 [0]",
+          "nh": 0,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "rato_atroz",
+      "nome": "Rato Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 10,
+      "dx": 14,
+      "iq": 3,
+      "ht": 12,
+      "pv": 10,
+      "vont": 11,
+      "per": 12,
+      "pf": 12,
+      "vb": 6.5,
+      "esquiva": 10,
+      "deslocamento": 6,
+      "deslocamento_nota": "6",
+      "rd": 1,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "1d-2",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Escalada",
+          "nh": 15,
+          "tipo": "—"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 16,
+          "tipo": "—"
+        },
+        {
+          "nome": "Natação-18.                         IQ: 2 [-160]     Per: 12 [50]     Desl. Básico (escavando): 4",
+          "nh": 0,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "texugo_atroz",
+      "nome": "Texugo Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 14,
+      "dx": 13,
+      "iq": 4,
+      "ht": 14,
+      "pv": 17,
+      "vont": 10,
+      "per": 12,
+      "pf": 14,
+      "vb": 6.75,
+      "esquiva": 10,
+      "deslocamento": 5,
+      "deslocamento_nota": "5 / 2 Cavar",
+      "rd": 3,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Garras",
+          "nh": 17,
+          "dano": "1d",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "1d",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade-14                                                 HT: 16 [60]      PF: 16 [0]       MT: +3",
+          "nh": 0,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "tigre_atroz",
+      "nome": "Tigre Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 36,
+      "dx": 14,
+      "iq": 4,
+      "ht": 13,
+      "pv": 52,
+      "vont": 15,
+      "per": 15,
+      "pf": 16,
+      "vb": 6.75,
+      "esquiva": 10,
+      "deslocamento": 8,
+      "deslocamento_nota": "8",
+      "rd": 6,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Garras",
+          "nh": 20,
+          "dano": "4d+2",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Mordida",
+          "nh": 20,
+          "dano": "4d+2",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 20,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 15,
+          "tipo": "—"
+        },
+        {
+          "nome": "Natação",
+          "nh": 14,
+          "tipo": "—"
+        },
+        {
+          "nome": "Rastreamento",
+          "nh": 16,
+          "tipo": "—"
+        },
+        {
+          "nome": "Salto-14.          Esquiva: 11      Aparar: n/a      RD: 12",
+          "nh": 0,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "tubarao_atroz",
+      "nome": "Tubarão Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 45,
+      "dx": 13,
+      "iq": 2,
+      "ht": 13,
+      "pv": 54,
+      "vont": 14,
+      "per": 14,
+      "pf": 15,
+      "vb": 6.5,
+      "esquiva": 10,
+      "deslocamento": 6,
+      "deslocamento_nota": "(6 / 12) Água",
+      "rd": 7,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 18,
+          "dano": "5d+4",
+          "tipo_dano": "perf"
+        },
+        {
+          "nome": "Focinhada",
+          "nh": 18,
+          "dano": "5d+10",
+          "tipo_dano": "contusão"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 18,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Natação",
+          "nh": 17,
+          "tipo": "—"
+        },
+        {
+          "nome": "Rastreamento",
+          "nh": 19,
+          "tipo": "—"
+        },
+        {
+          "nome": "Sobrevivência (Mar Aberto)-",
+          "nh": 0,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "urso_atroz",
+      "nome": "Urso Atroz",
+      "classe": "Animal",
+      "pagina": 4,
+      "pontos": null,
+      "importavel": true,
+      "st": 35,
+      "dx": 12,
+      "iq": 3,
+      "ht": 14,
+      "pv": 49,
+      "vont": 12,
+      "per": 13,
+      "pf": 16,
+      "vb": 6.5,
+      "esquiva": 10,
+      "deslocamento": 6,
+      "deslocamento_nota": "6",
+      "rd": 7,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Garras",
+          "nh": 16,
+          "dano": "4d+8",
+          "tipo_dano": "contusão"
+        },
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "4d+3",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Corrida",
+          "nh": 14,
+          "tipo": "—"
+        },
+        {
+          "nome": "Natação",
+          "nh": 15,
+          "tipo": "—"
+        },
+        {
+          "nome": "Pescaria",
+          "nh": 15,
+          "tipo": "—"
+        },
+        {
+          "nome": "Rastreamento",
+          "nh": 16,
+          "tipo": "—"
+        },
+        {
+          "nome": "Garra (16): 4d+3 contusão",
+          "nh": 0,
+          "tipo": "—"
+        }
+      ]
+    },
+    {
+      "slug": "bulette",
+      "nome": "Bulette",
+      "classe": "Besta Mágica",
+      "pagina": 5,
+      "pontos": 240,
+      "importavel": true,
+      "st": 38,
+      "dx": 12,
+      "iq": 2,
+      "ht": 16,
+      "pv": 38,
+      "vont": 12,
+      "per": 12,
+      "pf": 16,
+      "vb": 7,
+      "deslocamento": 7,
+      "esquiva": 11,
+      "aparar": null,
+      "rd": 12,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "4d-1",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Garra",
+          "nh": 16,
+          "dano": "4d+3",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Rastreamento",
+          "nh": 14,
+          "tipo": "Per/M"
+        },
+        {
+          "nome": "Sobrevivência (Montanhas)",
+          "nh": 14,
+          "tipo": "Per/M"
+        }
+      ]
+    },
+    {
+      "slug": "girallon",
+      "nome": "Girallon",
+      "classe": "Besta Mágica",
+      "pagina": 6,
+      "pontos": 340,
+      "importavel": true,
+      "st": 20,
+      "dx": 14,
+      "iq": 5,
+      "ht": 12,
+      "pv": 20,
+      "vont": 10,
+      "per": 14,
+      "pf": 12,
+      "vb": 7,
+      "deslocamento": 8,
+      "esquiva": 11,
+      "aparar": 12,
+      "rd": 4,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "2d-2",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Garra (braços superiores)",
+          "nh": 16,
+          "dano": "2d+2",
+          "tipo_dano": "contusao"
+        },
+        {
+          "nome": "Garra (braços inferiores)",
+          "nh": 16,
+          "dano": "2d",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Escalada",
+          "nh": 16,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 14,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Rastreamento",
+          "nh": 9,
+          "tipo": "Per/M"
+        }
+      ]
+    },
+    {
+      "slug": "guardiao_protetor",
+      "nome": "Guardião Protetor",
+      "classe": "Constructo",
+      "pagina": 7,
+      "pontos": 503,
+      "importavel": true,
+      "st": 23,
+      "dx": 10,
+      "iq": 6,
+      "ht": 13,
+      "pv": 30,
+      "vont": 12,
+      "per": 10,
+      "pf": 0,
+      "vb": 5.75,
+      "deslocamento": 5,
+      "esquiva": 9,
+      "aparar": 12,
+      "rd": 15,
+      "ataques": [
+        {
+          "nome": "Soco",
+          "nh": 16,
+          "dano": "2d+2",
+          "tipo_dano": "contusao"
+        },
+        {
+          "nome": "Chute",
+          "nh": 14,
+          "dano": "2d+3",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "krenshar",
+      "nome": "Krenshar",
+      "classe": "Besta Mágica",
+      "pagina": 8,
+      "pontos": 49,
+      "importavel": true,
+      "st": 11,
+      "dx": 12,
+      "iq": 5,
+      "ht": 10,
+      "pv": 11,
+      "vont": 11,
+      "per": 12,
+      "pf": 10,
+      "vb": 6,
+      "deslocamento": 6,
+      "esquiva": 10,
+      "aparar": null,
+      "rd": 3,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d-2",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d-1",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 13,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Rastreamento",
+          "nh": 7,
+          "tipo": "Per/M"
+        },
+        {
+          "nome": "Salto",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "bodak",
+      "nome": "Bodak",
+      "classe": "Morto-vivo",
+      "pagina": 32,
+      "pontos": 209,
+      "importavel": true,
+      "st": 13,
+      "dx": 12,
+      "iq": 6,
+      "ht": 10,
+      "pv": 25,
+      "vont": 11,
+      "per": 15,
+      "pf": 10,
+      "vb": 5.5,
+      "deslocamento": 3,
+      "esquiva": 9,
+      "aparar": 11,
+      "rd": 8,
+      "ataques": [
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "1d+1",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "carnical",
+      "nome": "Carniçal",
+      "classe": "Morto-vivo",
+      "pagina": 33,
+      "pontos": 214,
+      "importavel": true,
+      "st": 13,
+      "dx": 12,
+      "iq": 11,
+      "ht": 10,
+      "pv": 20,
+      "vont": 12,
+      "per": 14,
+      "pf": 10,
+      "vb": 5.5,
+      "deslocamento": 5,
+      "esquiva": 9,
+      "aparar": 11,
+      "rd": 2,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "1d",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "1d+1",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 13,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Salto",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "cria_vampirica",
+      "nome": "Cria Vampírica",
+      "classe": "Morto-vivo",
+      "pagina": 35,
+      "pontos": 380,
+      "importavel": true,
+      "st": 13,
+      "dx": 12,
+      "iq": 11,
+      "ht": 12,
+      "pv": 20,
+      "vont": 13,
+      "per": 14,
+      "pf": 12,
+      "vb": 6,
+      "deslocamento": 6,
+      "esquiva": 10,
+      "aparar": 11,
+      "rd": 3,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "1d",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "1d+1",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Furtividade",
+          "nh": 14,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Lábia",
+          "nh": 12,
+          "tipo": "IQ/M"
+        },
+        {
+          "nome": "Salto",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "devorador",
+      "nome": "Devorador",
+      "classe": "Morto-vivo",
+      "pagina": 36,
+      "pontos": 751,
+      "importavel": true,
+      "st": 25,
+      "dx": 11,
+      "iq": 13,
+      "ht": 13,
+      "pv": 40,
+      "vont": 15,
+      "per": 17,
+      "pf": 15,
+      "vb": 6,
+      "deslocamento": 6,
+      "esquiva": 10,
+      "aparar": 12,
+      "rd": 15,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "2d+3",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Garra",
+          "nh": 16,
+          "dano": "2d+5",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 10,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "inumano",
+      "nome": "Inumano",
+      "classe": "Morto-vivo",
+      "pagina": 37,
+      "pontos": 233,
+      "importavel": true,
+      "st": 12,
+      "dx": 12,
+      "iq": 11,
+      "ht": 10,
+      "pv": 19,
+      "vont": 12,
+      "per": 14,
+      "pf": 10,
+      "vb": 5.5,
+      "deslocamento": 5,
+      "esquiva": 9,
+      "aparar": 11,
+      "rd": 4,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "1d-1",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "1d",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 13,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "mumia",
+      "nome": "Múmia",
+      "classe": "Morto-vivo",
+      "pagina": 38,
+      "pontos": 361,
+      "importavel": true,
+      "st": 24,
+      "dx": 10,
+      "iq": 6,
+      "ht": 12,
+      "pv": 35,
+      "vont": 12,
+      "per": 14,
+      "pf": 12,
+      "vb": 5,
+      "deslocamento": 4,
+      "esquiva": 9,
+      "aparar": 11,
+      "rd": 10,
+      "ataques": [
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "2d+4",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "andarilho_noturno",
+      "nome": "Andarilho Noturno",
+      "classe": "Morto-vivo",
+      "pagina": 39,
+      "pontos": 1578,
+      "importavel": true,
+      "st": 50,
+      "dx": 13,
+      "iq": 16,
+      "ht": 15,
+      "pv": 83,
+      "vont": 18,
+      "per": 20,
+      "pf": 30,
+      "vb": 7,
+      "deslocamento": 8,
+      "esquiva": 11,
+      "aparar": 16,
+      "rd": 22,
+      "ataques": [
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "5d+11",
+          "tipo_dano": "contusao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 25,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Furtividade",
+          "nh": 16,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "rastejante_noturno",
+      "nome": "Rastejante Noturno",
+      "classe": "Morto-vivo",
+      "pagina": 40,
+      "pontos": 1715,
+      "importavel": true,
+      "st": 160,
+      "dx": 12,
+      "iq": 16,
+      "ht": 15,
+      "pv": 200,
+      "vont": 18,
+      "per": 25,
+      "pf": 30,
+      "vb": 7,
+      "deslocamento": 8,
+      "esquiva": 11,
+      "aparar": 16,
+      "rd": 29,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 24,
+          "dano": "17d+16",
+          "tipo_dano": "corte"
+        },
+        {
+          "nome": "Ferrão",
+          "nh": 24,
+          "dano": "17d+34",
+          "tipo_dano": "perfuracao"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 24,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "vulto_alado",
+      "nome": "Vulto Alado",
+      "classe": "Morto-vivo",
+      "pagina": 41,
+      "pontos": 1432,
+      "importavel": true,
+      "st": 40,
+      "dx": 15,
+      "iq": 16,
+      "ht": 15,
+      "pv": 70,
+      "vont": 18,
+      "per": 20,
+      "pf": 30,
+      "vb": 8,
+      "deslocamento": 4,
+      "esquiva": 11,
+      "aparar": 16,
+      "rd": 18,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 25,
+          "dano": "4d+4",
+          "tipo_dano": "corte"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 25,
+          "tipo": "DX/M"
+        },
+        {
+          "nome": "Voo",
+          "nh": 17,
+          "tipo": "HT/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_filhote",
+      "nome": "Dragão Negro (Filhote)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 11,
+      "dx": 10,
+      "iq": 9,
+      "ht": 11,
+      "pv": 15,
+      "vont": 10,
+      "per": 11,
+      "pf": 12,
+      "vb": 6.25,
+      "esquiva": 10,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 14 Voo /10 Água",
+      "rd": 3,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d-1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d-1"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_muito_jovem",
+      "nome": "Dragão Negro (Muito Jovem)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 13,
+      "dx": 10,
+      "iq": 9,
+      "ht": 11,
+      "pv": 20,
+      "vont": 10,
+      "per": 11,
+      "pf": 13,
+      "vb": 6.25,
+      "esquiva": 10,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 15 Voo /10 Água",
+      "rd": 6,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_jovem",
+      "nome": "Dragão Negro (Jovem)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 15,
+      "dx": 10,
+      "iq": 10,
+      "ht": 12,
+      "pv": 22,
+      "vont": 11,
+      "per": 12,
+      "pf": 14,
+      "vb": 6.5,
+      "esquiva": 10,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 17 Voo /11 Água",
+      "rd": 9,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 13,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 13,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Asas",
+          "nh": 13,
+          "dano": "1d+2"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 13,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_adolescente",
+      "nome": "Dragão Negro (Adolescente)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 17,
+      "dx": 10,
+      "iq": 10,
+      "ht": 12,
+      "pv": 23,
+      "vont": 11,
+      "per": 12,
+      "pf": 15,
+      "vb": 6.5,
+      "esquiva": 11,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 19 Voo /11 Água",
+      "rd": 12,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 14,
+          "dano": "1d+3"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_adulto_jovem",
+      "nome": "Dragão Negro (Adulto Jovem)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 25,
+      "dx": 10,
+      "iq": 11,
+      "ht": 13,
+      "pv": 35,
+      "vont": 12,
+      "per": 13,
+      "pf": 16,
+      "vb": 6.75,
+      "esquiva": 11,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 20 Voo /11 Água",
+      "rd": 15,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 15,
+          "dano": "2d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 15,
+          "dano": "2d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 15,
+          "dano": "2d+5"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 15,
+          "dano": "2d+5"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 15,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_adulto",
+      "nome": "Dragão Negro (Adulto)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 35,
+      "dx": 10,
+      "iq": 11,
+      "ht": 14,
+      "pv": 45,
+      "vont": 12,
+      "per": 13,
+      "pf": 18,
+      "vb": 7.0,
+      "esquiva": 12,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 20 Voo /11 Água",
+      "rd": 18,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "4d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 17,
+          "dano": "4d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 17,
+          "dano": "4d+6"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 17,
+          "dano": "4d+6"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_experiente",
+      "nome": "Dragão Negro (Experiente)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 50,
+      "dx": 10,
+      "iq": 12,
+      "ht": 14,
+      "pv": 60,
+      "vont": 13,
+      "per": 14,
+      "pf": 20,
+      "vb": 7.0,
+      "esquiva": 12,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 20 Voo /11 Água",
+      "rd": 21,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 18,
+          "dano": "5d+6"
+        },
+        {
+          "nome": "Garra",
+          "nh": 18,
+          "dano": "5d+6"
+        },
+        {
+          "nome": "Asas",
+          "nh": 18,
+          "dano": "5d+11"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 18,
+          "dano": "5d+11"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 18,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_antigo",
+      "nome": "Dragão Negro (Antigo)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 65,
+      "dx": 10,
+      "iq": 12,
+      "ht": 15,
+      "pv": 80,
+      "vont": 13,
+      "per": 14,
+      "pf": 22,
+      "vb": 7.25,
+      "esquiva": 12,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 20 Voo /11 Água",
+      "rd": 24,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 19,
+          "dano": "7d+7"
+        },
+        {
+          "nome": "Garra",
+          "nh": 19,
+          "dano": "7d+7"
+        },
+        {
+          "nome": "Asas",
+          "nh": 19,
+          "dano": "7d+14"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 19,
+          "dano": "7d+14"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 19,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_muito_antigo",
+      "nome": "Dragão Negro (Muito Antigo)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 70,
+      "dx": 10,
+      "iq": 13,
+      "ht": 15,
+      "pv": 90,
+      "vont": 14,
+      "per": 15,
+      "pf": 24,
+      "vb": 7.5,
+      "esquiva": 13,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 21 Voo /11 Água",
+      "rd": 27,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 21,
+          "dano": "8d+7"
+        },
+        {
+          "nome": "Garra",
+          "nh": 21,
+          "dano": "8d+7"
+        },
+        {
+          "nome": "Asas",
+          "nh": 21,
+          "dano": "8d+15"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 21,
+          "dano": "8d+15"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 21,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_veneravel",
+      "nome": "Dragão Negro (Venerável)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 80,
+      "dx": 10,
+      "iq": 13,
+      "ht": 15,
+      "pv": 100,
+      "vont": 14,
+      "per": 16,
+      "pf": 27,
+      "vb": 7.5,
+      "esquiva": 13,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 23 Voo /11 Água",
+      "rd": 30,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 23,
+          "dano": "9d+8"
+        },
+        {
+          "nome": "Garra",
+          "nh": 23,
+          "dano": "9d+8"
+        },
+        {
+          "nome": "Asas",
+          "nh": 23,
+          "dano": "9d+17"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 23,
+          "dano": "9d+17"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 23,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_anciao",
+      "nome": "Dragão Negro (Ancião)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 100,
+      "dx": 10,
+      "iq": 14,
+      "ht": 16,
+      "pv": 120,
+      "vont": 15,
+      "per": 17,
+      "pf": 30,
+      "vb": 7.75,
+      "esquiva": 13,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 25 Voo /12 Água",
+      "rd": 33,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 25,
+          "dano": "11d+10"
+        },
+        {
+          "nome": "Garra",
+          "nh": 25,
+          "dano": "11d+10"
+        },
+        {
+          "nome": "Asas",
+          "nh": 25,
+          "dano": "11d+21"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 25,
+          "dano": "11d+21"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 25,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_negro_grande_anciao",
+      "nome": "Dragão Negro (Grande Ancião)",
+      "classe": "Dragão",
+      "pagina": 11,
+      "pontos": null,
+      "importavel": true,
+      "st": 110,
+      "dx": 10,
+      "iq": 15,
+      "ht": 16,
+      "pv": 135,
+      "vont": 16,
+      "per": 18,
+      "pf": 35,
+      "vb": 8.0,
+      "esquiva": 14,
+      "deslocamento": 13,
+      "deslocamento_nota": "13 / 26 Voo /12 Água",
+      "rd": 36,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 27,
+          "dano": "12d+11"
+        },
+        {
+          "nome": "Garra",
+          "nh": 27,
+          "dano": "12d+11"
+        },
+        {
+          "nome": "Asas",
+          "nh": 27,
+          "dano": "12d+23"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 27,
+          "dano": "12d+23"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 27,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_filhote",
+      "nome": "Dragão Azul (Filhote)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 13,
+      "dx": 10,
+      "iq": 10,
+      "ht": 12,
+      "pv": 19,
+      "vont": 10,
+      "per": 12,
+      "pf": 14,
+      "vb": 6.25,
+      "esquiva": 10,
+      "deslocamento": 5,
+      "deslocamento_nota": "5 / 14 Voo / 4 Cavar",
+      "rd": 5,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_muito_jovem",
+      "nome": "Dragão Azul (Muito Jovem)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 15,
+      "dx": 10,
+      "iq": 10,
+      "ht": 13,
+      "pv": 24,
+      "vont": 10,
+      "per": 12,
+      "pf": 15,
+      "vb": 6.5,
+      "esquiva": 10,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 15 Voo / 4 Cavar",
+      "rd": 8,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Asas",
+          "nh": 12,
+          "dano": "1d+2"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_jovem",
+      "nome": "Dragão Azul (Jovem)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 17,
+      "dx": 10,
+      "iq": 11,
+      "ht": 13,
+      "pv": 29,
+      "vont": 11,
+      "per": 13,
+      "pf": 16,
+      "vb": 7.0,
+      "esquiva": 12,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 15 Voo / 4 Cavar",
+      "rd": 11,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 14,
+          "dano": "1d+3"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_adolescente",
+      "nome": "Dragão Azul (Adolescente)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 28,
+      "dx": 10,
+      "iq": 12,
+      "ht": 14,
+      "pv": 35,
+      "vont": 12,
+      "per": 14,
+      "pf": 18,
+      "vb": 7.5,
+      "esquiva": 12,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 16 Voo / 4 Cavar",
+      "rd": 14,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 15,
+          "dano": "3d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 15,
+          "dano": "3d+1"
+        },
+        {
+          "nome": "Asas",
+          "nh": 15,
+          "dano": "3d+4"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 15,
+          "dano": "3d+4"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 15,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_adulto_jovem",
+      "nome": "Dragão Azul (Adulto Jovem)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 30,
+      "dx": 10,
+      "iq": 13,
+      "ht": 15,
+      "pv": 47,
+      "vont": 14,
+      "per": 16,
+      "pf": 20,
+      "vb": 8.0,
+      "esquiva": 13,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 17 Voo / 5 Cavar",
+      "rd": 17,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "3d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 16,
+          "dano": "3d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 16,
+          "dano": "3d+5"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 16,
+          "dano": "3d+5"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_adulto",
+      "nome": "Dragão Azul (Adulto)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 52,
+      "dx": 10,
+      "iq": 14,
+      "ht": 16,
+      "pv": 62,
+      "vont": 15,
+      "per": 17,
+      "pf": 22,
+      "vb": 8.25,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 18 Voo / 5 Cavar",
+      "rd": 20,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "5d+6"
+        },
+        {
+          "nome": "Garra",
+          "nh": 17,
+          "dano": "5d+6"
+        },
+        {
+          "nome": "Asas",
+          "nh": 17,
+          "dano": "5d+11"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 17,
+          "dano": "5d+11"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_experiente",
+      "nome": "Dragão Azul (Experiente)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 55,
+      "dx": 10,
+      "iq": 15,
+      "ht": 17,
+      "pv": 69,
+      "vont": 16,
+      "per": 19,
+      "pf": 25,
+      "vb": 8.5,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 19 Voo / 5 Cavar",
+      "rd": 24,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 19,
+          "dano": "6d+5"
+        },
+        {
+          "nome": "Garra",
+          "nh": 19,
+          "dano": "6d+5"
+        },
+        {
+          "nome": "Asas",
+          "nh": 19,
+          "dano": "6d+11"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 19,
+          "dano": "6d+11"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 19,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_antigo",
+      "nome": "Dragão Azul (Antigo)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 60,
+      "dx": 10,
+      "iq": 16,
+      "ht": 18,
+      "pv": 75,
+      "vont": 17,
+      "per": 20,
+      "pf": 30,
+      "vb": 8.75,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 20 Voo / 6 Cavar",
+      "rd": 27,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 21,
+          "dano": "7d+5"
+        },
+        {
+          "nome": "Garra",
+          "nh": 21,
+          "dano": "7d+5"
+        },
+        {
+          "nome": "Asas",
+          "nh": 21,
+          "dano": "7d+12"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 21,
+          "dano": "7d+12"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 21,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_muito_antigo",
+      "nome": "Dragão Azul (Muito Antigo)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 79,
+      "dx": 10,
+      "iq": 17,
+      "ht": 19,
+      "pv": 92,
+      "vont": 18,
+      "per": 21,
+      "pf": 35,
+      "vb": 8.75,
+      "esquiva": 13,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 21 Voo / 6 Cavar",
+      "rd": 30,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 23,
+          "dano": "8d+7"
+        },
+        {
+          "nome": "Garra",
+          "nh": 23,
+          "dano": "8d+7"
+        },
+        {
+          "nome": "Asas",
+          "nh": 23,
+          "dano": "8d+15"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 23,
+          "dano": "8d+15"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 23,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_veneravel",
+      "nome": "Dragão Azul (Venerável)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 103,
+      "dx": 10,
+      "iq": 18,
+      "ht": 20,
+      "pv": 115,
+      "vont": 19,
+      "per": 22,
+      "pf": 40,
+      "vb": 9.0,
+      "esquiva": 15,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 22 Voo / 7 Cavar",
+      "rd": 33,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 25,
+          "dano": "11d+10"
+        },
+        {
+          "nome": "Garra",
+          "nh": 25,
+          "dano": "11d+10"
+        },
+        {
+          "nome": "Asas",
+          "nh": 25,
+          "dano": "11d+21"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 25,
+          "dano": "11d+21"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 25,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_anciao",
+      "nome": "Dragão Azul (Ancião)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 109,
+      "dx": 10,
+      "iq": 20,
+      "ht": 21,
+      "pv": 125,
+      "vont": 21,
+      "per": 23,
+      "pf": 50,
+      "vb": 9.25,
+      "esquiva": 15,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 23 Voo / 8 Cavar",
+      "rd": 36,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 27,
+          "dano": "11d+10"
+        },
+        {
+          "nome": "Garra",
+          "nh": 27,
+          "dano": "11d+10"
+        },
+        {
+          "nome": "Asas",
+          "nh": 27,
+          "dano": "11d+21"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 27,
+          "dano": "11d+21"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 27,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_azul_grande_anciao",
+      "nome": "Dragão Azul (Grande Ancião)",
+      "classe": "Dragão",
+      "pagina": 13,
+      "pontos": null,
+      "importavel": true,
+      "st": 120,
+      "dx": 10,
+      "iq": 23,
+      "ht": 23,
+      "pv": 140,
+      "vont": 23,
+      "per": 25,
+      "pf": 60,
+      "vb": 9.5,
+      "esquiva": 15,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 25 Voo / 9 Cavar",
+      "rd": 39,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 30,
+          "dano": "13d+12"
+        },
+        {
+          "nome": "Garra",
+          "nh": 30,
+          "dano": "13d+12"
+        },
+        {
+          "nome": "Asas",
+          "nh": 30,
+          "dano": "13d+25"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 30,
+          "dano": "13d+25"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 30,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_filhote",
+      "nome": "Dragão Verde (Filhote)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 14,
+      "dx": 10,
+      "iq": 10,
+      "ht": 12,
+      "pv": 16,
+      "vont": 11,
+      "per": 13,
+      "pf": 16,
+      "vb": 6.5,
+      "esquiva": 10,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 14 Voo / 5 Água",
+      "rd": 4,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_muito_jovem",
+      "nome": "Dragão Verde (Muito Jovem)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 15,
+      "dx": 10,
+      "iq": 10,
+      "ht": 13,
+      "pv": 20,
+      "vont": 12,
+      "per": 13,
+      "pf": 17,
+      "vb": 6.75,
+      "esquiva": 10,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 14 Voo / 6 Água",
+      "rd": 7,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Asas",
+          "nh": 12,
+          "dano": "1d+2"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_jovem",
+      "nome": "Dragão Verde (Jovem)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 19,
+      "dx": 10,
+      "iq": 11,
+      "ht": 13,
+      "pv": 29,
+      "vont": 13,
+      "per": 13,
+      "pf": 18,
+      "vb": 7.0,
+      "esquiva": 12,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 15 Voo / 6 Água",
+      "rd": 10,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "2d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "2d+1"
+        },
+        {
+          "nome": "Asas",
+          "nh": 14,
+          "dano": "2d+3"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_adolescente",
+      "nome": "Dragão Verde (Adolescente)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 25,
+      "dx": 10,
+      "iq": 12,
+      "ht": 14,
+      "pv": 37,
+      "vont": 14,
+      "per": 15,
+      "pf": 22,
+      "vb": 7.75,
+      "esquiva": 12,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 15 Voo / 7 Água",
+      "rd": 13,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "2d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "2d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 14,
+          "dano": "2d+4"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 14,
+          "dano": "2d+4"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_adulto_jovem",
+      "nome": "Dragão Verde (Adulto Jovem)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 39,
+      "dx": 10,
+      "iq": 13,
+      "ht": 15,
+      "pv": 45,
+      "vont": 14,
+      "per": 16,
+      "pf": 27,
+      "vb": 8.5,
+      "esquiva": 13,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 16 Voo / 7 Água",
+      "rd": 16,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "2d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 16,
+          "dano": "2d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 16,
+          "dano": "2d+5"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 16,
+          "dano": "2d+5"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_adulto",
+      "nome": "Dragão Verde (Adulto)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 52,
+      "dx": 10,
+      "iq": 14,
+      "ht": 16,
+      "pv": 63,
+      "vont": 16,
+      "per": 18,
+      "pf": 29,
+      "vb": 9.0,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 17 Voo / 7 Água",
+      "rd": 19,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "3d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 17,
+          "dano": "3d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 17,
+          "dano": "3d+5"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 17,
+          "dano": "3d+5"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_experiente",
+      "nome": "Dragão Verde (Experiente)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 64,
+      "dx": 10,
+      "iq": 15,
+      "ht": 18,
+      "pv": 73,
+      "vont": 16,
+      "per": 19,
+      "pf": 31,
+      "vb": 9.25,
+      "esquiva": 14,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 17 Voo / 7 Água",
+      "rd": 22,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 19,
+          "dano": "4d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 19,
+          "dano": "4d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 19,
+          "dano": "4d+6"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 19,
+          "dano": "4d+6"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 19,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_antigo",
+      "nome": "Dragão Verde (Antigo)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 78,
+      "dx": 10,
+      "iq": 16,
+      "ht": 18,
+      "pv": 90,
+      "vont": 18,
+      "per": 21,
+      "pf": 35,
+      "vb": 9.5,
+      "esquiva": 14,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 18 Voo / 8 Água",
+      "rd": 25,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 20,
+          "dano": "4d+4"
+        },
+        {
+          "nome": "Garra",
+          "nh": 20,
+          "dano": "4d+4"
+        },
+        {
+          "nome": "Asas",
+          "nh": 20,
+          "dano": "4d+8"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 20,
+          "dano": "4d+8"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 20,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_muito_antigo",
+      "nome": "Dragão Verde (Muito Antigo)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 91,
+      "dx": 10,
+      "iq": 17,
+      "ht": 19,
+      "pv": 100,
+      "vont": 19,
+      "per": 22,
+      "pf": 39,
+      "vb": 9.75,
+      "esquiva": 15,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 20 Voo / 8 Água",
+      "rd": 28,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 22,
+          "dano": "5d+4"
+        },
+        {
+          "nome": "Garra",
+          "nh": 22,
+          "dano": "5d+4"
+        },
+        {
+          "nome": "Asas",
+          "nh": 22,
+          "dano": "5d+9"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 22,
+          "dano": "5d+9"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 22,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_veneravel",
+      "nome": "Dragão Verde (Venerável)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 107,
+      "dx": 10,
+      "iq": 18,
+      "ht": 20,
+      "pv": 117,
+      "vont": 21,
+      "per": 24,
+      "pf": 45,
+      "vb": 9.75,
+      "esquiva": 15,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 21 Voo / 9 Água",
+      "rd": 31,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 23,
+          "dano": "6d+5"
+        },
+        {
+          "nome": "Garra",
+          "nh": 23,
+          "dano": "6d+5"
+        },
+        {
+          "nome": "Asas",
+          "nh": 23,
+          "dano": "6d+11"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 23,
+          "dano": "6d+11"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 23,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_anciao",
+      "nome": "Dragão Verde (Ancião)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 120,
+      "dx": 10,
+      "iq": 20,
+      "ht": 22,
+      "pv": 135,
+      "vont": 23,
+      "per": 26,
+      "pf": 54,
+      "vb": 9.75,
+      "esquiva": 15,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 22 Voo / 10 Água",
+      "rd": 34,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 25,
+          "dano": "8d+7"
+        },
+        {
+          "nome": "Garra",
+          "nh": 25,
+          "dano": "8d+7"
+        },
+        {
+          "nome": "Asas",
+          "nh": 25,
+          "dano": "8d+15"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 25,
+          "dano": "8d+15"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 25,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_verde_grande_anciao",
+      "nome": "Dragão Verde (Grande Ancião)",
+      "classe": "Dragão",
+      "pagina": 15,
+      "pontos": null,
+      "importavel": true,
+      "st": 130,
+      "dx": 10,
+      "iq": 21,
+      "ht": 25,
+      "pv": 150,
+      "vont": 25,
+      "per": 29,
+      "pf": 65,
+      "vb": 9.75,
+      "esquiva": 15,
+      "deslocamento": 14,
+      "deslocamento_nota": "14 / 25 Voo / 12 Água",
+      "rd": 37,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 28,
+          "dano": "9d+8"
+        },
+        {
+          "nome": "Garra",
+          "nh": 28,
+          "dano": "9d+8"
+        },
+        {
+          "nome": "Asas",
+          "nh": 28,
+          "dano": "9d+17"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 28,
+          "dano": "9d+17"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 28,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_filhote",
+      "nome": "Dragão Vermelho (Filhote)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 17,
+      "dx": 10,
+      "iq": 10,
+      "ht": 12,
+      "pv": 20,
+      "vont": 12,
+      "per": 13,
+      "pf": 17,
+      "vb": 7.5,
+      "esquiva": 11,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 19 Voo",
+      "rd": 6,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 12,
+          "dano": "1d+3"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_muito_jovem",
+      "nome": "Dragão Vermelho (Muito Jovem)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 27,
+      "dx": 10,
+      "iq": 11,
+      "ht": 14,
+      "pv": 30,
+      "vont": 13,
+      "per": 14,
+      "pf": 18,
+      "vb": 7.75,
+      "esquiva": 11,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 20 Voo",
+      "rd": 9,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "3d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "3d+1"
+        },
+        {
+          "nome": "Asas",
+          "nh": 14,
+          "dano": "3d+4"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 14,
+          "dano": "3d+4"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_jovem",
+      "nome": "Dragão Vermelho (Jovem)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 38,
+      "dx": 10,
+      "iq": 12,
+      "ht": 14,
+      "pv": 40,
+      "vont": 14,
+      "per": 15,
+      "pf": 19,
+      "vb": 8.0,
+      "esquiva": 13,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 21 Voo",
+      "rd": 12,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 15,
+          "dano": "4d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 15,
+          "dano": "4d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 15,
+          "dano": "4d+7"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 15,
+          "dano": "4d+7"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 15,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_adolescente",
+      "nome": "Dragão Vermelho (Adolescente)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 46,
+      "dx": 10,
+      "iq": 12,
+      "ht": 15,
+      "pv": 50,
+      "vont": 16,
+      "per": 16,
+      "pf": 22,
+      "vb": 8.5,
+      "esquiva": 13,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 22 Voo",
+      "rd": 15,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "5d+4"
+        },
+        {
+          "nome": "Garra",
+          "nh": 17,
+          "dano": "5d+4"
+        },
+        {
+          "nome": "Asas",
+          "nh": 17,
+          "dano": "5d+9"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 17,
+          "dano": "5d+9"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_adulto_jovem",
+      "nome": "Dragão Vermelho (Adulto Jovem)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 60,
+      "dx": 10,
+      "iq": 13,
+      "ht": 16,
+      "pv": 70,
+      "vont": 17,
+      "per": 17,
+      "pf": 27,
+      "vb": 8.75,
+      "esquiva": 13,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 24 Voo",
+      "rd": 18,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 19,
+          "dano": "7d+5"
+        },
+        {
+          "nome": "Garra",
+          "nh": 19,
+          "dano": "7d+5"
+        },
+        {
+          "nome": "Asas",
+          "nh": 19,
+          "dano": "7d+12"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 19,
+          "dano": "7d+12"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 19,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_adulto",
+      "nome": "Dragão Vermelho (Adulto)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 73,
+      "dx": 10,
+      "iq": 14,
+      "ht": 17,
+      "pv": 85,
+      "vont": 18,
+      "per": 18,
+      "pf": 31,
+      "vb": 9.0,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 25 Voo",
+      "rd": 21,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 21,
+          "dano": "8d+7"
+        },
+        {
+          "nome": "Garra",
+          "nh": 21,
+          "dano": "8d+7"
+        },
+        {
+          "nome": "Asas",
+          "nh": 21,
+          "dano": "8d+15"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 21,
+          "dano": "8d+15"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 21,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_experiente",
+      "nome": "Dragão Vermelho (Experiente)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 90,
+      "dx": 10,
+      "iq": 15,
+      "ht": 19,
+      "pv": 110,
+      "vont": 19,
+      "per": 19,
+      "pf": 33,
+      "vb": 9.25,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 27 Voo",
+      "rd": 24,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 24,
+          "dano": "10d+9"
+        },
+        {
+          "nome": "Garra",
+          "nh": 24,
+          "dano": "10d+9"
+        },
+        {
+          "nome": "Asas",
+          "nh": 24,
+          "dano": "10d+19"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 24,
+          "dano": "10d+19"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 24,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_antigo",
+      "nome": "Dragão Vermelho (Antigo)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 119,
+      "dx": 10,
+      "iq": 17,
+      "ht": 20,
+      "pv": 130,
+      "vont": 20,
+      "per": 21,
+      "pf": 39,
+      "vb": 9.5,
+      "esquiva": 14,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 29 Voo",
+      "rd": 27,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 26,
+          "dano": "12d+11"
+        },
+        {
+          "nome": "Garra",
+          "nh": 26,
+          "dano": "12d+11"
+        },
+        {
+          "nome": "Asas",
+          "nh": 26,
+          "dano": "12d+23"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 26,
+          "dano": "12d+23"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 26,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_muito_antigo",
+      "nome": "Dragão Vermelho (Muito Antigo)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 135,
+      "dx": 10,
+      "iq": 18,
+      "ht": 22,
+      "pv": 150,
+      "vont": 22,
+      "per": 22,
+      "pf": 45,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 30 Voo",
+      "rd": 30,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 29,
+          "dano": "14d+13"
+        },
+        {
+          "nome": "Garra",
+          "nh": 29,
+          "dano": "14d+13"
+        },
+        {
+          "nome": "Asas",
+          "nh": 29,
+          "dano": "14d+27"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 29,
+          "dano": "14d+17"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 29,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_veneravel",
+      "nome": "Dragão Vermelho (Venerável)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 167,
+      "dx": 10,
+      "iq": 19,
+      "ht": 23,
+      "pv": 190,
+      "vont": 24,
+      "per": 24,
+      "pf": 53,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 31 Voo",
+      "rd": 33,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 33,
+          "dano": "17d+16"
+        },
+        {
+          "nome": "Garra",
+          "nh": 33,
+          "dano": "17d+16"
+        },
+        {
+          "nome": "Asas",
+          "nh": 33,
+          "dano": "17d+33"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 33,
+          "dano": "17d+33"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 33,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_anciao",
+      "nome": "Dragão Vermelho (Ancião)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 199,
+      "dx": 10,
+      "iq": 20,
+      "ht": 25,
+      "pv": 230,
+      "vont": 25,
+      "per": 26,
+      "pf": 62,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 32 Voo",
+      "rd": 36,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 35,
+          "dano": "20d+19"
+        },
+        {
+          "nome": "Garra",
+          "nh": 35,
+          "dano": "20d+19"
+        },
+        {
+          "nome": "Asas",
+          "nh": 35,
+          "dano": "20d+39"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 35,
+          "dano": "20d+39"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 35,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_vermelho_grande_anciao",
+      "nome": "Dragão Vermelho (Grande Ancião)",
+      "classe": "Dragão",
+      "pagina": 17,
+      "pontos": null,
+      "importavel": true,
+      "st": 255,
+      "dx": 10,
+      "iq": 22,
+      "ht": 27,
+      "pv": 290,
+      "vont": 27,
+      "per": 30,
+      "pf": 75,
+      "vb": 10.0,
+      "esquiva": 14,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 34 Voo",
+      "rd": 39,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 38,
+          "dano": "26d+25"
+        },
+        {
+          "nome": "Garra",
+          "nh": 38,
+          "dano": "26d+25"
+        },
+        {
+          "nome": "Asas",
+          "nh": 38,
+          "dano": "26d+51"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 38,
+          "dano": "26d+51"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 38,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_filhote",
+      "nome": "Dragão Branco (Filhote)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 11,
+      "dx": 10,
+      "iq": 8,
+      "ht": 11,
+      "pv": 14,
+      "vont": 10,
+      "per": 11,
+      "pf": 14,
+      "vb": 7.5,
+      "esquiva": 11,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 19 Voo / 4 Cavar",
+      "rd": 2,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_muito_jovem",
+      "nome": "Dragão Branco (Muito Jovem)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 13,
+      "dx": 10,
+      "iq": 8,
+      "ht": 11,
+      "pv": 16,
+      "vont": 11,
+      "per": 12,
+      "pf": 15,
+      "vb": 7.75,
+      "esquiva": 11,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 20 Voo / 4 Cavar",
+      "rd": 5,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d+1"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_jovem",
+      "nome": "Dragão Branco (Jovem)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 15,
+      "dx": 10,
+      "iq": 9,
+      "ht": 12,
+      "pv": 24,
+      "vont": 12,
+      "per": 14,
+      "pf": 16,
+      "vb": 8.0,
+      "esquiva": 12,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 21 Voo / 5 Cavar",
+      "rd": 8,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 13,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 13,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 13,
+          "dano": "1d+3"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 13,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_adolescente",
+      "nome": "Dragão Branco (Adolescente)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 17,
+      "dx": 10,
+      "iq": 9,
+      "ht": 13,
+      "pv": 29,
+      "vont": 13,
+      "per": 15,
+      "pf": 17,
+      "vb": 8.5,
+      "esquiva": 12,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 22 Voo / 5 Cavar",
+      "rd": 11,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 15,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 15,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 15,
+          "dano": "1d+4"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 15,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_adulto_jovem",
+      "nome": "Dragão Branco (Adulto Jovem)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 25,
+      "dx": 10,
+      "iq": 10,
+      "ht": 14,
+      "pv": 39,
+      "vont": 14,
+      "per": 16,
+      "pf": 18,
+      "vb": 8.75,
+      "esquiva": 12,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 24 Voo / 6 Cavar",
+      "rd": 14,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "2d+4"
+        },
+        {
+          "nome": "Garra",
+          "nh": 16,
+          "dano": "2d+4"
+        },
+        {
+          "nome": "Asas",
+          "nh": 16,
+          "dano": "2d+6"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 16,
+          "dano": "2d+6"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_adulto",
+      "nome": "Dragão Branco (Adulto)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 35,
+      "dx": 10,
+      "iq": 11,
+      "ht": 15,
+      "pv": 45,
+      "vont": 15,
+      "per": 17,
+      "pf": 20,
+      "vb": 9.0,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 25 Voo / 6 Cavar",
+      "rd": 17,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 18,
+          "dano": "4d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 18,
+          "dano": "4d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 18,
+          "dano": "4d+7"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 18,
+          "dano": "4d+7"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 18,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_experiente",
+      "nome": "Dragão Branco (Experiente)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 50,
+      "dx": 10,
+      "iq": 12,
+      "ht": 17,
+      "pv": 65,
+      "vont": 16,
+      "per": 18,
+      "pf": 22,
+      "vb": 9.25,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 26 Voo / 7 Cavar",
+      "rd": 20,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 19,
+          "dano": "5d+7"
+        },
+        {
+          "nome": "Garra",
+          "nh": 19,
+          "dano": "5d+7"
+        },
+        {
+          "nome": "Asas",
+          "nh": 19,
+          "dano": "5d+12"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 19,
+          "dano": "5d+12"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 19,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_antigo",
+      "nome": "Dragão Branco (Antigo)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 60,
+      "dx": 10,
+      "iq": 13,
+      "ht": 18,
+      "pv": 80,
+      "vont": 17,
+      "per": 19,
+      "pf": 24,
+      "vb": 9.5,
+      "esquiva": 14,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 27 Voo / 7 Cavar",
+      "rd": 23,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 20,
+          "dano": "7d+6"
+        },
+        {
+          "nome": "Garra",
+          "nh": 20,
+          "dano": "7d+6"
+        },
+        {
+          "nome": "Asas",
+          "nh": 20,
+          "dano": "7d+13"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 20,
+          "dano": "7d+13"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 20,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_muito_antigo",
+      "nome": "Dragão Branco (Muito Antigo)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 75,
+      "dx": 10,
+      "iq": 14,
+      "ht": 19,
+      "pv": 95,
+      "vont": 19,
+      "per": 20,
+      "pf": 27,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 28 Voo / 8 Cavar",
+      "rd": 26,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 22,
+          "dano": "8d+10"
+        },
+        {
+          "nome": "Garra",
+          "nh": 22,
+          "dano": "8d+10"
+        },
+        {
+          "nome": "Asas",
+          "nh": 22,
+          "dano": "8d+18"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 22,
+          "dano": "8d+18"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 22,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_veneravel",
+      "nome": "Dragão Branco (Venerável)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 90,
+      "dx": 10,
+      "iq": 15,
+      "ht": 21,
+      "pv": 110,
+      "vont": 21,
+      "per": 21,
+      "pf": 30,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 29 Voo / 8 Cavar",
+      "rd": 29,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 23,
+          "dano": "10d+10"
+        },
+        {
+          "nome": "Garra",
+          "nh": 23,
+          "dano": "10d+10"
+        },
+        {
+          "nome": "Asas",
+          "nh": 23,
+          "dano": "10d+20"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 23,
+          "dano": "10d+20"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 23,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_anciao",
+      "nome": "Dragão Branco (Ancião)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 100,
+      "dx": 10,
+      "iq": 16,
+      "ht": 22,
+      "pv": 125,
+      "vont": 22,
+      "per": 23,
+      "pf": 35,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 30 Voo / 9 Cavar",
+      "rd": 32,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 25,
+          "dano": "11d+11"
+        },
+        {
+          "nome": "Garra",
+          "nh": 25,
+          "dano": "11d+11"
+        },
+        {
+          "nome": "Asas",
+          "nh": 25,
+          "dano": "11d+21"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 25,
+          "dano": "11d+21"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 25,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_branco_grande_anciao",
+      "nome": "Dragão Branco (Grande Ancião)",
+      "classe": "Dragão",
+      "pagina": 19,
+      "pontos": null,
+      "importavel": true,
+      "st": 110,
+      "dx": 10,
+      "iq": 18,
+      "ht": 24,
+      "pv": 150,
+      "vont": 24,
+      "per": 25,
+      "pf": 45,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 31 Voo / 10 Cavar",
+      "rd": 35,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 27,
+          "dano": "12d+12"
+        },
+        {
+          "nome": "Garra",
+          "nh": 27,
+          "dano": "12d+12"
+        },
+        {
+          "nome": "Asas",
+          "nh": 27,
+          "dano": "12d+24"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 27,
+          "dano": "12d+24"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 27,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_filhote",
+      "nome": "Dragão de Latão (Filhote)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 11,
+      "dx": 10,
+      "iq": 10,
+      "ht": 11,
+      "pv": 14,
+      "vont": 11,
+      "per": 12,
+      "pf": 15,
+      "vb": 7.5,
+      "esquiva": 11,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 21 Voo / 4 Cavar",
+      "rd": 3,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_muito_jovem",
+      "nome": "Dragão de Latão (Muito Jovem)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 13,
+      "dx": 10,
+      "iq": 10,
+      "ht": 12,
+      "pv": 17,
+      "vont": 12,
+      "per": 14,
+      "pf": 16,
+      "vb": 7.75,
+      "esquiva": 11,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 21 Voo / 5 Cavar",
+      "rd": 6,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d+1"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_jovem",
+      "nome": "Dragão de Latão (Jovem)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 15,
+      "dx": 10,
+      "iq": 11,
+      "ht": 13,
+      "pv": 24,
+      "vont": 14,
+      "per": 15,
+      "pf": 17,
+      "vb": 8.0,
+      "esquiva": 12,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 22 Voo / 5 Cavar",
+      "rd": 9,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 13,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 13,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 13,
+          "dano": "1d+3"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 13,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_adolescente",
+      "nome": "Dragão de Latão (Adolescente)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 17,
+      "dx": 10,
+      "iq": 11,
+      "ht": 14,
+      "pv": 29,
+      "vont": 15,
+      "per": 17,
+      "pf": 18,
+      "vb": 8.5,
+      "esquiva": 12,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 22 Voo / 6 Cavar",
+      "rd": 12,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 15,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 15,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 15,
+          "dano": "1d+4"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 15,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_adulto_jovem",
+      "nome": "Dragão de Latão (Adulto Jovem)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 27,
+      "dx": 10,
+      "iq": 12,
+      "ht": 15,
+      "pv": 39,
+      "vont": 16,
+      "per": 18,
+      "pf": 19,
+      "vb": 8.75,
+      "esquiva": 12,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 23 Voo / 6 Cavar",
+      "rd": 15,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "3d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 16,
+          "dano": "3d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 16,
+          "dano": "3d+5"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 16,
+          "dano": "3d+5"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_adulto",
+      "nome": "Dragão de Latão (Adulto)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 37,
+      "dx": 10,
+      "iq": 12,
+      "ht": 16,
+      "pv": 47,
+      "vont": 17,
+      "per": 19,
+      "pf": 20,
+      "vb": 9.0,
+      "esquiva": 13,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 25 Voo / 7 Cavar",
+      "rd": 18,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 18,
+          "dano": "4d+4"
+        },
+        {
+          "nome": "Garra",
+          "nh": 18,
+          "dano": "4d+4"
+        },
+        {
+          "nome": "Asas",
+          "nh": 18,
+          "dano": "4d+8"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 18,
+          "dano": "4d+8"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 18,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_experiente",
+      "nome": "Dragão de Latão (Experiente)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 51,
+      "dx": 10,
+      "iq": 13,
+      "ht": 17,
+      "pv": 70,
+      "vont": 18,
+      "per": 20,
+      "pf": 22,
+      "vb": 9.25,
+      "esquiva": 13,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 26 Voo / 7 Cavar",
+      "rd": 21,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 19,
+          "dano": "5d+7"
+        },
+        {
+          "nome": "Garra",
+          "nh": 19,
+          "dano": "5d+7"
+        },
+        {
+          "nome": "Asas",
+          "nh": 19,
+          "dano": "5d+12"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 19,
+          "dano": "5d+12"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 19,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_antigo",
+      "nome": "Dragão de Latão (Antigo)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 62,
+      "dx": 10,
+      "iq": 13,
+      "ht": 19,
+      "pv": 90,
+      "vont": 19,
+      "per": 21,
+      "pf": 24,
+      "vb": 9.5,
+      "esquiva": 14,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 27 Voo / 8 Cavar",
+      "rd": 24,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 20,
+          "dano": "7d+6"
+        },
+        {
+          "nome": "Garra",
+          "nh": 20,
+          "dano": "7d+6"
+        },
+        {
+          "nome": "Asas",
+          "nh": 20,
+          "dano": "7d+13"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 20,
+          "dano": "7d+13"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 20,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_muito_antigo",
+      "nome": "Dragão de Latão (Muito Antigo)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 79,
+      "dx": 10,
+      "iq": 14,
+      "ht": 20,
+      "pv": 100,
+      "vont": 20,
+      "per": 22,
+      "pf": 27,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 29 Voo / 8 Cavar",
+      "rd": 27,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 22,
+          "dano": "8d+8"
+        },
+        {
+          "nome": "Garra",
+          "nh": 22,
+          "dano": "8d+8"
+        },
+        {
+          "nome": "Asas",
+          "nh": 22,
+          "dano": "8d+14"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 22,
+          "dano": "8d+14"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 22,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_veneravel",
+      "nome": "Dragão de Latão (Venerável)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 95,
+      "dx": 10,
+      "iq": 15,
+      "ht": 21,
+      "pv": 110,
+      "vont": 22,
+      "per": 24,
+      "pf": 33,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 30 Voo / 9 Cavar",
+      "rd": 30,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 23,
+          "dano": "10d+12"
+        },
+        {
+          "nome": "Garra",
+          "nh": 23,
+          "dano": "10d+12"
+        },
+        {
+          "nome": "Asas",
+          "nh": 23,
+          "dano": "10d+24"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 23,
+          "dano": "10d+24"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 23,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_anciao",
+      "nome": "Dragão de Latão (Ancião)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 110,
+      "dx": 10,
+      "iq": 16,
+      "ht": 22,
+      "pv": 125,
+      "vont": 24,
+      "per": 26,
+      "pf": 40,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 32 Voo / 10 Cavar",
+      "rd": 33,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 25,
+          "dano": "12d+12"
+        },
+        {
+          "nome": "Garra",
+          "nh": 25,
+          "dano": "12d+12"
+        },
+        {
+          "nome": "Asas",
+          "nh": 25,
+          "dano": "12d+24"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 25,
+          "dano": "12d+24"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 25,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_latao_grande_anciao",
+      "nome": "Dragão de Latão (Grande Ancião)",
+      "classe": "Dragão",
+      "pagina": 21,
+      "pontos": null,
+      "importavel": true,
+      "st": 120,
+      "dx": 10,
+      "iq": 19,
+      "ht": 24,
+      "pv": 150,
+      "vont": 26,
+      "per": 27,
+      "pf": 50,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 32 Voo / 10 Cavar",
+      "rd": 36,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 27,
+          "dano": "13d+13"
+        },
+        {
+          "nome": "Garra",
+          "nh": 27,
+          "dano": "13d+13"
+        },
+        {
+          "nome": "Asas",
+          "nh": 27,
+          "dano": "13d+26"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 27,
+          "dano": "13d+26"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 27,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_filhote",
+      "nome": "Dragão de Bronze (Filhote)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 13,
+      "dx": 10,
+      "iq": 11,
+      "ht": 11,
+      "pv": 16,
+      "vont": 12,
+      "per": 13,
+      "pf": 16,
+      "vb": 7.5,
+      "esquiva": 11,
+      "deslocamento": 4,
+      "deslocamento_nota": "4 / 20 Voo / 9 Água",
+      "rd": 5,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 13,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 13,
+          "dano": "1d+1"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 13,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_muito_jovem",
+      "nome": "Dragão de Bronze (Muito Jovem)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 15,
+      "dx": 10,
+      "iq": 12,
+      "ht": 12,
+      "pv": 18,
+      "vont": 14,
+      "per": 14,
+      "pf": 17,
+      "vb": 7.75,
+      "esquiva": 11,
+      "deslocamento": 5,
+      "deslocamento_nota": "5 / 21 Voo / 9 Água",
+      "rd": 8,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 14,
+          "dano": "1d+3"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_jovem",
+      "nome": "Dragão de Bronze (Jovem)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 17,
+      "dx": 10,
+      "iq": 13,
+      "ht": 13,
+      "pv": 25,
+      "vont": 15,
+      "per": 15,
+      "pf": 18,
+      "vb": 8.0,
+      "esquiva": 12,
+      "deslocamento": 5,
+      "deslocamento_nota": "5 / 21 Voo / 10 Água",
+      "rd": 11,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 15,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 15,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 15,
+          "dano": "1d+4"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 15,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_adolescente",
+      "nome": "Dragão de Bronze (Adolescente)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 27,
+      "dx": 10,
+      "iq": 14,
+      "ht": 14,
+      "pv": 35,
+      "vont": 16,
+      "per": 17,
+      "pf": 19,
+      "vb": 8.5,
+      "esquiva": 12,
+      "deslocamento": 5,
+      "deslocamento_nota": "5 / 22 Voo / 10 Água",
+      "rd": 14,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "3d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 16,
+          "dano": "3d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 16,
+          "dano": "3d+5"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 16,
+          "dano": "3d+5"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_adulto_jovem",
+      "nome": "Dragão de Bronze (Adulto Jovem)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 36,
+      "dx": 10,
+      "iq": 15,
+      "ht": 15,
+      "pv": 45,
+      "vont": 18,
+      "per": 18,
+      "pf": 20,
+      "vb": 8.75,
+      "esquiva": 12,
+      "deslocamento": 5,
+      "deslocamento_nota": "5 / 24 Voo / 10 Água",
+      "rd": 17,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "4d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 17,
+          "dano": "4d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 17,
+          "dano": "4d+7"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 17,
+          "dano": "4d+7"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_adulto",
+      "nome": "Dragão de Bronze (Adulto)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 55,
+      "dx": 10,
+      "iq": 16,
+      "ht": 17,
+      "pv": 60,
+      "vont": 19,
+      "per": 19,
+      "pf": 21,
+      "vb": 9.0,
+      "esquiva": 13,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 25 Voo / 10 Água",
+      "rd": 20,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 19,
+          "dano": "6d+6"
+        },
+        {
+          "nome": "Garra",
+          "nh": 19,
+          "dano": "6d+6"
+        },
+        {
+          "nome": "Asas",
+          "nh": 19,
+          "dano": "6d+12"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 19,
+          "dano": "6d+12"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 19,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_experiente",
+      "nome": "Dragão de Bronze (Experiente)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 65,
+      "dx": 10,
+      "iq": 17,
+      "ht": 19,
+      "pv": 75,
+      "vont": 20,
+      "per": 21,
+      "pf": 22,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 26 Voo / 11 Água",
+      "rd": 23,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 20,
+          "dano": "7d+8"
+        },
+        {
+          "nome": "Garra",
+          "nh": 20,
+          "dano": "7d+8"
+        },
+        {
+          "nome": "Asas",
+          "nh": 20,
+          "dano": "7d+15"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 20,
+          "dano": "7d+15"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 20,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_antigo",
+      "nome": "Dragão de Bronze (Antigo)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 75,
+      "dx": 10,
+      "iq": 18,
+      "ht": 20,
+      "pv": 90,
+      "vont": 21,
+      "per": 22,
+      "pf": 24,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 27 Voo / 11 Água",
+      "rd": 27,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 21,
+          "dano": "8d+10"
+        },
+        {
+          "nome": "Garra",
+          "nh": 21,
+          "dano": "8d+10"
+        },
+        {
+          "nome": "Asas",
+          "nh": 21,
+          "dano": "8d+18"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 21,
+          "dano": "8d+18"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 21,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_muito_antigo",
+      "nome": "Dragão de Bronze (Muito Antigo)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 85,
+      "dx": 10,
+      "iq": 19,
+      "ht": 21,
+      "pv": 105,
+      "vont": 23,
+      "per": 23,
+      "pf": 30,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 28 Voo / 11 Água",
+      "rd": 30,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 22,
+          "dano": "9d+11"
+        },
+        {
+          "nome": "Garra",
+          "nh": 22,
+          "dano": "9d+11"
+        },
+        {
+          "nome": "Asas",
+          "nh": 22,
+          "dano": "9d+20"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 22,
+          "dano": "9d+10"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 22,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_veneravel",
+      "nome": "Dragão de Bronze (Venerável)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 100,
+      "dx": 10,
+      "iq": 20,
+      "ht": 22,
+      "pv": 120,
+      "vont": 24,
+      "per": 24,
+      "pf": 35,
+      "vb": 9.5,
+      "esquiva": 14,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 30 Voo / 11 Água",
+      "rd": 33,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 25,
+          "dano": "11d+11"
+        },
+        {
+          "nome": "Garra",
+          "nh": 25,
+          "dano": "11d+11"
+        },
+        {
+          "nome": "Asas",
+          "nh": 25,
+          "dano": "11d+22"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 25,
+          "dano": "11d+22"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 25,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_anciao",
+      "nome": "Dragão de Bronze (Ancião)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 115,
+      "dx": 10,
+      "iq": 21,
+      "ht": 23,
+      "pv": 135,
+      "vont": 25,
+      "per": 26,
+      "pf": 40,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 31 Voo / 12 Água",
+      "rd": 36,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 27,
+          "dano": "12d+12"
+        },
+        {
+          "nome": "Garra",
+          "nh": 27,
+          "dano": "12d+12"
+        },
+        {
+          "nome": "Asas",
+          "nh": 27,
+          "dano": "12d+24"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 27,
+          "dano": "12d+24"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 27,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_bronze_grande_anciao",
+      "nome": "Dragão de Bronze (Grande Ancião)",
+      "classe": "Dragão",
+      "pagina": 23,
+      "pontos": null,
+      "importavel": true,
+      "st": 130,
+      "dx": 10,
+      "iq": 22,
+      "ht": 25,
+      "pv": 155,
+      "vont": 27,
+      "per": 28,
+      "pf": 50,
+      "vb": 10.0,
+      "esquiva": 15,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 32 Voo / 12 Água",
+      "rd": 39,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 29,
+          "dano": "14d+14"
+        },
+        {
+          "nome": "Garra",
+          "nh": 29,
+          "dano": "14d+14"
+        },
+        {
+          "nome": "Asas",
+          "nh": 29,
+          "dano": "14d+28"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 29,
+          "dano": "14d+28"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 29,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_filhote",
+      "nome": "Dragão de Cobre (Filhote)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 11,
+      "dx": 10,
+      "iq": 11,
+      "ht": 11,
+      "pv": 16,
+      "vont": 11,
+      "per": 12,
+      "pf": 16,
+      "vb": 7.25,
+      "esquiva": 11,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 21 Voo",
+      "rd": 4,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_muito_jovem",
+      "nome": "Dragão de Cobre (Muito Jovem)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 13,
+      "dx": 10,
+      "iq": 12,
+      "ht": 12,
+      "pv": 18,
+      "vont": 12,
+      "per": 14,
+      "pf": 17,
+      "vb": 7.75,
+      "esquiva": 12,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 21 Voo",
+      "rd": 7,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 13,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 13,
+          "dano": "1d+1"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 13,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_jovem",
+      "nome": "Dragão de Cobre (Jovem)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 15,
+      "dx": 10,
+      "iq": 13,
+      "ht": 13,
+      "pv": 25,
+      "vont": 14,
+      "per": 15,
+      "pf": 18,
+      "vb": 8.0,
+      "esquiva": 13,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 22 Voo",
+      "rd": 10,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 14,
+          "dano": "1d+3"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_adolescente",
+      "nome": "Dragão de Cobre (Adolescente)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 17,
+      "dx": 10,
+      "iq": 14,
+      "ht": 14,
+      "pv": 35,
+      "vont": 16,
+      "per": 17,
+      "pf": 19,
+      "vb": 8.5,
+      "esquiva": 13,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 22 Voo",
+      "rd": 13,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 16,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 16,
+          "dano": "1d+4"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_adulto_jovem",
+      "nome": "Dragão de Cobre (Adulto Jovem)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 25,
+      "dx": 10,
+      "iq": 15,
+      "ht": 15,
+      "pv": 45,
+      "vont": 18,
+      "per": 18,
+      "pf": 20,
+      "vb": 8.75,
+      "esquiva": 13,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 25 Voo",
+      "rd": 16,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "2d+4"
+        },
+        {
+          "nome": "Garra",
+          "nh": 17,
+          "dano": "2d+4"
+        },
+        {
+          "nome": "Asas",
+          "nh": 17,
+          "dano": "2d+6"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 17,
+          "dano": "2d+6"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_adulto",
+      "nome": "Dragão de Cobre (Adulto)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 40,
+      "dx": 10,
+      "iq": 16,
+      "ht": 17,
+      "pv": 60,
+      "vont": 19,
+      "per": 19,
+      "pf": 21,
+      "vb": 9.0,
+      "esquiva": 14,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 25 Voo",
+      "rd": 19,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 18,
+          "dano": "4d+5"
+        },
+        {
+          "nome": "Garra",
+          "nh": 18,
+          "dano": "4d+5"
+        },
+        {
+          "nome": "Asas",
+          "nh": 18,
+          "dano": "4d+9"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 18,
+          "dano": "4d+9"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 18,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_experiente",
+      "nome": "Dragão de Cobre (Experiente)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 50,
+      "dx": 10,
+      "iq": 17,
+      "ht": 18,
+      "pv": 75,
+      "vont": 20,
+      "per": 21,
+      "pf": 22,
+      "vb": 9.25,
+      "esquiva": 14,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 25 Voo",
+      "rd": 22,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 19,
+          "dano": "5d+7"
+        },
+        {
+          "nome": "Garra",
+          "nh": 19,
+          "dano": "5d+7"
+        },
+        {
+          "nome": "Asas",
+          "nh": 19,
+          "dano": "5d+12"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 19,
+          "dano": "5d+12"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 19,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_antigo",
+      "nome": "Dragão de Cobre (Antigo)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 60,
+      "dx": 10,
+      "iq": 18,
+      "ht": 19,
+      "pv": 90,
+      "vont": 21,
+      "per": 22,
+      "pf": 24,
+      "vb": 9.5,
+      "esquiva": 14,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 26 Voo",
+      "rd": 25,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 20,
+          "dano": "7d+6"
+        },
+        {
+          "nome": "Garra",
+          "nh": 20,
+          "dano": "7d+6"
+        },
+        {
+          "nome": "Asas",
+          "nh": 20,
+          "dano": "7d+13"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 20,
+          "dano": "7d+13"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 20,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_muito_antigo",
+      "nome": "Dragão de Cobre (Muito Antigo)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 70,
+      "dx": 10,
+      "iq": 19,
+      "ht": 20,
+      "pv": 100,
+      "vont": 22,
+      "per": 23,
+      "pf": 30,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 26 Voo",
+      "rd": 28,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 21,
+          "dano": "8d+8"
+        },
+        {
+          "nome": "Garra",
+          "nh": 21,
+          "dano": "8d+8"
+        },
+        {
+          "nome": "Asas",
+          "nh": 21,
+          "dano": "8d+16"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 21,
+          "dano": "8d+16"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 21,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_veneravel",
+      "nome": "Dragão de Cobre (Venerável)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 80,
+      "dx": 10,
+      "iq": 20,
+      "ht": 21,
+      "pv": 110,
+      "vont": 23,
+      "per": 24,
+      "pf": 35,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 27 Voo",
+      "rd": 31,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 23,
+          "dano": "9d+9"
+        },
+        {
+          "nome": "Garra",
+          "nh": 23,
+          "dano": "9d+9"
+        },
+        {
+          "nome": "Asas",
+          "nh": 23,
+          "dano": "9d+18"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 23,
+          "dano": "9d+18"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 23,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_anciao",
+      "nome": "Dragão de Cobre (Ancião)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 90,
+      "dx": 10,
+      "iq": 21,
+      "ht": 23,
+      "pv": 130,
+      "vont": 24,
+      "per": 26,
+      "pf": 40,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 27 Voo",
+      "rd": 34,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 25,
+          "dano": "10d+10"
+        },
+        {
+          "nome": "Garra",
+          "nh": 25,
+          "dano": "10d+10"
+        },
+        {
+          "nome": "Asas",
+          "nh": 25,
+          "dano": "10d+20"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 25,
+          "dano": "10d+20"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 25,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_cobre_grande_anciao",
+      "nome": "Dragão de Cobre (Grande Ancião)",
+      "classe": "Dragão",
+      "pagina": 25,
+      "pontos": null,
+      "importavel": true,
+      "st": 110,
+      "dx": 10,
+      "iq": 22,
+      "ht": 24,
+      "pv": 150,
+      "vont": 25,
+      "per": 27,
+      "pf": 50,
+      "vb": 9.75,
+      "esquiva": 14,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 28 Voo",
+      "rd": 37,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 27,
+          "dano": "12d+12"
+        },
+        {
+          "nome": "Garra",
+          "nh": 27,
+          "dano": "12d+12"
+        },
+        {
+          "nome": "Asas",
+          "nh": 27,
+          "dano": "12d+24"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 27,
+          "dano": "12d+24"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 27,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_filhote",
+      "nome": "Dragão de Ouro (Filhote)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 17,
+      "dx": 10,
+      "iq": 13,
+      "ht": 12,
+      "pv": 25,
+      "vont": 14,
+      "per": 14,
+      "pf": 17,
+      "vb": 7.5,
+      "esquiva": 11,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 29 Voo / 9 Água",
+      "rd": 7,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 12,
+          "dano": "1d+4"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_muito_jovem",
+      "nome": "Dragão de Ouro (Muito Jovem)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 25,
+      "dx": 10,
+      "iq": 14,
+      "ht": 13,
+      "pv": 30,
+      "vont": 15,
+      "per": 15,
+      "pf": 19,
+      "vb": 7.75,
+      "esquiva": 11,
+      "deslocamento": 9,
+      "deslocamento_nota": "9 / 30 Voo / 9 Água",
+      "rd": 10,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 13,
+          "dano": "2d+4"
+        },
+        {
+          "nome": "Garra",
+          "nh": 13,
+          "dano": "2d+4"
+        },
+        {
+          "nome": "Asas",
+          "nh": 13,
+          "dano": "2d+6"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 13,
+          "dano": "2d+6"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 13,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_jovem",
+      "nome": "Dragão de Ouro (Jovem)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 35,
+      "dx": 10,
+      "iq": 15,
+      "ht": 14,
+      "pv": 45,
+      "vont": 16,
+      "per": 16,
+      "pf": 21,
+      "vb": 8.0,
+      "esquiva": 13,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 31 Voo / 10 Água",
+      "rd": 13,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "4d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "4d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 14,
+          "dano": "4d+7"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 14,
+          "dano": "4d+7"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_adolescente",
+      "nome": "Dragão de Ouro (Adolescente)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 45,
+      "dx": 10,
+      "iq": 16,
+      "ht": 16,
+      "pv": 55,
+      "vont": 17,
+      "per": 17,
+      "pf": 25,
+      "vb": 8.5,
+      "esquiva": 13,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 32 Voo / 10 Água",
+      "rd": 16,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 16,
+          "dano": "5d+5"
+        },
+        {
+          "nome": "Garra",
+          "nh": 16,
+          "dano": "5d+5"
+        },
+        {
+          "nome": "Asas",
+          "nh": 16,
+          "dano": "5d+10"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 16,
+          "dano": "5d+10"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 16,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_adulto_jovem",
+      "nome": "Dragão de Ouro (Adulto Jovem)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 60,
+      "dx": 10,
+      "iq": 17,
+      "ht": 17,
+      "pv": 80,
+      "vont": 19,
+      "per": 20,
+      "pf": 30,
+      "vb": 8.75,
+      "esquiva": 13,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 33 Voo / 10 Água",
+      "rd": 19,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "7d+6"
+        },
+        {
+          "nome": "Garra",
+          "nh": 17,
+          "dano": "7d+6"
+        },
+        {
+          "nome": "Asas",
+          "nh": 17,
+          "dano": "7d+13"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 17,
+          "dano": "7d+10"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_adulto",
+      "nome": "Dragão de Ouro (Adulto)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 70,
+      "dx": 10,
+      "iq": 18,
+      "ht": 18,
+      "pv": 90,
+      "vont": 21,
+      "per": 22,
+      "pf": 35,
+      "vb": 9.0,
+      "esquiva": 14,
+      "deslocamento": 10,
+      "deslocamento_nota": "10 / 34 Voo / 10 Água",
+      "rd": 22,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 18,
+          "dano": "8d+8"
+        },
+        {
+          "nome": "Garra",
+          "nh": 18,
+          "dano": "8d+8"
+        },
+        {
+          "nome": "Asas",
+          "nh": 18,
+          "dano": "8d+16"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 18,
+          "dano": "8d+16"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 18,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_experiente",
+      "nome": "Dragão de Ouro (Experiente)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 90,
+      "dx": 10,
+      "iq": 19,
+      "ht": 20,
+      "pv": 100,
+      "vont": 23,
+      "per": 23,
+      "pf": 45,
+      "vb": 9.25,
+      "esquiva": 15,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 35 Voo / 11 Água",
+      "rd": 25,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 24,
+          "dano": "10d+9"
+        },
+        {
+          "nome": "Garra",
+          "nh": 24,
+          "dano": "10d+9"
+        },
+        {
+          "nome": "Asas",
+          "nh": 24,
+          "dano": "10d+19"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 24,
+          "dano": "10d+19"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 24,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_antigo",
+      "nome": "Dragão de Ouro (Antigo)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 119,
+      "dx": 10,
+      "iq": 20,
+      "ht": 21,
+      "pv": 115,
+      "vont": 25,
+      "per": 26,
+      "pf": 50,
+      "vb": 9.5,
+      "esquiva": 15,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 35 Voo / 11 Água",
+      "rd": 28,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 26,
+          "dano": "12d+11"
+        },
+        {
+          "nome": "Garra",
+          "nh": 26,
+          "dano": "12d+11"
+        },
+        {
+          "nome": "Asas",
+          "nh": 26,
+          "dano": "12d+23"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 26,
+          "dano": "12d+23"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 26,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_muito_antigo",
+      "nome": "Dragão de Ouro (Muito Antigo)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 135,
+      "dx": 10,
+      "iq": 21,
+      "ht": 22,
+      "pv": 135,
+      "vont": 26,
+      "per": 27,
+      "pf": 60,
+      "vb": 9.75,
+      "esquiva": 15,
+      "deslocamento": 11,
+      "deslocamento_nota": "11 / 35 Voo / 11 Água",
+      "rd": 31,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 29,
+          "dano": "14d+13"
+        },
+        {
+          "nome": "Garra",
+          "nh": 29,
+          "dano": "14d+13"
+        },
+        {
+          "nome": "Asas",
+          "nh": 29,
+          "dano": "14d+27"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 29,
+          "dano": "14d+17"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 29,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_veneravel",
+      "nome": "Dragão de Ouro (Venerável)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 167,
+      "dx": 10,
+      "iq": 24,
+      "ht": 24,
+      "pv": 160,
+      "vont": 27,
+      "per": 29,
+      "pf": 70,
+      "vb": 9.75,
+      "esquiva": 15,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 36 Voo / 12 Água",
+      "rd": 34,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 33,
+          "dano": "17d+16"
+        },
+        {
+          "nome": "Garra",
+          "nh": 33,
+          "dano": "17d+16"
+        },
+        {
+          "nome": "Asas",
+          "nh": 33,
+          "dano": "17d+33"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 33,
+          "dano": "17d+33"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 33,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_anciao",
+      "nome": "Dragão de Ouro (Ancião)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 199,
+      "dx": 10,
+      "iq": 27,
+      "ht": 26,
+      "pv": 180,
+      "vont": 29,
+      "per": 32,
+      "pf": 80,
+      "vb": 10.0,
+      "esquiva": 16,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 36 Voo / 12 Água",
+      "rd": 37,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 35,
+          "dano": "20d+19"
+        },
+        {
+          "nome": "Garra",
+          "nh": 35,
+          "dano": "20d+19"
+        },
+        {
+          "nome": "Asas",
+          "nh": 35,
+          "dano": "20d+39"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 35,
+          "dano": "20d+39"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 35,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_ouro_grande_anciao",
+      "nome": "Dragão de Ouro (Grande Ancião)",
+      "classe": "Dragão",
+      "pagina": 27,
+      "pontos": null,
+      "importavel": true,
+      "st": 255,
+      "dx": 10,
+      "iq": 29,
+      "ht": 28,
+      "pv": 200,
+      "vont": 33,
+      "per": 35,
+      "pf": 90,
+      "vb": 10.0,
+      "esquiva": 16,
+      "deslocamento": 12,
+      "deslocamento_nota": "12 / 36 Voo / 12 Água",
+      "rd": 40,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 38,
+          "dano": "26d+25"
+        },
+        {
+          "nome": "Garra",
+          "nh": 38,
+          "dano": "26d+25"
+        },
+        {
+          "nome": "Asas",
+          "nh": 38,
+          "dano": "26d+51"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 38,
+          "dano": "26d+51"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 38,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_filhote",
+      "nome": "Dragão de Prata (Filhote)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 13,
+      "dx": 10,
+      "iq": 12,
+      "ht": 11,
+      "pv": 20,
+      "vont": 14,
+      "per": 14,
+      "pf": 15,
+      "vb": 7.5,
+      "esquiva": 11,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 21 Voo",
+      "rd": 6,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 12,
+          "dano": "1d+1"
+        },
+        {
+          "nome": "Garra",
+          "nh": 12,
+          "dano": "1d+1"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 12,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_muito_jovem",
+      "nome": "Dragão de Prata (Muito Jovem)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 15,
+      "dx": 10,
+      "iq": 13,
+      "ht": 13,
+      "pv": 25,
+      "vont": 15,
+      "per": 15,
+      "pf": 19,
+      "vb": 7.75,
+      "esquiva": 11,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 22 Voo",
+      "rd": 9,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 13,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Garra",
+          "nh": 13,
+          "dano": "1d+2"
+        },
+        {
+          "nome": "Asas",
+          "nh": 13,
+          "dano": "1d+3"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 13,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_jovem",
+      "nome": "Dragão de Prata (Jovem)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 17,
+      "dx": 10,
+      "iq": 14,
+      "ht": 14,
+      "pv": 35,
+      "vont": 16,
+      "per": 16,
+      "pf": 21,
+      "vb": 8.0,
+      "esquiva": 12,
+      "deslocamento": 6,
+      "deslocamento_nota": "6 / 23 Voo",
+      "rd": 12,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 14,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Garra",
+          "nh": 14,
+          "dano": "1d+3"
+        },
+        {
+          "nome": "Asas",
+          "nh": 14,
+          "dano": "1d+4"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 14,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_adolescente",
+      "nome": "Dragão de Prata (Adolescente)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 25,
+      "dx": 10,
+      "iq": 15,
+      "ht": 15,
+      "pv": 55,
+      "vont": 17,
+      "per": 17,
+      "pf": 25,
+      "vb": 8.5,
+      "esquiva": 12,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 24 Voo",
+      "rd": 15,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "2d+4"
+        },
+        {
+          "nome": "Garra",
+          "nh": 17,
+          "dano": "2d+4"
+        },
+        {
+          "nome": "Asas",
+          "nh": 17,
+          "dano": "2d+6"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 17,
+          "dano": "2d+6"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_adulto_jovem",
+      "nome": "Dragão de Prata (Adulto Jovem)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 37,
+      "dx": 10,
+      "iq": 16,
+      "ht": 16,
+      "pv": 75,
+      "vont": 19,
+      "per": 18,
+      "pf": 30,
+      "vb": 8.75,
+      "esquiva": 13,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 25 Voo",
+      "rd": 18,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 17,
+          "dano": "4d+4"
+        },
+        {
+          "nome": "Garra",
+          "nh": 17,
+          "dano": "4d+4"
+        },
+        {
+          "nome": "Asas",
+          "nh": 17,
+          "dano": "4d+8"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 17,
+          "dano": "4d+8"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 17,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_adulto",
+      "nome": "Dragão de Prata (Adulto)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 45,
+      "dx": 10,
+      "iq": 18,
+      "ht": 17,
+      "pv": 90,
+      "vont": 21,
+      "per": 22,
+      "pf": 33,
+      "vb": 9.0,
+      "esquiva": 14,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 25 Voo",
+      "rd": 21,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 18,
+          "dano": "5d+5"
+        },
+        {
+          "nome": "Garra",
+          "nh": 18,
+          "dano": "5d+5"
+        },
+        {
+          "nome": "Asas",
+          "nh": 18,
+          "dano": "5d+10"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 18,
+          "dano": "5d+10"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 18,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_experiente",
+      "nome": "Dragão de Prata (Experiente)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 55,
+      "dx": 10,
+      "iq": 19,
+      "ht": 18,
+      "pv": 100,
+      "vont": 23,
+      "per": 23,
+      "pf": 35,
+      "vb": 9.25,
+      "esquiva": 14,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 25 Voo",
+      "rd": 24,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 19,
+          "dano": "6d+6"
+        },
+        {
+          "nome": "Garra",
+          "nh": 19,
+          "dano": "6d+6"
+        },
+        {
+          "nome": "Asas",
+          "nh": 19,
+          "dano": "6d+12"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 19,
+          "dano": "6d+12"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 19,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_antigo",
+      "nome": "Dragão de Prata (Antigo)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 65,
+      "dx": 10,
+      "iq": 20,
+      "ht": 19,
+      "pv": 110,
+      "vont": 25,
+      "per": 25,
+      "pf": 45,
+      "vb": 9.5,
+      "esquiva": 14,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 26 Voo",
+      "rd": 27,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 20,
+          "dano": "7d+8"
+        },
+        {
+          "nome": "Garra",
+          "nh": 20,
+          "dano": "7d+8"
+        },
+        {
+          "nome": "Asas",
+          "nh": 20,
+          "dano": "7d+15"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 20,
+          "dano": "7d+15"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 20,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_muito_antigo",
+      "nome": "Dragão de Prata (Muito Antigo)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 75,
+      "dx": 10,
+      "iq": 22,
+      "ht": 20,
+      "pv": 125,
+      "vont": 26,
+      "per": 27,
+      "pf": 50,
+      "vb": 9.75,
+      "esquiva": 15,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 27 Voo",
+      "rd": 30,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 21,
+          "dano": "8d+10"
+        },
+        {
+          "nome": "Garra",
+          "nh": 21,
+          "dano": "8d+10"
+        },
+        {
+          "nome": "Asas",
+          "nh": 21,
+          "dano": "8d+18"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 21,
+          "dano": "8d+18"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 21,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_veneravel",
+      "nome": "Dragão de Prata (Venerável)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 85,
+      "dx": 10,
+      "iq": 23,
+      "ht": 21,
+      "pv": 150,
+      "vont": 27,
+      "per": 29,
+      "pf": 60,
+      "vb": 9.75,
+      "esquiva": 15,
+      "deslocamento": 7,
+      "deslocamento_nota": "7 / 27 Voo",
+      "rd": 33,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 23,
+          "dano": "9d+11"
+        },
+        {
+          "nome": "Garra",
+          "nh": 23,
+          "dano": "9d+11"
+        },
+        {
+          "nome": "Asas",
+          "nh": 23,
+          "dano": "9d+19"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 23,
+          "dano": "9d+19"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 23,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_anciao",
+      "nome": "Dragão de Prata (Ancião)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 100,
+      "dx": 10,
+      "iq": 24,
+      "ht": 23,
+      "pv": 170,
+      "vont": 29,
+      "per": 32,
+      "pf": 70,
+      "vb": 9.75,
+      "esquiva": 15,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 27 Voo",
+      "rd": 36,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 25,
+          "dano": "11d+11"
+        },
+        {
+          "nome": "Garra",
+          "nh": 25,
+          "dano": "11d+11"
+        },
+        {
+          "nome": "Asas",
+          "nh": 25,
+          "dano": "11d+22"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 25,
+          "dano": "11d+22"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 25,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "dragao_prata_grande_anciao",
+      "nome": "Dragão de Prata (Grande Ancião)",
+      "classe": "Dragão",
+      "pagina": 29,
+      "pontos": null,
+      "importavel": true,
+      "st": 120,
+      "dx": 10,
+      "iq": 26,
+      "ht": 24,
+      "pv": 180,
+      "vont": 30,
+      "per": 33,
+      "pf": 80,
+      "vb": 10.0,
+      "esquiva": 16,
+      "deslocamento": 8,
+      "deslocamento_nota": "8 / 28 Voo",
+      "rd": 39,
+      "aparar": null,
+      "ataques": [
+        {
+          "nome": "Mordida",
+          "nh": 27,
+          "dano": "13d+13"
+        },
+        {
+          "nome": "Garra",
+          "nh": 27,
+          "dano": "13d+13"
+        },
+        {
+          "nome": "Asas",
+          "nh": 27,
+          "dano": "13d+26"
+        },
+        {
+          "nome": "Cauda",
+          "nh": 27,
+          "dano": "13d+26"
+        }
+      ],
+      "pericias": [
+        {
+          "nome": "Briga",
+          "nh": 27,
+          "tipo": "DX/M"
+        }
+      ]
+    },
+    {
+      "slug": "modelo_morto_vivo",
+      "nome": "Modelo de Morto-Vivo",
+      "classe": "Modelo",
+      "pagina": 31,
+      "pontos": 15,
+      "importavel": false
+    },
+    {
+      "slug": "lacedon",
+      "nome": "Lacedon",
+      "classe": "Modelo",
+      "pagina": 34,
+      "pontos": 11,
+      "importavel": false,
+      "nota": "Modelo sobre carniçal."
+    },
+    {
+      "slug": "livido",
+      "nome": "Lívido",
+      "classe": "Modelo",
+      "pagina": 34,
+      "pontos": 349,
+      "importavel": false
+    },
+    {
+      "slug": "lich",
+      "nome": "Lich",
+      "classe": "Modelo",
+      "pagina": 37,
+      "pontos": 613,
+      "importavel": false,
+      "nota": "Modelo para conjurador."
+    },
+    {
+      "slug": "vampiro",
+      "nome": "Vampiro",
+      "classe": "Modelo",
+      "pagina": 39,
+      "pontos": 614,
+      "importavel": false,
+      "nota": "Modelo para personagem."
+    },
+    {
+      "slug": "esqueleto",
+      "nome": "Esqueleto",
+      "classe": "Modelo",
+      "pagina": 42,
+      "pontos": -34,
+      "importavel": false
+    },
+    {
+      "slug": "zumbi",
+      "nome": "Zumbi",
+      "classe": "Modelo",
+      "pagina": 43,
+      "pontos": -137,
+      "importavel": false
+    }
+  ]
+}
