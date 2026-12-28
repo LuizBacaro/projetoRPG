@@ -28,6 +28,7 @@ from app.games.tormenta.rules.conjuracao_t20 import (
     pontos_magia_maximos_conjuracao,
 )
 from app.games.tormenta.rules.defesa_t20 import defesa_base_ca
+from app.games.tormenta.rules.distincoes_t20 import validar_pre_requisito_distincao
 from app.games.tormenta.rules.duende_t20 import validar_duende_ficha
 from app.games.tormenta.rules.melhor_amigo_t20 import validar_melhor_amigo_ficha
 from app.games.tormenta.rules.origens_t20 import (
@@ -45,6 +46,8 @@ from app.games.tormenta.rules.progressao_pv_t20 import (
 )
 from app.games.tormenta.rules.regra_versao_t20 import (
     REGRA_VERSAO_V13,
+    SUPLEMENTO_HEROIS_ARTON,
+    game_suplemento_de_ficha,
     regra_versao_de_ficha,
 )
 from app.games.tormenta.rules.tendencias_divindades_t20 import validar_devocao_v13
@@ -541,6 +544,29 @@ class TormentaPersonagemService:
             raise DadosInvalidos(motivo or "Duende inválido.")
 
     @staticmethod
+    def _validar_distincao_v13(tipo: str, ficha_json: Optional[dict]) -> None:
+        if (tipo or "").lower() != "jogador":
+            return
+        fj = dict(ficha_json or {})
+        if regra_versao_de_ficha(fj) != REGRA_VERSAO_V13:
+            return
+        raw = fj.get("distincao")
+        if not raw:
+            return
+        if not isinstance(raw, dict):
+            raise DadosInvalidos("Distinção inválida.")
+        slug = str(raw.get("slug") or "").strip()
+        if not slug:
+            return
+        if game_suplemento_de_ficha(fj) != SUPLEMENTO_HEROIS_ARTON:
+            raise DadosInvalidos(
+                "Distinções exigem o suplemento Heróis de Arton na ficha."
+            )
+        err = validar_pre_requisito_distincao(slug, fj)
+        if err:
+            raise DadosInvalidos(err)
+
+    @staticmethod
     def _preparar_ficha_json_tormenta(ficha_json: Optional[dict]) -> dict:
         """Normaliza ficha_json v1.3 (ex.: perícias treinadas pela origem)."""
         fj = dict(ficha_json or {})
@@ -745,6 +771,7 @@ class TormentaPersonagemService:
         )
         self._validar_melhor_amigo_v13(payload.tipo, ficha_prep)
         self._validar_duende_v13(payload.tipo, ficha_prep)
+        self._validar_distincao_v13(payload.tipo, ficha_prep)
         self._validar_devocao_v13(
             payload.tipo,
             ficha_prep,
@@ -1007,6 +1034,7 @@ class TormentaPersonagemService:
             self._validar_classes_variantes_v13(tipo_final, fj, nv_final)
             self._validar_melhor_amigo_v13(tipo_final, fj)
             self._validar_duende_v13(tipo_final, fj)
+            self._validar_distincao_v13(tipo_final, fj)
             div_rot = str(data.get("divindade", ent.divindade) or "").strip() or None
             self._validar_devocao_v13(tipo_final, fj, divindade_rotulo=div_rot)
         fj = self._preparar_ficha_json_tormenta(fj)

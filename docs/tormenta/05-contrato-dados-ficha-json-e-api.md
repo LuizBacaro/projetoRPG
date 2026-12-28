@@ -33,6 +33,7 @@ Documentado também em `backend/app/games/tormenta/README.md`. Resumo:
 - **Ameaça (NPC/monstro):** `ameaca` — objeto com `nd` (float; fracionários `0.25`/`0.5`; pode ser `null` com `nd_rotulo` `S`/`S+`/`?`), `nd_rotulo` opcional, `papel_combate` (`solo`|`lacaio`|`especial`), `tipo_criatura`, `percepcao`, `sentidos`, `atributos_nulos[]`, `pericias_fortes[]`, `pericias_fracas_bonus`, `acoes` (`corpo_a_corpo`|`distancia`|`especiais`|`magias`), `equipamento_tesouro`, `texto_override`. Legado do bestiário: `nd` / `tipo_criatura` / `bestiario_slug` / `bestiario_fonte` (`t20_v13` | `dda_v11`) na raiz do JSON. Catálogo unificado: `bestiario_v13.json` + `bestiario_dda_v11.json` via `GET /tormenta/regras/bestiario`. Ver `.cursor/requisitos/tormenta/13-construcao-npc-monstro.md` e RF-T12g.
 - **API Ameaça:** `GET /api/v1/tormenta/personagens/{id}/bloco-ameaca`; `POST /api/v1/tormenta/personagens/{id}/converter-ameaca`.
 - **Ferimentos v1.3:** `ficha_json.ferimentos_v13` — `{ sangrando, estavel, morto }`. `pv_atual` pode ficar negativo. Descanso: `POST .../descanso`. Sangramento: `POST .../ferimentos/sangramento`. Estabilizar: `POST .../ferimentos/estabilizar`.
+- **Distinção HA-5:** `ficha_json.distincao` — `{ slug, admissao_concluida, poderes_adquiridos[], nome_anterior? }`. Catálogo: `GET /tormenta/regras/distincoes`. Exige `game_suplemento=herois_arton`.
 
 Novas chaves devem ser **aditivas** (nunca remover silenciosamente) para compatibilidade com fichas já salvas.
 

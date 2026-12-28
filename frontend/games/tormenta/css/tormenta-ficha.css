@@ -3340,6 +3340,33 @@ article.t20-dnd-source--dragging {
     display: none;
 }
 
+.t20-distincao-wrap {
+    margin-top: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid rgba(120, 72, 48, 0.22);
+    border-radius: 8px;
+}
+.t20-distincao-titulo {
+    margin: 0 0 0.35rem;
+    font-size: 0.92rem;
+}
+.t20-distincao-label {
+    display: block;
+    margin: 0.35rem 0 0.2rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.t20-distincao-check {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+}
+.t20-distincao-poderes {
+    margin-top: 0.4rem;
+}
+
 .t20-descanso-modal {
     max-width: min(28rem, 96vw) !important;
 }

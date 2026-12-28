@@ -41,6 +41,7 @@ Skills globais do Cursor (`~/.cursor/skills-cursor/`: create-skill, babysit, PR 
 | GURPS 4E | [gurps-4e-requisitos-ficha-arena](gurps-4e-requisitos-ficha-arena/SKILL.md) |
 | CORS, 404 API, Vercel, `getApiUrl` | [arena-ttrpg-architecture](arena-ttrpg-architecture/SKILL.md) |
 | Neon, Render, migrations, dados em prod | [arena-producao-dados-neon-render](arena-producao-dados-neon-render/SKILL.md) |
+| Funções/métodos sem uso (código morto) | [dead-code-audit](dead-code-audit/SKILL.md) + subagente [dead-code-auditor](../agents/dead-code-auditor.md) |
 | Extrair texto de PDF | [pdf](../.github/skills/pdf/SKILL.md) |
 
 ---
@@ -53,6 +54,7 @@ Skills globais do Cursor (`~/.cursor/skills-cursor/`: create-skill, babysit, PR 
 |-------|--------|------------------|
 | **arena-ttrpg-architecture** | [arena-ttrpg-architecture/](arena-ttrpg-architecture/SKILL.md) | Deploy Vercel + API Render, CORS, `vercel.json`, rotas `/arena` `/dashboard`, erros 404 na API em produção, `getApiUrl` |
 | **arena-producao-dados-neon-render** | [arena-producao-dados-neon-render/](arena-producao-dados-neon-render/SKILL.md) | `DATABASE_URL`, branch Neon, PITR/backups, `alembic upgrade`, incidentes “dados sumidos”, health `/health/live` |
+| **dead-code-audit** | [dead-code-audit/](dead-code-audit/SKILL.md) | Funções e métodos definidos sem uso aparente; script `scripts/detectar_codigo_morto.py`. Não apagar sem confirmação |
 
 **Ordem típica em incidente de prod:** architecture (app responde?) → produção-dados (schema/URL corretos?).
 
@@ -81,6 +83,7 @@ Código: `backend/app/games/dnd35/`, `frontend/games/dnd35/`. Requisitos: [requi
 | [rpg-requirements-analysis](../.github/skills/rpg-requirements-analysis/SKILL.md) | Análise de regra → RF acionável (camadas: fonte / produto / técnico) |
 | [pdf](../.github/skills/pdf/SKILL.md) | Operações com PDF (extrair, mesclar, OCR) |
 | [javascript-audit](../.github/skills/javascript-audit/SKILL.md) | Auditoria ampla de JS — não para bug pontual |
+| [dead-code-audit](dead-code-audit/SKILL.md) | Funções/métodos sem uso — candidatos, não lista para apagar |
 | [frontend-design-teste](../.github/skills/frontend-design-teste/SKILL.md) | UI nova com foco em design — não para correção de API |
 | [postgresql](../.github/skills/postgresql/SKILL.md) | Migração Oracle→Postgres **.NET** — **não** é o Neon do Arena |
 
