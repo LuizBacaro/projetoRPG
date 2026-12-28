@@ -690,3 +690,46 @@ def test_mestre_nao_importa_modelo_vampiro(gurps_mestre_e_jogadores_db):
     )
     assert r.status_code == 400
     assert "modelo" in str(r.json().get("detail", "")).lower()
+
+
+def test_jogador_nao_importa_fantasy_criatura(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+    r = client.post(
+        "/api/v1/gurps/personagens/importar-fantasy-criatura",
+        json={"slug": "dragao_adulto"},
+    )
+    assert r.status_code == 400
+
+
+def test_mestre_importa_dragao_adulto_fantasy(gurps_mestre_e_jogadores_db):
+    SessionLocal, mestre, _, _ = gurps_mestre_e_jogadores_db
+    client = _build_client(SessionLocal, _usuario(mestre))
+    r = client.post(
+        "/api/v1/gurps/personagens/importar-fantasy-criatura",
+        json={"slug": "dragao_adulto", "nome": "Dragão da serra"},
+    )
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["tipo"] == "npc"
+    assert body["nome"] == "Dragão da serra"
+    assert body["st_valor"] == 32
+    assert body["extras"]["fantasy_criatura_slug"] == "dragao_adulto"
+    assert body["extras"]["rd"] == 3
+    assert body["dano_impacto"] == "2d"
+
+
+def test_mestre_importa_template_assassino_fantasy(gurps_mestre_e_jogadores_db):
+    SessionLocal, mestre, _, _ = gurps_mestre_e_jogadores_db
+    client = _build_client(SessionLocal, _usuario(mestre))
+    r = client.post(
+        "/api/v1/gurps/personagens/importar-fantasy-template",
+        json={"slug": "assassino", "nome": "Sombra de Yrth"},
+    )
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["tipo"] == "npc"
+    assert body["nome"] == "Sombra de Yrth"
+    assert body["conceito"] == "Assassino"
+    assert body["pontos_total"] == 125
+    assert body["extras"]["template_fantasy"] == "assassino"

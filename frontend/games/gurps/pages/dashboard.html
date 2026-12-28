@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/games/dnd35/css/variables.css" />
     <link rel="stylesheet" href="/games/dnd35/css/layout.css" />
     <link rel="stylesheet" href="/games/dnd35/css/dashboard.css?v=23" />
-    <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20261228g3" />
+    <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20261228g5" />
     <link rel="stylesheet" href="../css/gurps-arena.css?v=20261228g2" />
 </head>
 <body>
@@ -44,6 +44,7 @@
             <div class="gurps-dash-toolbar">
                 <a class="gurps-btn-novo" id="gurpsLinkNovaFicha" href="ficha-personagem.html">+ Nova ficha</a>
                 <button type="button" class="gurps-btn-novo" id="gurpsBtnBestiario" hidden>Bestiário</button>
+                <button type="button" class="gurps-btn-novo" id="gurpsBtnYrth" hidden>Yrth</button>
                 <label class="filter-chip">
                     <input type="checkbox" id="chkMeus" />
                     Só meus
@@ -104,6 +105,16 @@
                         <div class="dash-form-group">
                             <label>Descrição</label>
                             <textarea id="campanhaDescricao" rows="2" maxlength="500" placeholder="Resumo (opcional)"></textarea>
+                        </div>
+                        <div class="dash-form-group" id="campanhaManaGroup" hidden>
+                            <label for="campanhaManaNivel">Mana da mesa</label>
+                            <select id="campanhaManaNivel">
+                                <option value="nenhum">Sem mana</option>
+                                <option value="baixo">Mana baixa</option>
+                                <option value="normal" selected>Mana normal</option>
+                                <option value="alto">Mana alta</option>
+                                <option value="muito_alto">Mana muito alta</option>
+                            </select>
                         </div>
                         <div class="dash-form-group">
                             <label>Participantes</label>
@@ -325,6 +336,36 @@
     </div>
 </dialog>
 
+<dialog id="gurpsDialogYrth" class="gurps-bestiario-modal">
+    <div class="gurps-bestiario-modal-inner">
+        <div class="gurps-bestiario-hd">
+            <h2>Yrth — NPC</h2>
+            <button type="button" class="gurps-bestiario-fechar" id="gurpsYrthFechar" aria-label="Fechar">×</button>
+        </div>
+        <p id="gurpsYrthHint" class="gurps-bestiario-hint">Dragões de Yrth: importa os atributos do catálogo como NPC.</p>
+        <div class="filtros-escopo">
+            <button type="button" class="filter-btn filter-btn-escopo active" data-yrth-tipo="criatura">Criaturas</button>
+            <button type="button" class="filter-btn filter-btn-escopo" data-yrth-tipo="template">Templates</button>
+        </div>
+        <div class="gurps-bestiario-layout">
+            <div>
+                <div id="gurpsYrthLista" class="gurps-bestiario-lista" role="listbox" aria-label="Catálogo de Yrth"></div>
+            </div>
+            <div id="gurpsYrthPreview" class="gurps-bestiario-preview">
+                <p class="gurps-bestiario-hint">Selecione um item para ver o resumo.</p>
+            </div>
+        </div>
+        <div class="gurps-bestiario-nome">
+            <label for="gurpsYrthNome">Nome na mesa (opcional)</label>
+            <input id="gurpsYrthNome" type="text" maxlength="120" placeholder="Ex.: Dragão da serra" />
+        </div>
+        <div class="gurps-bestiario-acoes">
+            <button type="button" class="btn-dash-cancel" id="gurpsYrthCancelar">Cancelar</button>
+            <button type="button" class="gurps-btn-novo" id="gurpsYrthImportar" disabled>Importar NPC</button>
+        </div>
+    </div>
+</dialog>
+
 <dialog id="arenaActionModal" class="gurps-arena-action-modal">
     <form method="dialog" id="arenaActionForm" class="gurps-arena-action-form">
         <h3 class="gurps-arena-action-title">Ação de combate</h3>
@@ -399,8 +440,9 @@
 </script>
 <script src="/games/dnd35/js/ui/ModalConfirm.js"></script>
 <script src="/js/shared/personagem-rotulo.js?v=1"></script>
-<script src="../js/services/GurpsPersonagemService.js?v=20261228g3"></script>
+<script src="../js/services/GurpsPersonagemService.js?v=20261228g4"></script>
 <script src="../js/gurps-bestiario-import.js?v=20261228g3"></script>
+<script src="../js/gurps-fantasy-yrth-import.js?v=20261228g4"></script>
 <script src="../js/services/GurpsCampanhaService.js?v=20260707solic"></script>
 <script src="../js/gurps-dashboard-solicitacoes-campanha.js?v=20260708pedidos"></script>
 <script src="../js/services/GurpsCombateService.js"></script>
@@ -422,6 +464,8 @@
         if (nova) nova.href = 'ficha-personagem.html?ambientacao=fantasy';
         const mana = document.getElementById('gurpsFantasyMana');
         if (mana) mana.hidden = false;
+        const manaGroup = document.getElementById('campanhaManaGroup');
+        if (manaGroup) manaGroup.hidden = false;
         document.title = 'Dashboard GURPS Fantasy — Arena TTRPG';
     }
     const ps = new GurpsPersonagemService();
@@ -445,15 +489,18 @@
         const arenaTab = document.getElementById('tabBtnArenaGurps');
         const arenaSection = document.getElementById('tab-arena');
         const btnBestiario = document.getElementById('gurpsBtnBestiario');
+        const btnYrth = document.getElementById('gurpsBtnYrth');
         if (!isGmGurps) {
             if (arenaTab) arenaTab.style.display = 'none';
             if (arenaSection && arenaSection.classList.contains('active')) {
                 tab('combatentes');
             }
             if (btnBestiario) btnBestiario.hidden = true;
+            if (btnYrth) btnYrth.hidden = true;
         } else {
             if (arenaTab) arenaTab.style.removeProperty('display');
             if (btnBestiario) btnBestiario.hidden = false;
+            if (btnYrth) btnYrth.hidden = !ambientacaoFantasy;
         }
     }
 
@@ -1041,6 +1088,27 @@
         }).join('');
     }
 
+    function atualizarHintManaFantasy() {
+        if (!ambientacaoFantasy) return;
+        const mana = document.getElementById('gurpsFantasyMana');
+        if (!mana) return;
+        const nomes = {
+            nenhum: 'Sem mana',
+            baixo: 'Mana baixa',
+            normal: 'Mana normal',
+            alto: 'Mana alta',
+            muito_alto: 'Mana muito alta',
+        };
+        const comMana = (campanhasCache || []).filter((c) => c.mana_nivel);
+        if (!comMana.length) {
+            mana.textContent = 'Mana da mesa: escolha o nível ao criar a campanha (sem mana, baixa, normal, alta ou muito alta).';
+            return;
+        }
+        mana.textContent = comMana
+            .map((c) => `${c.nome}: ${nomes[c.mana_nivel] || c.mana_nivel}`)
+            .join(' · ');
+    }
+
     function renderizarListaCampanhas() {
         const lista = document.getElementById('listaCampanhas');
         if (!lista) return;
@@ -1048,6 +1116,13 @@
             lista.innerHTML = '<p class="dash-divcustom-vazio">Nenhuma campanha cadastrada.</p>';
             return;
         }
+        const manaNomes = {
+            nenhum: 'Sem mana',
+            baixo: 'Mana baixa',
+            normal: 'Mana normal',
+            alto: 'Mana alta',
+            muito_alto: 'Mana muito alta',
+        };
         lista.innerHTML = campanhasCache.map((campanha) => `
             <div class="dash-divcustom-card">
                 <div class="dash-divcustom-card-head">
@@ -1059,6 +1134,7 @@
                 </div>
                 <div class="dash-divcustom-card-meta">
                     <span><b>Personagens:</b> ${Number(campanha.total_personagens || 0)}</span>
+                    ${ambientacaoFantasy && campanha.mana_nivel ? `<span><b>Mana:</b> ${escapeHtml(manaNomes[campanha.mana_nivel] || campanha.mana_nivel)}</span>` : ''}
                 </div>
                 ${campanha.descricao ? `<p class="dash-divcustom-card-desc">${escapeHtml(campanha.descricao)}</p>` : ''}
             </div>
@@ -1101,6 +1177,8 @@
         if (badge) { badge.hidden = true; badge.textContent = ''; }
         if (btnCancel) btnCancel.hidden = true;
         if (btnSalvar) btnSalvar.textContent = 'Criar campanha';
+        const manaSel = document.getElementById('campanhaManaNivel');
+        if (manaSel) manaSel.value = ambientacaoFantasy ? 'normal' : '';
         renderizarChecklistPersonagensCampanha(new Set());
     }
 
@@ -1113,6 +1191,8 @@
         const btnSalvar = document.getElementById('btnSalvarCampanha');
         if (inputNome) inputNome.value = campanha.nome || '';
         if (inputDesc) inputDesc.value = campanha.descricao || '';
+        const manaSel = document.getElementById('campanhaManaNivel');
+        if (manaSel) manaSel.value = campanha.mana_nivel || (ambientacaoFantasy ? 'normal' : '');
         if (badge) {
             badge.textContent = `Editando: ${campanha.nome || ''}`;
             badge.hidden = false;
@@ -1327,6 +1407,7 @@
             );
             renderizarChecklistPersonagensCampanha();
             renderizarListaCampanhas();
+            atualizarHintManaFantasy();
             if (gurpsCampanhasSubabaAtiva() === 'sessoes') {
                 atualizarSelectCampanhasSessaoGurps();
                 await carregarSessoesMestreGurps();
@@ -1361,6 +1442,9 @@
                 ev.preventDefault();
                 const nome = (document.getElementById('campanhaNome')?.value || '').trim();
                 const descricao = (document.getElementById('campanhaDescricao')?.value || '').trim();
+                const manaNivel = ambientacaoFantasy
+                    ? (document.getElementById('campanhaManaNivel')?.value || 'normal')
+                    : '';
                 const personagemIds = coletarPersonagensCampanhaSelecionados();
                 if (!nome) {
                     Toast.error('Informe o nome da campanha.');
@@ -1372,6 +1456,7 @@
                             nome,
                             descricao,
                             personagem_ids: personagemIds,
+                            mana_nivel: manaNivel,
                         });
                         Toast.success('Campanha atualizada.');
                     } else {
@@ -1379,6 +1464,7 @@
                             nome,
                             descricao,
                             personagem_ids: personagemIds,
+                            mana_nivel: manaNivel,
                         });
                         Toast.success('Campanha criada.');
                     }
@@ -1457,6 +1543,13 @@
         });
     }
 
+    if (window.GurpsFantasyYrthImport) {
+        window.GurpsFantasyYrthImport.init({
+            service: ps,
+            onImported: () => loadPersonagens(),
+        });
+    }
+
     (async () => {
         if (!isGmGurps && AuthService.carregarPodeMestrarNoJogoAtual) {
             const ok = await AuthService.carregarPodeMestrarNoJogoAtual();
@@ -1467,6 +1560,15 @@
             }
         }
         loadPersonagens().finally(() => refreshArena());
+        if (ambientacaoFantasy) {
+            try {
+                const campanhas = await cs.listar();
+                campanhasCache = Array.isArray(campanhas) ? campanhas : [];
+                atualizarHintManaFantasy();
+            } catch (_) {
+                /* hint permanece no texto padrão */
+            }
+        }
         if (window.GurpsCampanhaSolicitacoesMestre?.iniciarPolling) {
             window.GurpsCampanhaSolicitacoesMestre.iniciarPolling(
                 {

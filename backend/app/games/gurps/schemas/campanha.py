@@ -12,12 +12,14 @@ class GurpsCampanhaCreate(BaseModel):
     nome: str = Field(..., max_length=120)
     descricao: Optional[str] = Field(None, max_length=500)
     personagem_ids: Optional[List[int]] = None
+    mana_nivel: Optional[str] = Field("", max_length=20)
 
 
 class GurpsCampanhaUpdate(BaseModel):
     nome: Optional[str] = Field(None, max_length=120)
     descricao: Optional[str] = Field(None, max_length=500)
     personagem_ids: Optional[List[int]] = None
+    mana_nivel: Optional[str] = Field(None, max_length=20)
 
 
 class GurpsCampanhaAssociarPersonagens(BaseModel):
@@ -33,6 +35,7 @@ class GurpsCampanhaResponse(BaseModel):
     mestre_id: int
     nome: str
     descricao: Optional[str] = ""
+    mana_nivel: str = ""
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     total_personagens: int = 0

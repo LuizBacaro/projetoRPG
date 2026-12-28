@@ -305,6 +305,32 @@ class GurpsPersonagemService:
         payload = mapear_bestiario_para_create(slug, nome_override=nome_override)
         return self.criar(usuario, payload)
 
+    def importar_fantasy_criatura(
+        self,
+        usuario: Usuario,
+        slug: str,
+        nome_override: Optional[str] = None,
+    ) -> GurpsPersonagemResponse:
+        from app.games.gurps.rules.fantasy_import import (
+            mapear_fantasy_criatura_para_create,
+        )
+
+        payload = mapear_fantasy_criatura_para_create(slug, nome_override=nome_override)
+        return self.criar(usuario, payload)
+
+    def importar_fantasy_template(
+        self,
+        usuario: Usuario,
+        slug: str,
+        nome_override: Optional[str] = None,
+    ) -> GurpsPersonagemResponse:
+        from app.games.gurps.rules.fantasy_import import (
+            mapear_fantasy_template_para_create,
+        )
+
+        payload = mapear_fantasy_template_para_create(slug, nome_override=nome_override)
+        return self.criar(usuario, payload)
+
     def atualizar(
         self, personagem_id: int, payload: GurpsPersonagemUpdate
     ) -> GurpsPersonagemResponse:

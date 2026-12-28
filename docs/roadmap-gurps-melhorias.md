@@ -73,7 +73,7 @@
 3. Reescrever `.cursor/requisitos/gurps/*.md` — vários ficheiros ainda descrevem d20, não GURPS 4E.
 4. Smoke da ficha e da arena GURPS no ambiente local/produção.
 5. Checklist operacional §8.1 (catálogo `lite-ficha` em produção) continua aberta.
-6. Fantasy: templates e criaturas já entram no catálogo; falta aplicar criatura como NPC na mesa e gravar o nível de mana na campanha.
+6. Fantasy: mana na campanha e importação de criatura/template como NPC — feito nesta sequência.
 7. Bestiário 1 já importa monstros na mesa. Modelos (vampiro, lich, zumbi, esqueleto) ainda pedem ficha base.
 
 #### Feito nesta retomada (28 dez 2026)
@@ -82,6 +82,8 @@
 - Arena: manobra e postura no seletor, gasto de PF e NH puxado das perícias/magias da ficha.
 - Jogo **GURPS Fantasy** no hub, com raças, templates, dragões e níveis de mana de Yrth.
 - Bestiário 1: catálogo, busca e importação de monstro para a arena.
+- Fantasy: `mana_nivel` na campanha; criaturas e templates de Yrth entram na mesa como NPC.
+- Hub com 5 jogos: ícones menores no anel e logo próprio de GURPS Fantasy.
 - Mapeamento da Ficha Aprimorada (abaixo).
 
 - Proximo recomendado: grimório de magia **ou** pré-requisitos de V/D, conforme a mesa.

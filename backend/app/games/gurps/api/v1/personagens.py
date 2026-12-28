@@ -17,6 +17,7 @@ from app.games.gurps.catalogs.fantasy_catalog import carregar_catalogo_fantasy
 from app.games.gurps.catalogs.lite_catalog import carregar_catalogo_lite_ficha
 from app.games.gurps.schemas.personagem import (
     GurpsBestiarioImportRequest,
+    GurpsFantasyImportRequest,
     GurpsPersonagemCreate,
     GurpsPersonagemResponse,
     GurpsPersonagemUpdate,
@@ -143,6 +144,44 @@ def importar_bestiario(
 ):
     try:
         return service.importar_do_bestiario(usuario_atual, payload.slug, payload.nome)
+    except (ArenaBaseException, DadosInvalidos) as e:
+        code = getattr(e, "status_code", 422)
+        raise HTTPException(status_code=code, detail=getattr(e, "message", str(e)))
+
+
+@router.post(
+    "/importar-fantasy-criatura",
+    response_model=GurpsPersonagemResponse,
+    status_code=201,
+)
+def importar_fantasy_criatura(
+    payload: GurpsFantasyImportRequest,
+    service: GurpsPersonagemService = Depends(get_gurps_personagem_service),
+    usuario_atual: Usuario = Depends(get_usuario_atual),
+):
+    try:
+        return service.importar_fantasy_criatura(
+            usuario_atual, payload.slug, payload.nome
+        )
+    except (ArenaBaseException, DadosInvalidos) as e:
+        code = getattr(e, "status_code", 422)
+        raise HTTPException(status_code=code, detail=getattr(e, "message", str(e)))
+
+
+@router.post(
+    "/importar-fantasy-template",
+    response_model=GurpsPersonagemResponse,
+    status_code=201,
+)
+def importar_fantasy_template(
+    payload: GurpsFantasyImportRequest,
+    service: GurpsPersonagemService = Depends(get_gurps_personagem_service),
+    usuario_atual: Usuario = Depends(get_usuario_atual),
+):
+    try:
+        return service.importar_fantasy_template(
+            usuario_atual, payload.slug, payload.nome
+        )
     except (ArenaBaseException, DadosInvalidos) as e:
         code = getattr(e, "status_code", 422)
         raise HTTPException(status_code=code, detail=getattr(e, "message", str(e)))

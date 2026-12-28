@@ -133,4 +133,26 @@ class GurpsPersonagemService {
         });
         return this._handleResponse(res, 'Erro ao importar criatura');
     }
+
+    async importarFantasyCriatura(slug, nome) {
+        const body = { slug: String(slug || '').trim() };
+        if (nome) body.nome = String(nome).trim();
+        const res = await fetch(this._url('/importar-fantasy-criatura'), {
+            method: 'POST',
+            headers: this._headers(true),
+            body: JSON.stringify(body),
+        });
+        return this._handleResponse(res, 'Erro ao importar criatura de Yrth');
+    }
+
+    async importarFantasyTemplate(slug, nome) {
+        const body = { slug: String(slug || '').trim() };
+        if (nome) body.nome = String(nome).trim();
+        const res = await fetch(this._url('/importar-fantasy-template'), {
+            method: 'POST',
+            headers: this._headers(true),
+            body: JSON.stringify(body),
+        });
+        return this._handleResponse(res, 'Erro ao importar template de Yrth');
+    }
 }

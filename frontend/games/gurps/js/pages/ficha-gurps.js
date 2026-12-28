@@ -275,7 +275,9 @@
     }
 
     function ehFichaBestiario() {
-        return Boolean(window.__gurpsBestiarioSlug);
+        return Boolean(
+            window.__gurpsBestiarioSlug || window.__gurpsFantasyCriaturaSlug
+        );
     }
 
     /** Recalcula na ficha o que o backend deriva (Lite). */
@@ -970,6 +972,7 @@
             rd_raca: rdRaca,
             armadura_rd: rdArmadura,
             bestiario_slug: window.__gurpsBestiarioSlug || '',
+            fantasy_criatura_slug: window.__gurpsFantasyCriaturaSlug || '',
             bestiario_fonte: window.__gurpsBestiarioFonte || '',
             pagina: window.__gurpsBestiarioPagina ?? null,
             ataques: Array.isArray(window.__gurpsBestiarioAtaques)
@@ -1021,13 +1024,16 @@
         if (o.raca_aplicada) window.__gurpsRacaAplicada = String(o.raca_aplicada);
         if (o.template_fantasy) setVal('#fg_template', o.template_fantasy);
         window.__gurpsBestiarioSlug = o.bestiario_slug ? String(o.bestiario_slug) : '';
+        window.__gurpsFantasyCriaturaSlug = o.fantasy_criatura_slug
+            ? String(o.fantasy_criatura_slug)
+            : '';
         window.__gurpsBestiarioFonte = o.bestiario_fonte ? String(o.bestiario_fonte) : '';
         window.__gurpsBestiarioPagina = o.pagina ?? null;
         window.__gurpsBestiarioAtaques = Array.isArray(o.ataques) ? o.ataques : [];
         const rdNat =
             o.rd_natural != null
                 ? Number(o.rd_natural)
-                : o.bestiario_slug
+                : o.bestiario_slug || o.fantasy_criatura_slug
                   ? Number(o.rd || 0)
                   : 0;
         window.__gurpsRdNatural = Number.isFinite(rdNat) ? Math.max(0, rdNat) : 0;

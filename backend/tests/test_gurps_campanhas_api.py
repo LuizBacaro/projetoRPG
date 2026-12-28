@@ -254,3 +254,27 @@ def test_listar_disponiveis_retorna_campanhas(gurps_mestre_e_jogadores_db):
     r = c_jog.get("/api/v1/gurps/campanhas/disponiveis")
     assert r.status_code == 200
     assert "Camp Publica GURPS" in {c["nome"] for c in r.json()}
+
+
+def test_mestre_grava_mana_nivel_na_campanha(gurps_mestre_e_jogadores_db):
+    SessionLocal, mestre, _, _ = gurps_mestre_e_jogadores_db
+    c_mestre = _client_campanhas(SessionLocal, _usuario(mestre))
+    r = c_mestre.post(
+        "/api/v1/gurps/campanhas",
+        json={"nome": "Yrth Mana", "mana_nivel": "alto"},
+    )
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["mana_nivel"] == "alto"
+    cid = body["id"]
+    r2 = c_mestre.put(
+        f"/api/v1/gurps/campanhas/{cid}",
+        json={"mana_nivel": "baixo"},
+    )
+    assert r2.status_code == 200, r2.text
+    assert r2.json()["mana_nivel"] == "baixo"
+    r3 = c_mestre.post(
+        "/api/v1/gurps/campanhas",
+        json={"nome": "Mana invalida", "mana_nivel": "arcana"},
+    )
+    assert r3.status_code == 400

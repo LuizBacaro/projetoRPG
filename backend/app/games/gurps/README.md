@@ -14,8 +14,8 @@ O backend GURPS segue **Lite primeiro**:
 
 | Prefixo | Descrição |
 |--------|-----------|
-| `/gurps/personagens` | CRUD da ficha (atributos, vantagens, desvantagens, perícias, totais de pontos). Catálogos: `/catalogo/lite-ficha`, `/catalogo/equipamentos`, `/catalogo/fantasy`, `/catalogo/bestiario`. Importação: `POST /importar-bestiario`. |
-| `/gurps/campanhas` | Campanhas (mestre/admin). |
+| `/gurps/personagens` | CRUD da ficha (atributos, vantagens, desvantagens, perícias, totais de pontos). Catálogos: `/catalogo/lite-ficha`, `/catalogo/equipamentos`, `/catalogo/fantasy`, `/catalogo/bestiario`. Importação: `POST /importar-bestiario`, `POST /importar-fantasy-criatura`, `POST /importar-fantasy-template`. |
+| `/gurps/campanhas` | Campanhas (mestre/admin). Campo `mana_nivel` (Fantasy: nenhum/baixo/normal/alto/muito_alto). |
 | `/gurps/combate` | Arena: iniciar / status / avançar turno / finalizar (lista de IDs separada do combate D&D 3.5). |
 
 Todas as rotas usam `dependencies=[Depends(requer_game_gurps)]` — com `MULTI_GAME_STRICT_MODE=true`, o JWT deve trazer `game_slug=gurps` ou `game_slug=gurps_fantasy`. O jogo Fantasy reusa estas páginas e APIs.
@@ -56,6 +56,7 @@ Páginas em `frontend/games/gurps/pages/` (`dashboard.html`, `ficha-personagem.h
 - `raca_aplicada`: slug da raça cujos modificadores já foram somados nos atributos.
 - `rd_raca`: RD racial somada à RD da armadura em `rd`.
 - `template_fantasy`: slug do tipo de personagem Fantasy.
+- `fantasy_criatura_slug`: criatura de Yrth importada como NPC (stats do catálogo, sem recálculo Lite).
 - `status` / `reputacao`: campos da Ficha Aprimorada.
 
 ### Regra de evolução para colunas
