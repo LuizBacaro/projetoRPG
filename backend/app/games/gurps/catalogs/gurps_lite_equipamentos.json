@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "fonte": "GURPS 4E Módulo Básico Lite, tabelas de armaduras, escudos e armas.",
+    "nota_legal": "Somente estatísticas mecânicas; sem texto do livro."
+  },
+  "armaduras": [
+    {"slug": "laudel", "nome": "Laudel", "rd": 1, "custo": 150, "peso_kg": 6, "pagina": 18},
+    {"slug": "loriga_couro", "nome": "Loriga de Couro", "rd": 2, "custo": 340, "peso_kg": 9.75, "pagina": 18},
+    {"slug": "loriga_escamas", "nome": "Loriga de Escamas", "rd": 3, "custo": 610, "peso_kg": 24.5, "pagina": 18},
+    {"slug": "cota_malha", "nome": "Cota de Malha", "rd": 4, "custo": 645, "peso_kg": 29, "pagina": 18},
+    {"slug": "lamelar_aco", "nome": "Armadura Lamelar de Aço", "rd": 5, "custo": 1360, "peso_kg": 32, "pagina": 18},
+    {"slug": "placas", "nome": "Armadura de Placas", "rd": 6, "custo": 4040, "peso_kg": 49.25, "pagina": 18},
+    {"slug": "colete_campanha", "nome": "Colete de Campanha", "rd": 7, "custo": 500, "peso_kg": 10, "pagina": 18},
+    {"slug": "colete_balistico", "nome": "Colete Balístico", "rd": 8, "custo": 400, "peso_kg": 1, "pagina": 18},
+    {"slug": "colete_tatico", "nome": "Colete Tático Militar", "rd": 12, "custo": 900, "peso_kg": 4.5, "pagina": 18}
+  ],
+  "escudos": [
+    {"slug": "escudo_pequeno", "nome": "Escudo Pequeno", "bd": 1, "custo": 40, "peso_kg": 4, "pagina": 19},
+    {"slug": "escudo_medio", "nome": "Escudo Médio", "bd": 2, "custo": 60, "peso_kg": 7.5, "pagina": 19},
+    {"slug": "escudo_grande", "nome": "Escudo Grande", "bd": 3, "custo": 90, "peso_kg": 12.5, "pagina": 19}
+  ],
+  "armas": [
+    {"slug": "machado", "nome": "Machado", "pericia": "Machado/Maça", "dano": "bal+2", "tipo_dano": "corte", "custo": 50, "peso_kg": 2, "st_min": 11, "nt": 0, "alcance": "corpo", "pagina": 20},
+    {"slug": "maca", "nome": "Maça", "pericia": "Machado/Maça", "dano": "bal+3", "tipo_dano": "contusao", "custo": 50, "peso_kg": 2.5, "st_min": 12, "nt": 2, "alcance": "corpo", "pagina": 20},
+    {"slug": "soqueira", "nome": "Soqueira", "pericia": "Briga", "dano": "gdp", "tipo_dano": "contusao", "custo": 10, "peso_kg": 0.12, "st_min": null, "nt": 1, "alcance": "corpo", "pagina": 20},
+    {"slug": "montante", "nome": "Montante", "pericia": "Espadas de Lâmina Larga", "dano": "bal+1", "tipo_dano": "corte", "custo": 500, "peso_kg": 1.5, "st_min": 10, "nt": 2, "alcance": "corpo", "pagina": 20},
+    {"slug": "facao", "nome": "Facão", "pericia": "Faca", "dano": "bal-2", "tipo_dano": "corte", "custo": 40, "peso_kg": 0.5, "st_min": 6, "nt": 0, "alcance": "corpo", "pagina": 20},
+    {"slug": "acha_armas", "nome": "Acha d'armas", "pericia": "Armas de Haste", "dano": "bal+4", "tipo_dano": "corte", "custo": 120, "peso_kg": 5, "st_min": 12, "nt": 3, "alcance": "corpo", "duas_maos": true, "pagina": 20},
+    {"slug": "florete", "nome": "Florete", "pericia": "Florete", "dano": "gdp+1", "tipo_dano": "perfuracao", "custo": 500, "peso_kg": 1.37, "st_min": 9, "nt": 4, "alcance": "corpo", "pagina": 20},
+    {"slug": "gladio", "nome": "Gládio", "pericia": "Espada Curta", "dano": "bal", "tipo_dano": "corte", "custo": 400, "peso_kg": 1, "st_min": 8, "nt": 2, "alcance": "corpo", "pagina": 20},
+    {"slug": "lanca", "nome": "Lança", "pericia": "Lança", "dano": "gdp+2", "tipo_dano": "perfuracao", "custo": 40, "peso_kg": 2, "st_min": 9, "nt": 0, "alcance": "corpo", "pagina": 21},
+    {"slug": "cajado", "nome": "Cajado", "pericia": "Bastão", "dano": "bal+2", "tipo_dano": "contusao", "custo": 10, "peso_kg": 2, "st_min": 7, "nt": 0, "alcance": "corpo", "duas_maos": true, "pagina": 21},
+    {"slug": "espadao", "nome": "Espadão", "pericia": "Espada de Duas Mãos", "dano": "bal+3", "tipo_dano": "corte", "custo": 900, "peso_kg": 3.5, "st_min": 12, "nt": 3, "alcance": "corpo", "duas_maos": true, "pagina": 21},
+    {"slug": "arco_longo", "nome": "Arco Longo", "pericia": "Arco", "dano": "gdp+2", "tipo_dano": "perfuracao", "custo": 200, "peso_kg": 1.5, "st_min": 11, "nt": 0, "alcance": "distancia", "pagina": 21},
+    {"slug": "arco_curto", "nome": "Arco Curto", "pericia": "Arco", "dano": "gdp", "tipo_dano": "perfuracao", "custo": 50, "peso_kg": 1, "st_min": 7, "nt": 0, "alcance": "distancia", "pagina": 21},
+    {"slug": "besta", "nome": "Besta", "pericia": "Besta", "dano": "gdp+4", "tipo_dano": "perfuracao", "custo": 150, "peso_kg": 3, "st_min": 7, "nt": 2, "alcance": "distancia", "pagina": 21},
+    {"slug": "pistola_9mm", "nome": "Pistola Automática 9mm", "pericia": "Armas de Fogo (Pistola)", "dano": "2d+2", "tipo_dano": "perfuracao", "custo": 350, "peso_kg": 1.2, "st_min": 9, "nt": 6, "alcance": "distancia", "pagina": 21}
+  ]
+}

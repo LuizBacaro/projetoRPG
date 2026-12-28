@@ -28,6 +28,7 @@ from ..constants import (
     GAME_SLUG_DND35,
     GAME_SLUG_GURPS,
     GAME_SLUG_TORMENTA,
+    GAME_SLUGS_MOTOR_GURPS,
 )
 from ..models.usuario import PerfilUsuario, Usuario
 from .security import decodificar_token
@@ -336,15 +337,15 @@ def requer_game_gurps(
     request: Request,
     usuario=Depends(get_usuario_atual),
 ) -> Usuario:
-    """Garante `game_slug=gurps` quando `MULTI_GAME_STRICT_MODE` está ativo."""
+    """Garante `game_slug` GURPS ou GURPS Fantasy quando o modo estrito está ativo."""
     slug = extrair_game_slug_do_token(request)
 
     if not settings.MULTI_GAME_STRICT_MODE:
-        if slug and slug != GAME_SLUG_GURPS:
+        if slug and slug not in GAME_SLUGS_MOTOR_GURPS:
             logger.warning(
-                "⚠️  Acesso a endpoint GURPS com game_slug='%s' (esperado '%s')",
+                "⚠️  Acesso a endpoint GURPS com game_slug='%s' (esperado %s)",
                 slug,
-                GAME_SLUG_GURPS,
+                sorted(GAME_SLUGS_MOTOR_GURPS),
             )
         return usuario
 
@@ -366,7 +367,7 @@ def requer_game_gurps(
             headers={"X-Game-Slug-Required": GAME_SLUG_GURPS},
         )
 
-    if slug != GAME_SLUG_GURPS:
+    if slug not in GAME_SLUGS_MOTOR_GURPS:
         log_security_event(
             "game_slug_mismatch",
             "denied",
@@ -380,7 +381,7 @@ def requer_game_gurps(
             status_code=status.HTTP_403_FORBIDDEN,
             detail=(
                 f"Token vinculado ao jogo '{slug}'. Este endpoint pertence "
-                f"ao GURPS ('{GAME_SLUG_GURPS}')."
+                f"ao GURPS ('{GAME_SLUG_GURPS}' ou Fantasy)."
             ),
             headers={"X-Game-Slug-Required": GAME_SLUG_GURPS},
         )

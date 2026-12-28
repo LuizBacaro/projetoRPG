@@ -633,6 +633,10 @@ body {
     animation-delay: 1.6s;
 }
 
+.hub-orbit-slot:nth-child(5) .hub-satellite:not(:disabled) img {
+    animation-delay: 2.1s;
+}
+
 .hub-satellite:hover:not(:disabled) img,
 .hub-satellite:focus-visible:not(:disabled) img {
     animation: none;

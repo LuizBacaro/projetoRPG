@@ -11,7 +11,11 @@ from fastapi.testclient import TestClient
 from app.games.gurps.api.v1.campanhas import router as gurps_campanhas_router
 from app.games.gurps.api.v1.combate import router as gurps_combate_router
 from app.games.gurps.api.v1.personagens import router as gurps_personagens_router
-from app.shared.constants import GAME_SLUG_DND35, GAME_SLUG_GURPS
+from app.shared.constants import (
+    GAME_SLUG_DND35,
+    GAME_SLUG_GURPS,
+    GAME_SLUG_GURPS_FANTASY,
+)
 from app.shared.core.config import settings
 from app.shared.core.database import get_db
 from app.shared.core.security import criar_token
@@ -83,6 +87,25 @@ def test_strict_game_slug_gurps_permite_listar(gurps_personagens_db, monkeypatch
 
     token = criar_token(
         data={"sub": u1.email, "game_slug": GAME_SLUG_GURPS},
+        secret_key=settings.SECRET_KEY,
+    )
+    r = client.get(
+        "/api/v1/gurps/personagens",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert r.status_code == 200
+    assert isinstance(r.json(), list)
+
+
+def test_strict_game_slug_fantasy_permite_listar(gurps_personagens_db, monkeypatch):
+    monkeypatch.setattr(settings, "MULTI_GAME_STRICT_MODE", True)
+
+    SessionLocal, u1, _ = gurps_personagens_db
+    app = _build_app_with_real_auth(SessionLocal, [gurps_personagens_router])
+    client = TestClient(app)
+
+    token = criar_token(
+        data={"sub": u1.email, "game_slug": GAME_SLUG_GURPS_FANTASY},
         secret_key=settings.SECRET_KEY,
     )
     r = client.get(

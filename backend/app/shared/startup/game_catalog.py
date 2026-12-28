@@ -59,6 +59,17 @@ GAME_CATALOG_SEED = [
         "icone": "⚙️",
         "ordem": 30,
     },
+    {
+        "slug": "gurps_fantasy",
+        "nome": "GURPS Fantasy",
+        "descricao": (
+            "Ambientação Yrth sobre o motor GURPS: raças não-humanas, "
+            "ficha e Arena na plataforma."
+        ),
+        "status": "disponivel",
+        "icone": "🏰",
+        "ordem": 31,
+    },
 ]
 
 

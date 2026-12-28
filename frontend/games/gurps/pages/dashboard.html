@@ -7,16 +7,17 @@
     <link rel="stylesheet" href="/games/dnd35/css/variables.css" />
     <link rel="stylesheet" href="/games/dnd35/css/layout.css" />
     <link rel="stylesheet" href="/games/dnd35/css/dashboard.css?v=23" />
-    <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20260724m" />
-    <link rel="stylesheet" href="../css/gurps-arena.css?v=20260724m" />
+    <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20261228g3" />
+    <link rel="stylesheet" href="../css/gurps-arena.css?v=20261228g2" />
 </head>
 <body>
 
 <header class="dashboard-header gurps-dash-header">
     <div class="header-nav">
         <div class="header-titulo">
-            <h1>⚙️ GURPS — Arena</h1>
-            <p>Combatentes (personagens), campanhas e arena. Crie uma <strong>campanha</strong> para desbloquear a <strong>Arena</strong> e ferramentas de mestre.</p>
+            <h1 id="gurpsDashTitulo">⚙️ GURPS — Arena</h1>
+            <p id="gurpsDashLead">Crie a ficha, monte a campanha e abra a Arena.</p>
+            <p id="gurpsFantasyMana" class="gurps-dash-msg gurps-dash-msg--info" hidden>Mana da mesa: escolha o nível na campanha (sem mana, baixa, normal, alta ou muito alta).</p>
         </div>
         <div class="header-usuario-container">
             <div class="header-usuario">
@@ -41,7 +42,8 @@
         <div class="gurps-dash-card">
             <h2 class="gurps-dash-card-title">Combatentes</h2>
             <div class="gurps-dash-toolbar">
-                <a class="gurps-btn-novo" href="ficha-personagem.html">+ Nova ficha</a>
+                <a class="gurps-btn-novo" id="gurpsLinkNovaFicha" href="ficha-personagem.html">+ Nova ficha</a>
+                <button type="button" class="gurps-btn-novo" id="gurpsBtnBestiario" hidden>Bestiário</button>
                 <label class="filter-chip">
                     <input type="checkbox" id="chkMeus" />
                     Só meus
@@ -181,7 +183,7 @@
 
             <div id="gurpsArenaSetup" class="gurps-arena-setup">
                 <p class="gurps-dash-msg gurps-dash-msg--warn">
-                    Marque os combatentes abaixo (estilo cartão) e inicie o combate. Com o combate ativo, o painel central mostra o personagem da vez, PV/FAD, atributos e perícias — avançar turno só altera a ordem, como no protótipo da arena.
+                    Marque quem entra no combate e clique em Iniciar combate.
                 </p>
                 <div class="gurps-arena-actions">
                     <button type="button" class="gurps-btn-primary" id="btnCombIniciar">Iniciar combate</button>
@@ -228,8 +230,17 @@
                                 <div class="gurps-arena-quick-actions" aria-label="Aplicar efeitos ao personagem ativo">
                                     <span class="gurps-arena-quick-title">Aplicar</span>
                                     <div class="gurps-arena-quick-btns">
-                                        <button type="button" class="gurps-arena-qa gurps-arena-qa--heal" id="arenaBtnDanoCura">Dano / Cura</button>
-                                        <button type="button" class="gurps-arena-qa gurps-arena-qa--cond" id="arenaBtnCondicao">Condição</button>
+                                        <button type="button" class="gurps-arena-qa gurps-arena-qa--heal" id="arenaBtnDanoCura">Atacar / Curar</button>
+                                    </div>
+                                    <div class="gurps-arena-postura-control">
+                                        <label for="arenaManobraSelect" class="gurps-arena-postura-label">Manobra</label>
+                                        <div class="gurps-arena-postura-row">
+                                            <select id="arenaManobraSelect" class="gurps-arena-postura-select">
+                                                <option value="fazer_nada">Fazer Nada</option>
+                                                <option value="ataque">Ataque</option>
+                                                <option value="defesa_total">Defesa Total</option>
+                                            </select>
+                                        </div>
                                     </div>
                                     <div class="gurps-arena-postura-control">
                                         <label for="arenaPosturaSelect" class="gurps-arena-postura-label">Postura</label>
@@ -239,8 +250,10 @@
                                                 <option value="agachado">Agachado</option>
                                                 <option value="deitado">Deitado</option>
                                             </select>
-                                            <button type="button" class="gurps-arena-qa gurps-arena-qa--postura" id="arenaBtnAplicarPostura">Aplicar</button>
                                         </div>
+                                    </div>
+                                    <div class="gurps-arena-postura-control">
+                                        <button type="button" class="gurps-arena-qa" id="arenaBtnEsforco">Gastar 1 PF (esforço)</button>
                                     </div>
                                 </div>
                             </div>
@@ -258,8 +271,8 @@
                                 <ul id="arenaPerList" class="gurps-arena-per-list"></ul>
                             </div>
                         </div>
-                        <div class="gurps-arena-notes-placeholder">
-                            Quadro para futuras condições, efeitos e notas de combate (integração com regras GURPS em etapas seguintes).
+                        <div class="gurps-arena-notes-placeholder" id="arenaCondicaoAtual">
+                            Condição: normal. Atordoado só permite Fazer Nada.
                         </div>
                         <div class="gurps-arena-turn-actions">
                             <button type="button" class="gurps-btn-primary gurps-arena-btn-turn" id="btnCombAvancarActive">Encerrar turno</button>
@@ -274,6 +287,43 @@
         </div>
     </section>
 </div>
+
+<dialog id="gurpsDialogBestiario" class="gurps-bestiario-modal">
+    <div class="gurps-bestiario-modal-inner">
+        <div class="gurps-bestiario-hd">
+            <h2>Bestiário GURPS</h2>
+            <button type="button" class="gurps-bestiario-fechar" id="gurpsBestiarioFechar" aria-label="Fechar">×</button>
+        </div>
+        <p class="gurps-bestiario-hint">Catálogo do Bestiário 1: busca a criatura, confere ST/DX/PV/RD e importa como monstro.</p>
+        <div class="gurps-bestiario-filtros">
+            <div>
+                <label for="gurpsBestiarioBusca">Buscar</label>
+                <input id="gurpsBestiarioBusca" type="search" placeholder="Lobo, dragão, morto-vivo…" autocomplete="off" />
+            </div>
+            <div>
+                <label for="gurpsBestiarioClasse">Classe</label>
+                <select id="gurpsBestiarioClasse"></select>
+            </div>
+        </div>
+        <div class="gurps-bestiario-layout">
+            <div>
+                <div id="gurpsBestiarioLista" class="gurps-bestiario-lista" role="listbox" aria-label="Criaturas do bestiário"></div>
+                <p id="gurpsBestiarioPagerInfo" class="gurps-bestiario-hint">0 criaturas</p>
+            </div>
+            <div id="gurpsBestiarioPreview" class="gurps-bestiario-preview">
+                <p class="gurps-bestiario-hint">Selecione uma criatura para ver os atributos.</p>
+            </div>
+        </div>
+        <div class="gurps-bestiario-nome">
+            <label for="gurpsBestiarioNome">Nome na mesa (opcional)</label>
+            <input id="gurpsBestiarioNome" type="text" maxlength="120" placeholder="Ex.: Lobo da mata" />
+        </div>
+        <div class="gurps-bestiario-acoes">
+            <button type="button" class="btn-dash-cancel" id="gurpsBestiarioCancelar">Cancelar</button>
+            <button type="button" class="gurps-btn-novo" id="gurpsBestiarioImportar" disabled>Importar monstro</button>
+        </div>
+    </div>
+</dialog>
 
 <dialog id="arenaActionModal" class="gurps-arena-action-modal">
     <form method="dialog" id="arenaActionForm" class="gurps-arena-action-form">
@@ -291,8 +341,12 @@
                 <span>Alvo</span>
                 <select id="arenaActionTarget" class="gurps-arena-action-control"></select>
             </label>
+            <label id="arenaFieldNhPick" class="gurps-arena-action-label">
+                <span>Usar NH da ficha</span>
+                <select id="arenaActionNhPick" class="gurps-arena-action-control"></select>
+            </label>
             <label id="arenaFieldNh" class="gurps-arena-action-label">
-                <span>NH de ataque</span>
+                <span>NH (ajuste se precisar)</span>
                 <input id="arenaActionNh" class="gurps-arena-action-control" type="number" min="1" max="30" value="12" />
             </label>
             <label id="arenaFieldTipoAtaque" class="gurps-arena-action-label">
@@ -338,14 +392,15 @@
 
 <script src="/js/shared/render-api-origin-boot.js?v=2"></script>
 <script src="/games/dnd35/js/config/api-url-global.js?v=2"></script>
-<script src="/games/dnd35/js/services/AuthService.js?v=20260707gm"></script>
+<script src="/games/dnd35/js/services/AuthService.js?v=20261228g2"></script>
 <script src="/games/dnd35/js/ui/Toast.js"></script>
 <script>
     if (!AuthService.exigirJogo('gurps')) {}
 </script>
 <script src="/games/dnd35/js/ui/ModalConfirm.js"></script>
 <script src="/js/shared/personagem-rotulo.js?v=1"></script>
-<script src="../js/services/GurpsPersonagemService.js"></script>
+<script src="../js/services/GurpsPersonagemService.js?v=20261228g3"></script>
+<script src="../js/gurps-bestiario-import.js?v=20261228g3"></script>
 <script src="../js/services/GurpsCampanhaService.js?v=20260707solic"></script>
 <script src="../js/gurps-dashboard-solicitacoes-campanha.js?v=20260708pedidos"></script>
 <script src="../js/services/GurpsCombateService.js"></script>
@@ -353,6 +408,22 @@
 (function () {
     const perfil = AuthService.getPerfil();
     let isGmGurps = perfil === 'mestre' || perfil === 'administrador';
+    const ambientacaoFantasy =
+        new URLSearchParams(window.location.search).get('ambientacao') === 'fantasy' ||
+        AuthService.getGameSlugAtivo() === 'gurps_fantasy';
+    if (ambientacaoFantasy) {
+        const titulo = document.getElementById('gurpsDashTitulo');
+        const lead = document.getElementById('gurpsDashLead');
+        const badge = document.getElementById('badgeJogo');
+        const nova = document.getElementById('gurpsLinkNovaFicha');
+        if (titulo) titulo.textContent = '🏰 GURPS Fantasy — Arena';
+        if (lead) lead.textContent = 'Yrth: crie a ficha com raça, monte a campanha e abra a Arena.';
+        if (badge) badge.textContent = 'GURPS Fantasy';
+        if (nova) nova.href = 'ficha-personagem.html?ambientacao=fantasy';
+        const mana = document.getElementById('gurpsFantasyMana');
+        if (mana) mana.hidden = false;
+        document.title = 'Dashboard GURPS Fantasy — Arena TTRPG';
+    }
     const ps = new GurpsPersonagemService();
     const cs = new GurpsCampanhaService();
     const kb = new GurpsCombateService();
@@ -373,13 +444,16 @@
     function aplicarRestricoesPerfilGurps() {
         const arenaTab = document.getElementById('tabBtnArenaGurps');
         const arenaSection = document.getElementById('tab-arena');
+        const btnBestiario = document.getElementById('gurpsBtnBestiario');
         if (!isGmGurps) {
             if (arenaTab) arenaTab.style.display = 'none';
             if (arenaSection && arenaSection.classList.contains('active')) {
                 tab('combatentes');
             }
-        } else if (arenaTab) {
-            arenaTab.style.removeProperty('display');
+            if (btnBestiario) btnBestiario.hidden = true;
+        } else {
+            if (arenaTab) arenaTab.style.removeProperty('display');
+            if (btnBestiario) btnBestiario.hidden = false;
         }
     }
 
@@ -430,7 +504,7 @@
                     <td data-label="PV">${r.pvs_atual ?? ''}/${r.pvs_valor ?? ''}</td>
                     <td data-label="VB">${r.velocidade_valor ?? '—'}</td>
                     <td class="gurps-pers-acoes" data-label="Ações">
-                        <a class="gurps-link-ficha" href="ficha-personagem.html?id=${r.id}">Abrir ficha</a>
+                        <a class="gurps-link-ficha" href="ficha-personagem.html?id=${r.id}${ambientacaoFantasy ? '&ambientacao=fantasy' : ''}">Abrir ficha</a>
                     </td>
                 </tr>
             `).join('');
@@ -558,7 +632,22 @@
         const postura = p.postura_atual ? String(p.postura_atual).replace('_', ' ') : 'em pe';
         document.getElementById('arenaMove').textContent = `Vel / Desl. ${vel} / ${movEfetivo} · Manobra: ${manobra} · Postura: ${postura}`;
         const posturaSelect = document.getElementById('arenaPosturaSelect');
-        if (posturaSelect && p.postura_atual) posturaSelect.value = p.postura_atual;
+        if (posturaSelect && p.postura_atual) {
+            posturaSelect.dataset.syncing = '1';
+            posturaSelect.value = p.postura_atual;
+            posturaSelect.dataset.syncing = '0';
+        }
+        const manobraSelect = document.getElementById('arenaManobraSelect');
+        if (manobraSelect && p.manobra_atual) {
+            manobraSelect.dataset.syncing = '1';
+            manobraSelect.value = p.manobra_atual;
+            manobraSelect.dataset.syncing = '0';
+        }
+        const condBox = document.getElementById('arenaCondicaoAtual');
+        if (condBox) {
+            const cond = p.condicao_atual || 'normal';
+            condBox.textContent = `Condição: ${String(cond).replace('_', ' ')}. Atordoado só permite Fazer Nada.`;
+        }
 
         const bloq = (p.bloqueio && String(p.bloqueio).trim()) ? String(p.bloqueio).trim() : '—';
         document.getElementById('arenaDefList').innerHTML = [
@@ -658,6 +747,7 @@
             if (n) n.hidden = h;
         };
         setHidden('arenaFieldNh', !isAtaque);
+        setHidden('arenaFieldNhPick', !isAtaque);
         setHidden('arenaFieldTipoAtaque', !isAtaque);
         setHidden('arenaFieldTipoDefesa', !isAtaque);
         setHidden('arenaFieldExpr', !isAtaque);
@@ -723,7 +813,8 @@
             return;
         }
         const ativo = (st.personagens || []).find((p) => p.id === st.personagem_ativo_id);
-        const danoPadrao = ativo && ativo.dano_impacto ? String(ativo.dano_impacto).trim() : '';
+        preencherNhModalArena(ativo);
+        const danoPadrao = danoPadraoDoAtivo(ativo);
         const exprInput = document.getElementById('arenaActionExpr');
         if (exprInput) exprInput.value = danoPadrao;
         setResultadoModalArena('');
@@ -765,7 +856,11 @@
                     Toast.error('NH inválido.');
                     return;
                 }
-                const exprRaw = String(document.getElementById('arenaActionExpr')?.value || '').trim();
+                const ativoAtual = (st.personagens || []).find((p) => p.id === st.personagem_ativo_id);
+                const exprRaw = resolverExpressaoDano(
+                    String(document.getElementById('arenaActionExpr')?.value || '').trim(),
+                    ativoAtual
+                );
                 const tipoAtaque = String(document.getElementById('arenaActionTipoAtaque')?.value || 'arma');
                 const tipoDefesa = String(document.getElementById('arenaActionTipoDefesa')?.value || 'auto');
                 const payload = { alvo_id: alvoId, nh_ataque: nhAtaque, tipo_ataque: tipoAtaque, tipo_defesa: tipoDefesa };
@@ -801,24 +896,98 @@
             Toast.error(e.message || 'Falha na ação de combate.');
         }
     });
-    document.getElementById('arenaBtnCondicao').addEventListener('click', async () => {
-        Toast.info('Use o seletor de postura abaixo para mudar em pé/agachado/deitado.');
+
+    function somarModDano(base, mod) {
+        const bm = String(base || '').trim().match(/^(\d+)d(?:([+-]\d+))?$/i);
+        if (!bm) return String(base || '').trim();
+        const n = Number(bm[1]);
+        const tot = Number(bm[2] || 0) + Number(mod || 0);
+        if (!tot) return `${n}d`;
+        return tot > 0 ? `${n}d+${tot}` : `${n}d${tot}`;
+    }
+
+    function resolverExpressaoDano(expr, ativo) {
+        const s = String(expr || '').trim();
+        const m = s.match(/^(gdp|bal)\s*([+-]\d+)?$/i);
+        if (!m || !ativo) return s;
+        const base = m[1].toLowerCase() === 'bal' ? ativo.dano_balanco : ativo.dano_impacto;
+        return somarModDano(base, m[2] || '+0');
+    }
+
+    function danoPadraoDoAtivo(ativo) {
+        if (!ativo) return '';
+        const extras = ativo.extras || {};
+        const arma = extras.arma || {};
+        if (arma.golp) return resolverExpressaoDano(arma.golp, ativo);
+        if (arma.bal) return resolverExpressaoDano(arma.bal, ativo);
+        return ativo.dano_impacto ? String(ativo.dano_impacto).trim() : '';
+    }
+
+    function preencherNhModalArena(ativo) {
+        const pick = document.getElementById('arenaActionNhPick');
+        const nhInput = document.getElementById('arenaActionNh');
+        if (!pick || !nhInput) return;
+        const opcoes = [];
+        if (ativo && ativo.dx_valor) opcoes.push({ label: `DX ${ativo.dx_valor}`, nh: Number(ativo.dx_valor) });
+        const armaNh = ativo && ativo.extras && ativo.extras.arma && ativo.extras.arma.nh;
+        if (armaNh) opcoes.push({ label: `Arma da ficha NH ${armaNh}`, nh: Number(armaNh) });
+        (ativo && ativo.pericias ? ativo.pericias : []).forEach((per) => {
+            if (per && per.nome && per.nh != null) {
+                opcoes.push({ label: `${per.nome} NH ${per.nh}`, nh: Number(per.nh) });
+            }
+        });
+        const magias = ativo && ativo.extras && Array.isArray(ativo.extras.magias) ? ativo.extras.magias : [];
+        magias.forEach((mag) => {
+            if (mag && mag.nome && mag.nh != null) {
+                opcoes.push({ label: `Magia: ${mag.nome} NH ${mag.nh}`, nh: Number(mag.nh) });
+            }
+        });
+        pick.innerHTML = opcoes.map((o, i) => `<option value="${o.nh}" data-idx="${i}">${escapeHtml(o.label)}</option>`).join('');
+        if (opcoes.length) nhInput.value = String(opcoes[0].nh);
+        pick.onchange = () => {
+            nhInput.value = pick.value;
+        };
+    }
+
+    document.getElementById('arenaManobraSelect')?.addEventListener('change', async (ev) => {
+        const sel = ev.target;
+        if (sel?.dataset.syncing === '1') return;
+        const manobra = String(sel?.value || 'fazer_nada');
+        try {
+            await kb.definirManobra({ manobra });
+            Toast.success(`Manobra: ${manobra.replace('_', ' ')}.`);
+            await refreshArena();
+        } catch (e) {
+            Toast.error(e.message || 'Falha ao definir manobra.');
+        }
     });
 
-    document.getElementById('arenaBtnAplicarPostura')?.addEventListener('click', async () => {
+    document.getElementById('arenaBtnEsforco')?.addEventListener('click', async () => {
+        try {
+            const out = await kb.aplicarEsforco({ custo_fadiga: 1 });
+            Toast.success(`Esforço: PF ${out.fadiga_antes} → ${out.fadiga_depois}.`);
+            await refreshArena();
+        } catch (e) {
+            Toast.error(e.message || 'Falha ao gastar fadiga.');
+        }
+    });
+
+    document.getElementById('arenaPosturaSelect')?.addEventListener('change', async (ev) => {
+        const sel = ev.target;
+        if (sel?.dataset.syncing === '1') return;
         const st = arenaStatusCache;
         if (!st || !st.ativo) {
             Toast.error('Nenhum combate ativo.');
             return;
         }
-        const postura = String(document.getElementById('arenaPosturaSelect')?.value || 'em_pe').trim().toLowerCase();
+        const postura = String(sel?.value || 'em_pe').trim().toLowerCase();
         if (!['em_pe', 'agachado', 'deitado'].includes(postura)) {
-            Toast.error('Postura inválida. Use: em_pe, agachado ou deitado.');
+            Toast.error('Postura inválida. Use: em pé, agachado ou deitado.');
             return;
         }
         try {
             await kb.definirPostura({ postura });
-            Toast.success(`Postura definida: ${postura.replace('_', ' ')}.`);
+            Toast.success(`Postura: ${postura.replace('_', ' ')}.`);
             await refreshArena();
         } catch (e) {
             Toast.error(e.message || 'Falha ao definir postura.');
@@ -1277,6 +1446,16 @@
     document.getElementById('campanhasJogador').hidden = false;
 
     aplicarRestricoesPerfilGurps();
+
+    if (window.GurpsBestiarioImport) {
+        window.GurpsBestiarioImport.init({
+            service: ps,
+            onImported: () => loadPersonagens(),
+        });
+        document.getElementById('gurpsBestiarioCancelar')?.addEventListener('click', () => {
+            window.GurpsBestiarioImport.fechar();
+        });
+    }
 
     (async () => {
         if (!isGmGurps && AuthService.carregarPodeMestrarNoJogoAtual) {

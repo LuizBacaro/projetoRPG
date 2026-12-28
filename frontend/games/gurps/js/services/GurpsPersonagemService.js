@@ -89,4 +89,48 @@ class GurpsPersonagemService {
         const res = await fetch(this._url('/catalogo/lite-ficha'), { headers: this._headers(false) });
         return this._handleResponse(res, 'Erro ao carregar catálogo Lite');
     }
+
+    async catalogoEquipamentos() {
+        const res = await fetch(this._url('/catalogo/equipamentos'), { headers: this._headers(false) });
+        return this._handleResponse(res, 'Erro ao carregar equipamentos');
+    }
+
+    async catalogoFantasy() {
+        const res = await fetch(this._url('/catalogo/fantasy'), { headers: this._headers(false) });
+        return this._handleResponse(res, 'Erro ao carregar catálogo Fantasy');
+    }
+
+    async catalogoBestiario(params = {}) {
+        const q = new URLSearchParams();
+        if (params.q) q.set('q', params.q);
+        if (params.classe) q.set('classe', params.classe);
+        if (params.skip != null) q.set('skip', String(params.skip));
+        if (params.limit != null) q.set('limit', String(params.limit));
+        const qs = q.toString();
+        const res = await fetch(this._url('/catalogo/bestiario' + (qs ? `?${qs}` : '')), {
+            headers: this._headers(false),
+            cache: 'no-store',
+        });
+        return this._handleResponse(res, 'Erro ao carregar bestiário');
+    }
+
+    async obterBestiario(slug) {
+        const s = encodeURIComponent(String(slug || '').trim());
+        const res = await fetch(this._url(`/catalogo/bestiario/${s}`), {
+            headers: this._headers(false),
+            cache: 'no-store',
+        });
+        return this._handleResponse(res, 'Criatura não encontrada no bestiário');
+    }
+
+    async importarBestiario(slug, nome) {
+        const body = { slug: String(slug || '').trim() };
+        if (nome) body.nome = String(nome).trim();
+        const res = await fetch(this._url('/importar-bestiario'), {
+            method: 'POST',
+            headers: this._headers(true),
+            body: JSON.stringify(body),
+        });
+        return this._handleResponse(res, 'Erro ao importar criatura');
+    }
 }

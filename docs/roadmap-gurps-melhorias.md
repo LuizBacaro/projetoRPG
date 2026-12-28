@@ -64,12 +64,52 @@
 ### Andamento de implementacao (execucao)
 
 - Concluidos: **G0.1**, **G0.2**, **G1.1**, **G1.2**, **G1.3**, **G1.4**, **G1.5**, **G2.1**, **G2.2**, **G2.3**, **G3.1**, **G3.2**, **G3.3**, **G3.4**, **G3.5**, **G4.1**, **G4.2**, **G4.3**, **G4.4**, **G5.1**, **G5.2**.
-- Proximo recomendado: mapear a **Ficha Aprimorada** (PDF) para colunas SQL vs `extras_json` (abaixo); abrir ou sincronizar issues do §7.1 no GitHub/Notion, se ainda nao existirem. Refinos visuais pontuais na ficha/arena sao opcionais pos-checklist.
+- Checklist Lite da §7 fechada. Retomada em 28 dez 2026, depois da pausa de Tormenta.
+
+#### O que ainda falta (pos-Lite)
+
+1. **Magia completa:** a ficha lista magias (nome/NH/custo). Falta grimório do livro de magia e conjuração na arena.
+2. Validar pré-requisitos de vantagens/desvantagens do livro *Personagens* (catálogo já existe; pré-req Lite hoje só cobre perícias).
+3. Reescrever `.cursor/requisitos/gurps/*.md` — vários ficheiros ainda descrevem d20, não GURPS 4E.
+4. Smoke da ficha e da arena GURPS no ambiente local/produção.
+5. Checklist operacional §8.1 (catálogo `lite-ficha` em produção) continua aberta.
+6. Fantasy: templates e criaturas já entram no catálogo; falta aplicar criatura como NPC na mesa e gravar o nível de mana na campanha.
+7. Bestiário 1 já importa monstros na mesa. Modelos (vampiro, lich, zumbi, esqueleto) ainda pedem ficha base.
+
+#### Feito nesta retomada (28 dez 2026)
+
+- Equipamento Lite estruturado (armadura/escudo/arma) com RD no combate.
+- Arena: manobra e postura no seletor, gasto de PF e NH puxado das perícias/magias da ficha.
+- Jogo **GURPS Fantasy** no hub, com raças, templates, dragões e níveis de mana de Yrth.
+- Bestiário 1: catálogo, busca e importação de monstro para a arena.
+- Mapeamento da Ficha Aprimorada (abaixo).
+
+- Proximo recomendado: grimório de magia **ou** pré-requisitos de V/D, conforme a mesa.
 
 ### Cruzamento com a “Ficha Aprimorada” (PDF no repo)
 
-- Abrir `GURPS 4E - Ficha de Personagem (Aprimorada 1).pdf` e marcar cada bloco: **coluna SQL** | **extras_json** | **ainda nao existe**.
-- Priorizar mover para colunas o que entrar em **G1**–**G3** (calculo e combate).
+Fonte: `livros/GURPS 4E - Ficha de Personagem (Aprimorada 1).pdf` (3 páginas). Sem copiar o layout do PDF.
+
+| Bloco da ficha | Destino hoje |
+|----------------|--------------|
+| Personagem, jogador, conceito, criação | coluna SQL (`nome`, dono, `conceito`) + `extras.criacao` |
+| XP total | coluna `pontos_total` |
+| Aparência, idade | coluna `idade` + `extras.aparencia_long` |
+| Status, reputação, reação | `reacao` em coluna; status/reputação em `extras` |
+| ST, DX, IQ, HT e custos | colunas |
+| PV, PER, VON, FAD | colunas |
+| Vel. bás., Desl., GDP, BAL, carga | colunas + `extras.enc` |
+| Defesas (esquiva, aparar, bloqueio, escudo) | colunas + `extras.escudo` / `escudo_item` |
+| Combate (arma, GDP, BAL, NH) | `extras.arma` + `arma_item` |
+| Locais de acerto | `extras.hit` |
+| Perícias, vantagens, desvantagens | tabelas filhas |
+| Magias | `extras.magias` |
+| Equipamentos diversos | `extras.equipamento` |
+| Raça / ambientação Fantasy | `extras.ambientacao`, `raca`, `raca_custo`, `rd` |
+| MT, NT, sequência, XP a gastar, PF por turno, ST para levantar, tabela de velocidade/alcance | ainda não existem |
+| Armas de longo alcance detalhadas (Prec, CdT, Tiros) | ainda não existem |
+
+Promover a coluna só o que a arena filtrar ou validar. O restante permanece em `extras_json`.
 
 ### Prompt rapido para agente
 

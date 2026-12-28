@@ -6,7 +6,7 @@
     <title>Escolha o jogo — Arena TTRPG</title>
     <link rel="stylesheet" href="/games/dnd35/css/variables.css" />
     <link rel="stylesheet" href="/games/dnd35/css/login.css" />
-    <link rel="stylesheet" href="/games/dnd35/css/selecionar-jogo.css?v=20260613c" />
+    <link rel="stylesheet" href="/games/dnd35/css/selecionar-jogo.css?v=20261228g2" />
     <link rel="stylesheet" href="/games/dnd35/css/responsivo.css" />
 </head>
 <body>
@@ -76,7 +76,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="hub-orbit-slot" style="--slot-angle: 0deg;">
+                        <div class="hub-orbit-slot" style="--slot-angle: -18deg;">
                             <div class="hub-orbit-counter">
                                 <div class="hub-satellite-cluster">
                                     <button type="button" id="btnHubDnd5e" class="hub-satellite hub-satellite--dnd5e" disabled
@@ -98,7 +98,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="hub-orbit-slot" style="--slot-angle: 90deg;">
+                        <div class="hub-orbit-slot" style="--slot-angle: 54deg;">
                             <div class="hub-orbit-counter">
                                 <div class="hub-satellite-cluster">
                                     <button type="button" id="btnHubTormenta" class="hub-satellite hub-satellite--tormenta" disabled
@@ -117,7 +117,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="hub-orbit-slot" style="--slot-angle: 180deg;">
+                        <div class="hub-orbit-slot" style="--slot-angle: 126deg;">
                             <div class="hub-orbit-counter">
                                 <div class="hub-satellite-cluster">
                                     <button type="button" id="btnHubGurps" class="hub-satellite hub-satellite--gurps" disabled
@@ -135,6 +135,27 @@
                                         />
                                     </button>
                                     <span class="hub-satellite-label">GURPS</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hub-orbit-slot" style="--slot-angle: 198deg;">
+                            <div class="hub-orbit-counter">
+                                <div class="hub-satellite-cluster">
+                                    <button type="button" id="btnHubGurpsFantasy" class="hub-satellite hub-satellite--gurps" disabled
+                                            title="Abrir GURPS Fantasy" aria-label="Abrir GURPS Fantasy">
+                                        <img
+                                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                                            data-src="/assets/brand/logo_gurps_classico_redondo.webp"
+                                            data-fallback-src="/assets/brand/logo_gurps_classico_redondo.png"
+                                            alt=""
+                                            width="160"
+                                            height="160"
+                                            decoding="async"
+                                            loading="lazy"
+                                            fetchpriority="low"
+                                        />
+                                    </button>
+                                    <span class="hub-satellite-label">GURPS Fantasy</span>
                                 </div>
                             </div>
                         </div>
@@ -179,6 +200,7 @@
     const btnHubDnd5e = document.getElementById('btnHubDnd5e');
     const btnHubTormenta = document.getElementById('btnHubTormenta');
     const btnHubGurps = document.getElementById('btnHubGurps');
+    const btnHubGurpsFantasy = document.getElementById('btnHubGurpsFantasy');
 
     let catalogoJogos = [];
     let catalogoMemberships = [];
@@ -341,6 +363,7 @@
         if (s === 'dnd5e') return '/games/dnd5e/pages/dashboard.html';
         if (s === 'tormenta') return '/games/tormenta/pages/dashboard.html?v=20260621attr';
         if (s === 'gurps') return '/games/gurps/pages/dashboard.html';
+        if (s === 'gurps_fantasy') return '/games/gurps/pages/dashboard.html?ambientacao=fantasy';
     }
 
     /**
@@ -370,7 +393,8 @@
             (slug === 'dnd35' ? btnHubDnd35 : null) ||
             (slug === 'dnd5e' ? btnHubDnd5e : null) ||
             (slug === 'tormenta' ? btnHubTormenta : null) ||
-            (slug === 'gurps' ? btnHubGurps : null)
+            (slug === 'gurps' ? btnHubGurps : null) ||
+            (slug === 'gurps_fantasy' ? btnHubGurpsFantasy : null)
         );
     }
 
@@ -379,6 +403,7 @@
         const j5 = jogoPorSlug('dnd5e');
         const jt = jogoPorSlug('tormenta');
         const g = jogoPorSlug('gurps');
+        const gf = jogoPorSlug('gurps_fantasy');
         btnHubDnd35.disabled = !(j35 && j35.status === 'disponivel');
         btnHubDnd5e.disabled = !(j5 && j5.status === 'disponivel');
         if (j5 && j5.status === 'manutencao') btnHubDnd5e.disabled = true;
@@ -390,6 +415,10 @@
             g && (g.status === 'disponivel' || g.status === 'em_breve')
         );
         if (g && g.status === 'manutencao') btnHubGurps.disabled = true;
+        if (btnHubGurpsFantasy) {
+            btnHubGurpsFantasy.disabled = !(gf && gf.status === 'disponivel');
+            if (gf && gf.status === 'manutencao') btnHubGurpsFantasy.disabled = true;
+        }
         if (j35 && j35.status === 'manutencao') btnHubDnd35.disabled = true;
     }
 
@@ -686,6 +715,19 @@
             return;
         }
         exibirAviso('GURPS não está disponível no momento.');
+    });
+
+    btnHubGurpsFantasy?.addEventListener('click', () => {
+        const j = jogoPorSlug('gurps_fantasy');
+        if (!j) {
+            exibirAviso('GURPS Fantasy não consta no catálogo.');
+            return;
+        }
+        if (j.status === 'disponivel') {
+            selecionarJogo('gurps_fantasy', btnHubGurpsFantasy);
+            return;
+        }
+        exibirAviso('GURPS Fantasy não está disponível no momento.');
     });
 
     pintarUsuario();

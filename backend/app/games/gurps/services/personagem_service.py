@@ -294,6 +294,17 @@ class GurpsPersonagemService:
         self.repo.db.refresh(ent)
         return self._para_resposta(ent)
 
+    def importar_do_bestiario(
+        self,
+        usuario: Usuario,
+        slug: str,
+        nome_override: Optional[str] = None,
+    ) -> GurpsPersonagemResponse:
+        from app.games.gurps.rules.bestiario_import import mapear_bestiario_para_create
+
+        payload = mapear_bestiario_para_create(slug, nome_override=nome_override)
+        return self.criar(usuario, payload)
+
     def atualizar(
         self, personagem_id: int, payload: GurpsPersonagemUpdate
     ) -> GurpsPersonagemResponse:

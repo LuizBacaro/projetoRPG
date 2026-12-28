@@ -567,6 +567,43 @@ def test_catalogo_lite_ficha_preserva_meta_custo_no_banco(gurps_personagens_db):
     assert indulgente and indulgente.get("autocontrole") is True
 
 
+def test_catalogo_equipamentos_lite_traz_armadura_e_arma(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    r = client.get("/api/v1/gurps/personagens/catalogo/equipamentos")
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert any(
+        a.get("slug") == "cota_malha" and a.get("rd") == 4 for a in body["armaduras"]
+    )
+    assert any(
+        e.get("slug") == "escudo_medio" and e.get("bd") == 2 for e in body["escudos"]
+    )
+    assert any(w.get("slug") == "lanca" for w in body["armas"])
+
+
+def test_catalogo_fantasy_traz_racas_de_yrth(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    r = client.get("/api/v1/gurps/personagens/catalogo/fantasy")
+    assert r.status_code == 200, r.text
+    body = r.json()
+    slugs = {item["slug"] for item in body["racas"]}
+    assert {"humano", "elfo", "anao", "orc", "halfling"} <= slugs
+    elfo = next(item for item in body["racas"] if item["slug"] == "elfo")
+    assert elfo["custo"] == 40
+    assert elfo["mods"]["dx"] == 1
+    assert elfo["pagina"] == 120
+    templates = {item["slug"] for item in body.get("templates") or []}
+    assert {"assassino", "clerigo", "paladino"} <= templates
+    criaturas = {item["slug"] for item in body.get("criaturas") or []}
+    assert "dragao_adulto" in criaturas
+    mana = {item["slug"] for item in body.get("mana_niveis") or []}
+    assert {"baixo", "normal", "alto"} <= mana
+
+
 def test_criar_rejeita_pericia_lite_sem_pre_requisito(gurps_personagens_db):
     SessionLocal, u1, _ = gurps_personagens_db
     client = _build_client(SessionLocal, _usuario(u1))
@@ -598,3 +635,58 @@ def test_criar_aceita_pericia_lite_com_pre_requisito(gurps_personagens_db):
     assert r.status_code == 201, r.text
     body = r.json()
     assert any(p["nome"] == "Medicina" for p in body.get("pericias", []))
+
+
+def test_catalogo_bestiario_traz_lobo_e_dragao(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    r = client.get("/api/v1/gurps/personagens/catalogo/bestiario", params={"q": "lobo"})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    slugs = {item["slug"] for item in body["itens"]}
+    assert "lobo_atroz" in slugs
+
+    r2 = client.get("/api/v1/gurps/personagens/catalogo/bestiario/dragao_negro_adulto")
+    assert r2.status_code == 200, r2.text
+    dragao = r2.json()
+    assert dragao["st"] == 35
+    assert dragao["rd"] == 18
+    assert dragao["ataques"]
+
+
+def test_jogador_nao_importa_bestiario(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+    r = client.post(
+        "/api/v1/gurps/personagens/importar-bestiario",
+        json={"slug": "lobo_atroz"},
+    )
+    assert r.status_code == 400
+
+
+def test_mestre_importa_lobo_atroz(gurps_mestre_e_jogadores_db):
+    SessionLocal, mestre, _, _ = gurps_mestre_e_jogadores_db
+    client = _build_client(SessionLocal, _usuario(mestre))
+    r = client.post(
+        "/api/v1/gurps/personagens/importar-bestiario",
+        json={"slug": "lobo_atroz", "nome": "Lobo da mata"},
+    )
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["tipo"] == "monstro"
+    assert body["nome"] == "Lobo da mata"
+    assert body["st_valor"] == 29
+    assert body["extras"]["rd"] == 3
+    assert body["extras"]["bestiario_slug"] == "lobo_atroz"
+
+
+def test_mestre_nao_importa_modelo_vampiro(gurps_mestre_e_jogadores_db):
+    SessionLocal, mestre, _, _ = gurps_mestre_e_jogadores_db
+    client = _build_client(SessionLocal, _usuario(mestre))
+    r = client.post(
+        "/api/v1/gurps/personagens/importar-bestiario",
+        json={"slug": "vampiro"},
+    )
+    assert r.status_code == 400
+    assert "modelo" in str(r.json().get("detail", "")).lower()
