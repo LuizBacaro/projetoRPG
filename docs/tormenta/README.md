@@ -22,6 +22,25 @@ Documentação para **implementação confiável** da ficha e regras do jogo Tor
 - Prompt: [.github/prompts/levantamento-requisitos-rpg.prompt.md](../../.github/prompts/levantamento-requisitos-rpg.prompt.md)
 - Skill: [.github/skills/rpg-requirements-analysis/SKILL.md](../../.github/skills/rpg-requirements-analysis/SKILL.md)
 
+## Pausa (28 dez 2026)
+
+Trabalho em Tormenta pausado para retomar GURPS. Estado desta janela:
+
+- Branch local: `feature/tormenta-mesa-p1` (ainda sem commit). Base: descanso/0 PV + PR 140 (`033dae7`).
+- Produção (`feature/salva`): descanso/0 PV via PR 139 (`ab8c106`). O PR 140 **não** está em `feature/salva`.
+- Feito nesta branch, sem commit: RF-T12d/e conferidos na arena; backlog T12 alinhado; HA-5d (poderes de distinção no catálogo de classe, só Cavaleiro do Corvo).
+- HA-6 começou só no levantamento: PDF HA tem Tabela 3-1 (armas) e Armadura de Pedra; código ainda não mescla `armas_herois_arton.json` nem divide deslocamento por 2.
+
+### Próximos passos ao retomar Tormenta
+
+1. Commit/PR da branch `feature/tormenta-mesa-p1` quando pedido; depois levar o que falta para `feature/salva`.
+2. HA-6a: catálogo de armas HA (Tabela 3-1) no modal de ataques, com `suplemento=herois_arton`.
+3. HA-6b: escudo de vime ainda falta no JSON; broquel/torre já existem.
+4. HA-6c: Armadura de Pedra — RD 2 já no catálogo; falta deslocamento ÷ 2.
+5. HA-5b: árvores de poderes das outras 35 distinções (só com o PDF).
+6. HA-5f: admissão só pelo mestre (P3).
+7. HA-6d/e, HA-7 e HA-8 ficam depois do arsenal.
+
 ## Estado atual no código
 
 - CRUD de personagens: ver [backend/app/games/tormenta/README.md](../../backend/app/games/tormenta/README.md).

@@ -73,7 +73,7 @@
             const main = ((q('f_classe_mb') && q('f_classe_mb').value) || '').trim().toLowerCase();
             if (main) classes.add(main);
         }
-        return { raca, classes: [...classes] };
+        return { raca, classes: [...classes], distincao: distincaoFicha() };
     }
 
     function classeAtendeExigencia(classeExigida, classesFicha) {
@@ -84,8 +84,36 @@
         );
     }
 
+    function distincaoFicha() {
+        if (
+            global.T20DistincoesV13 &&
+            typeof global.T20DistincoesV13.lerPayload === 'function'
+        ) {
+            const payload = global.T20DistincoesV13.lerPayload() || {};
+            if (payload.distincao && typeof payload.distincao === 'object') {
+                return payload.distincao;
+            }
+        }
+        const fj =
+            global.__t20LastPersonagemPayload &&
+            global.__t20LastPersonagemPayload.ficha_json;
+        if (fj && fj.distincao && typeof fj.distincao === 'object') {
+            return fj.distincao;
+        }
+        return null;
+    }
+
     function poderElegivelParaFicha(item, ctx) {
         if (!item || item.fonte_catalogo !== SUPLEMENTO_HA) return true;
+        const cat = String(item.categoria_v13 || '').trim().toLowerCase();
+        if (cat === 'distincao' || item.distincao_slug) {
+            const d = ctx.distincao;
+            if (!d || !d.admissao_concluida) return false;
+            const slugItem = String(item.distincao_slug || '').trim().toLowerCase();
+            const slugFicha = String(d.slug || '').trim().toLowerCase();
+            if (slugItem && slugFicha && slugItem !== slugFicha) return false;
+            return true;
+        }
         const racaReq = String(item.raca_exigida || '').trim().toLowerCase();
         if (racaReq && racaReq !== ctx.raca) return false;
         const classeReq = String(item.classe_exigida || '').trim().toLowerCase();
@@ -182,11 +210,25 @@
                 p.limit = Math.max(Number(p.limit) || 25, 200);
             }
         }
+        const d = distincaoFicha();
+        if (d && d.slug && (cat === 'classe' || cat === 'distincao' || !cat)) {
+            p.distincao = String(d.slug).trim();
+        }
         return p;
     }
 
     function mensagemCatalogoVazio(categoria, totalApi) {
         const cat = String(categoria || '').trim().toLowerCase();
+        const d = distincaoFicha();
+        if (
+            (cat === 'distincao' || cat === 'classe') &&
+            d &&
+            d.slug &&
+            !d.admissao_concluida &&
+            somenteElegiveisHaAtivo()
+        ) {
+            return 'Conclua a admissão da distinção para escolher os poderes.';
+        }
         if (cat === 'distincao') {
             return 'Nenhum poder de Distinção no catálogo ainda (HA).';
         }
