@@ -150,6 +150,14 @@ def _anexar_meta_diagnostico_listas(out: dict[str, Any], origem: str) -> None:
     meta["catalogo_sumario_pdf_presente"] = _SUMARIO_PERSONAGENS_PATH.is_file()
 
 
+def _anexar_prerequisitos_vd(out: dict[str, Any]) -> None:
+    from app.games.gurps.rules.vd_prerequisitos import (
+        anexar_prerequisitos_vd_ao_catalogo,
+    )
+
+    anexar_prerequisitos_vd_ao_catalogo(out)
+
+
 def carregar_catalogo_lite_ficha(db: Session | None = None) -> dict[str, Any]:
     if db is not None:
         try:
@@ -161,6 +169,7 @@ def carregar_catalogo_lite_ficha(db: Session | None = None) -> dict[str, Any]:
             if repo.catalogo_populado():
                 out = repo.resposta_api_catalogo()
                 _anexar_meta_diagnostico_listas(out, "postgres")
+                _anexar_prerequisitos_vd(out)
                 return out
         except Exception as exc:
             # Migração ainda não aplicada, schema diferente, etc. — evita 500 + “falso CORS” no browser.
@@ -172,7 +181,9 @@ def carregar_catalogo_lite_ficha(db: Session | None = None) -> dict[str, Any]:
             out = montar_catalogo_de_arquivos()
             _anexar_meta_diagnostico_listas(out, "arquivos_json")
             out.setdefault("meta", {})["catalogo_listas_fallback_de_db"] = True
+            _anexar_prerequisitos_vd(out)
             return out
     out = montar_catalogo_de_arquivos()
     _anexar_meta_diagnostico_listas(out, "arquivos_json")
+    _anexar_prerequisitos_vd(out)
     return out

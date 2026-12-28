@@ -18,6 +18,7 @@ from app.games.gurps.models.personagem import (
     GurpsPersonagemVantagem,
 )
 from app.games.gurps.ports import GurpsPersonagemRepositoryProtocol
+from app.games.gurps.rules.vd_prerequisitos import validar_pre_requisitos_vd
 from app.games.gurps.schemas.personagem import (
     GurpsPersonagemCreate,
     GurpsPersonagemResponse,
@@ -76,6 +77,27 @@ class GurpsPersonagemService:
             iq_valor=iq,
             ht_valor=ht,
             percepcao_valor=per,
+        )
+        if erros:
+            raise DadosInvalidos("; ".join(erros))
+
+    def _validar_pre_requisitos_vd(
+        self,
+        *,
+        vantagens: List[dict],
+        desvantagens: List[dict],
+        st: int,
+        dx: int,
+        iq: int,
+        ht: int,
+    ) -> None:
+        erros = validar_pre_requisitos_vd(
+            vantagens=vantagens,
+            desvantagens=desvantagens,
+            st_valor=st,
+            dx_valor=dx,
+            iq_valor=iq,
+            ht_valor=ht,
         )
         if erros:
             raise DadosInvalidos("; ".join(erros))
@@ -224,6 +246,14 @@ class GurpsPersonagemService:
             iq=payload.iq_valor,
             ht=payload.ht_valor,
             per=percepcao_valor,
+        )
+        self._validar_pre_requisitos_vd(
+            vantagens=[v.model_dump() for v in (payload.vantagens or [])],
+            desvantagens=[d.model_dump() for d in (payload.desvantagens or [])],
+            st=payload.st_valor,
+            dx=payload.dx_valor,
+            iq=payload.iq_valor,
+            ht=payload.ht_valor,
         )
 
         ent = GurpsPersonagem(
@@ -425,6 +455,25 @@ class GurpsPersonagemService:
                         custo=s["custo"],
                     )
                 )
+
+        vantagens_atuais = (
+            list_v
+            if list_v is not None
+            else [{"nome": v.nome, "custo": v.custo} for v in (ent.vantagens or [])]
+        )
+        desvantagens_atuais = (
+            list_d
+            if list_d is not None
+            else [{"nome": d.nome, "custo": d.custo} for d in (ent.desvantagens or [])]
+        )
+        self._validar_pre_requisitos_vd(
+            vantagens=vantagens_atuais,
+            desvantagens=desvantagens_atuais,
+            st=ent.st_valor or 0,
+            dx=ent.dx_valor or 0,
+            iq=ent.iq_valor or 0,
+            ht=ent.ht_valor or 0,
+        )
 
         commit_with_rollback(self.repo.db)
         self.repo.db.refresh(ent)

@@ -53,7 +53,8 @@ GAME_CATALOG_SEED = [
         "nome": "GURPS",
         "descricao": (
             "Sistema genérico GURPS com pontos de personagem, vantagens, "
-            "desvantagens e perícias — ficha e Arena na plataforma."
+            "desvantagens e perícias. Fantasy, Supers e outros livros entram "
+            "como módulos da mesma ficha e da mesma Arena."
         ),
         "status": "disponivel",
         "icone": "⚙️",
@@ -63,10 +64,10 @@ GAME_CATALOG_SEED = [
         "slug": "gurps_fantasy",
         "nome": "GURPS Fantasy",
         "descricao": (
-            "Ambientação Yrth sobre o motor GURPS: raças não-humanas, "
-            "ficha e Arena na plataforma."
+            "Módulo Fantasy de GURPS. O hub usa só o jogo GURPS; este slug "
+            "fica oculto para sessões antigas."
         ),
-        "status": "disponivel",
+        "status": "oculto",
         "icone": "🏰",
         "ordem": 31,
     },

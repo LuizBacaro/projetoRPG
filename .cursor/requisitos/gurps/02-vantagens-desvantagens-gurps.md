@@ -39,6 +39,7 @@ Cada item de `vantagens` / `desvantagens` retornado por
 | `tipo_mfsoc`      | `M`/`F`/`Soc`/`M/F` | não   | Tipo M/F/Soc da tabela do livro.                    |
 | `exotica_sob`     | `X`/`Sob`     | não         | Coluna X/Sob da tabela.                             |
 | `paginas`         | int[]         | não         | Página de referência.                               |
+| `pre_requisitos_resumo` | string  | não         | Pré-requisito mecânico curto (ex.: `HT 10+`).       |
 
 ### Valores válidos para `cost_model`
 - `fixo` — um valor único (`custo`).
@@ -89,6 +90,23 @@ telas ≤ 640px (nome + custo + remover na 1ª linha; controle em linha
 cheia na 2ª). `?v=` bump obrigatório no `<link>`/`<script>` de
 `ficha-personagem.html` a cada mudança.
 
+## Pré-requisitos (2026-12-28)
+
+Fonte: corpo do Módulo Personagens. JSON:
+`backend/app/games/gurps/catalogs/gurps_vd_prerequisitos.json`.
+Validação em `backend/app/games/gurps/rules/vd_prerequisitos.py`, chamada ao
+criar/atualizar personagem. A ficha mostra `Pré-requisito: …` na linha da vantagem.
+
+Recorte atual:
+- Recuperação Acelerada: HT 10+
+- Recuperação Muito Acelerada: HT 12+
+- Títere: Possessão e (Aliados ou Dependentes)
+- Noção do Tempo Ampliado: incompatível com Reflexos em Combate
+- Deslocamento Ampliado (Água/Ar/Espaço): Anfíbio ou Aquático / Voo / Voo
+
+O catálogo da ficha também recupera **Possessão** e **Voo**, omitidos na extração
+da tabela rápida (nomes ilegíveis no PDF).
+
 ## Escopo desta entrega (2026-07-24)
 
 - ✅ Catálogo completo pelas tabelas rápidas 298–301 (com Indulgente,
@@ -103,7 +121,7 @@ cheia na 2ª). `?v=` bump obrigatório no `<link>`/`<script>` de
 ## Fora do escopo (fase 2)
 
 - Modificadores percentuais (ampliações/limitações) das vantagens.
-- Pré-requisitos declarativos por traço (validação atualmente é textual).
+- Ampliar a tabela de pré-requisitos além do recorte já validado (HT, Títere, Deslocamento Ampliado, Noção do Tempo Ampliado).
 - Seletor de valor de autocontrole (`×0,5` / `×1` / `×1,5` / `×2`).
 - Limite `-75` / `-50` do RF genérico anterior (superseded pelo sumário
   do Módulo Personagens; deve ser reintroduzido só quando validado no

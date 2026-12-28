@@ -33,6 +33,7 @@ class Game(Base):
       - `disponivel`: usuário pode entrar no jogo
       - `em_breve`: aparece no seletor mas com bloqueio de acesso
       - `manutencao`: temporariamente indisponível
+      - `oculto`: permanece no banco para memberships antigas, fora do hub
     """
 
     __tablename__ = "games_catalog"

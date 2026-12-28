@@ -39,6 +39,8 @@ body.ficha-gurps-body {
     min-height: 100vh;
     font-size: 13px;
     line-height: 1.35;
+    scroll-padding-bottom: 6.5rem;
+    scroll-padding-top: 7.5rem;
 }
 
 .ficha-outer {
@@ -339,13 +341,14 @@ body.ficha-gurps-body {
     background: #fff;
 }
 
-/* Retrato — coluna direita maior (paridade visual com D&D 3.5) */
+/* Retrato — destaque visual, como nas outras fichas da Arena */
 .ficha-portrait-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 0.35rem;
-    margin: 0 0.35rem 0.5rem;
+    margin: 0 0.55rem 0.55rem;
 }
 
 .ficha-portrait-file-input {
@@ -389,34 +392,59 @@ body.ficha-gurps-body {
 .ficha-portrait-frame {
     margin: 0.45rem;
     aspect-ratio: 3 / 4;
-    max-height: 220px;
-    border: 3px solid var(--gurps-border);
-    background: repeating-linear-gradient(
-        45deg,
-        #ddd 0,
-        #ddd 2px,
-        #eee 2px,
-        #eee 4px
-    );
+    border: 3px solid var(--gurps-gold);
+    background:
+        linear-gradient(180deg, #1a2214 0%, #0d120b 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    box-shadow:
+        0 0 0 3px var(--gurps-black),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.28);
+    cursor: pointer;
+}
+
+.ficha-portrait-frame:hover,
+.ficha-portrait-frame:focus-visible {
+    box-shadow:
+        0 0 0 3px var(--gurps-black),
+        0 0 18px rgba(212, 175, 55, 0.28),
+        inset 0 0 0 1px rgba(232, 197, 71, 0.45);
+    outline: none;
 }
 
 .ficha-portrait-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top;
+}
+
+.ficha-portrait-frame img[hidden],
+.ficha-portrait-placeholder[hidden] {
+    display: none !important;
 }
 
 .ficha-portrait-placeholder {
-    font-size: 0.65rem;
-    color: var(--ficha-text-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    color: var(--gurps-gold-bright);
     text-align: center;
     padding: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
+}
+
+.ficha-portrait-ph-icon {
+    font-size: 3.4rem;
+    line-height: 1;
+    opacity: 0.72;
+    color: var(--gurps-gold);
 }
 
 /* Carga — tabela compacta; inputs estreitos para caber na coluna */
@@ -572,6 +600,19 @@ body.ficha-gurps-body {
     background: #faf7ef;
     border-radius: 4px;
     min-width: 0;
+}
+
+.ficha-linha.fg-row-vant:has(.fg-prereq-hint) {
+    flex-wrap: wrap;
+}
+
+.fg-prereq-hint {
+    flex: 1 0 100%;
+    margin: 0.1rem 0 0;
+    padding: 0 0.15rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: #6a5428;
 }
 
 .fg-trait-label {
@@ -1329,5 +1370,413 @@ body.ficha-gurps-body {
 
     .ficha-outer {
         padding: 0.55rem 0.35rem 1.75rem;
+    }
+}
+
+/* ── Preenchimento claro: chrome da Arena + seções numeradas ── */
+.ficha-gurps-header {
+    padding: 0.55rem 1rem 0.65rem;
+}
+
+.ficha-gurps-body .dashboard-header.ficha-gurps-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+
+.ficha-gurps-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    max-width: 1280px;
+    margin: 0 auto 0.65rem;
+}
+
+.ficha-gurps-header .btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--gurps-gold-bright) 0%, var(--gurps-gold) 100%);
+    border: 2px solid #5c4a1a;
+    border-radius: 8px;
+    color: var(--gurps-green-deep);
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.45rem 1.05rem;
+    min-height: 40px;
+    cursor: pointer;
+}
+
+.ficha-gurps-header .btn-voltar:hover {
+    filter: brightness(1.08);
+}
+
+.ficha-gurps-header-titulo {
+    max-width: 1280px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.ficha-gurps-header-titulo h1 {
+    font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+}
+
+.ficha-gurps-header-titulo p {
+    font-size: 0.85rem;
+}
+
+.ficha-sheet-head {
+    padding: 0.7rem 0.75rem 0.55rem;
+}
+
+.ficha-brand {
+    font-size: clamp(1.2rem, 3.4vw, 1.7rem);
+    letter-spacing: 0.18em;
+}
+
+ol.ficha-passos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 0.55rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.55rem 0 0;
+}
+
+ol.ficha-passos li {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gurps-green-banner);
+    background: #fff;
+    border: 1px solid var(--gurps-tan);
+    border-radius: 999px;
+    padding: 0.18rem 0.6rem;
+}
+
+ol.ficha-passos li::before {
+    counter-increment: ficha-passo;
+    content: counter(ficha-passo) ". ";
+}
+
+ol.ficha-passos {
+    counter-reset: ficha-passo;
+}
+
+.ficha-secao {
+    border-bottom: 2px solid var(--gurps-border);
+}
+
+.ficha-secao-titulo,
+.ficha-block-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    padding: 0.45rem 0.65rem;
+}
+
+.ficha-secao-titulo {
+    margin: 0;
+    background: var(--gurps-green-banner);
+    color: var(--gurps-gold-bright);
+    text-transform: uppercase;
+}
+
+.ficha-secao-titulo span,
+.ficha-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 999px;
+    background: var(--gurps-gold);
+    color: var(--gurps-green-deep);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.ficha-identidade-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, 30%) minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+}
+
+.ficha-identity-portrait {
+    border-right: 2px solid var(--gurps-border);
+    background: var(--gurps-paper);
+    display: flex;
+    flex-direction: column;
+}
+
+.ficha-identity-portrait .ficha-block-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0.55rem 0.45rem 0.35rem;
+}
+
+.ficha-identity-portrait .ficha-portrait-frame {
+    margin: 0.15rem 0.55rem 0.55rem;
+    aspect-ratio: 3 / 4;
+    width: calc(100% - 1.1rem);
+    min-height: 0;
+    max-height: none;
+}
+
+.ficha-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    padding: 0.28rem 0.45rem;
+}
+
+.ficha-sheet {
+    color: #1a1a1a;
+    padding-bottom: 5.5rem;
+}
+
+.ficha-cell input,
+.ficha-cell select,
+.ficha-cell textarea {
+    flex: 0 0 auto;
+    min-height: 2.15rem;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.5rem;
+    color: #1a1a1a;
+}
+
+.ficha-cell textarea {
+    flex: 1 1 auto;
+}
+
+.ficha-btn[hidden],
+.ficha-hint[hidden],
+#fg_raca_wrap[hidden],
+#fg_template_wrap[hidden],
+[data-modulo][hidden] {
+    display: none !important;
+}
+
+.ficha-modulos-body {
+    padding: 0.75rem 0.85rem 0.95rem;
+    background: var(--gurps-paper);
+}
+
+.ficha-modulos-ativos {
+    margin: 0.35rem 0 0.65rem;
+    font-size: 0.88rem;
+    color: var(--gurps-green-banner);
+}
+
+.ficha-modulos-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.55rem;
+}
+
+.ficha-modulo-chip {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.65rem 0.7rem;
+    border: 2px solid var(--gurps-tan);
+    background: #fffef8;
+    cursor: pointer;
+}
+
+.ficha-modulo-chip:has(input:checked) {
+    border-color: var(--gurps-green-banner);
+    background: #eef3e4;
+}
+
+.ficha-modulo-chip input {
+    margin-top: 0.2rem;
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.ficha-modulo-chip strong {
+    display: block;
+    color: var(--gurps-green-deep);
+}
+
+.ficha-modulo-chip small {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--ficha-text-soft);
+    font-size: 0.78rem;
+}
+
+.ficha-cell .ficha-btn {
+    margin: 0.35rem 0.45rem 0.45rem;
+    align-self: flex-start;
+}
+
+.ficha-hint {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    padding: 0 0.15rem;
+}
+
+.ficha-main {
+    grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+}
+
+.ficha-attr-row strong {
+    font-size: 0.95rem;
+}
+
+.ficha-attr-row input,
+.ficha-combat-cell input,
+.ficha-weapons-row input {
+    font-size: 0.95rem;
+    min-height: 2rem;
+}
+
+.ficha-combat-cell label,
+.ficha-weapons-row label,
+.ficha-equip-grid label,
+.ficha-equip-outros {
+    font-size: 0.72rem;
+}
+
+.ficha-equip-outros {
+    display: block;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0.55rem 0 0.25rem;
+    color: var(--ficha-text-label);
+}
+
+.ficha-block-title {
+    font-size: 0.78rem;
+}
+
+.ficha-opcional {
+    border-top: 1px solid var(--gurps-border);
+    background: var(--gurps-paper-dim);
+}
+
+.ficha-opcional summary {
+    cursor: pointer;
+    padding: 0.65rem 0.75rem;
+    font-weight: 800;
+    color: var(--gurps-green-banner);
+    list-style: none;
+}
+
+.ficha-opcional summary::-webkit-details-marker {
+    display: none;
+}
+
+.ficha-opcional summary::before {
+    content: "▸ ";
+}
+
+.ficha-opcional[open] summary::before {
+    content: "▾ ";
+}
+
+.ficha-identity--opcional {
+    border-top: 1px solid var(--gurps-border);
+    background: var(--gurps-paper);
+}
+
+.ficha-mesa-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 32%) 1fr;
+    background: var(--gurps-paper);
+}
+
+.ficha-block--pontos {
+    border-top: 2px solid var(--gurps-border);
+}
+
+.ficha-points-table {
+    font-size: 0.9rem;
+}
+
+.ficha-enc-table,
+.ficha-enc-table td:first-child,
+.ficha-enc-table input[type="text"],
+.ficha-hit-card-head,
+.ficha-hit-mod,
+.ficha-hit-card .ficha-local-hit {
+    font-size: 0.78rem;
+}
+
+.ficha-footer-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+}
+
+.ficha-footer-meta {
+    font-size: 0.9rem;
+}
+
+.ficha-footer-bar .ficha-btn--gold {
+    min-height: 44px;
+    min-width: 10rem;
+    font-size: 0.85rem;
+}
+
+#fg_tipo,
+#fg_campanha {
+    width: 100%;
+    font: inherit;
+}
+
+#gurpsCampanhaSolicitacaoHint {
+    margin: 0.25rem 0.45rem 0.15rem;
+}
+
+#gurpsBtnCancelarSolicitacaoCampanha {
+    margin: 0.2rem 0.45rem 0.45rem;
+    font-size: 0.75rem;
+}
+
+@media (max-width: 900px) {
+    .ficha-identidade-layout,
+    .ficha-main,
+    .ficha-mesa-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-identity-portrait {
+        border-right: none;
+        border-bottom: 2px solid var(--gurps-border);
+    }
+
+    .ficha-identity-portrait .ficha-portrait-frame {
+        width: min(280px, calc(100% - 1.1rem));
+        min-height: 0;
+        max-width: 280px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 720px) {
+    .ficha-gurps-topbar {
+        align-items: stretch;
+    }
+
+    .ficha-gurps-header .btn-voltar {
+        width: 100%;
+    }
+
+    .header-usuario {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
     }
 }
