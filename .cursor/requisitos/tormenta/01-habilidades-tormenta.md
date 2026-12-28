@@ -167,7 +167,7 @@ RF-T01-ui-n (migração) — após ui-a…g em staging
 | Defesa 10 + DES (valor) + armadura/escudo | **Feito** | `defesa_t20.py`, `t20-regra-versao.js`, ficha v1.3 |
 | Monstro/NPC atributos | **Feito** | RF-T01-ui-g |
 | PM universal | **Parcial** | |
-| Recuperação PV/PM por descanso | **Não feito** | RF-T01g |
+| Recuperação PV/PM por descanso | **Feito** | RF-T01g — `POST .../descanso`, botão Descansar na ficha |
 
 ## Gap código
 

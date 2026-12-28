@@ -65,7 +65,10 @@ def avancar_turno(
 ):
     try:
         service.avancar_turno()
-        return service.obter_status_combate()
+        status = service.obter_status_combate()
+        if service._evento_sangramento:
+            status["evento_sangramento"] = service._evento_sangramento
+        return status
     except ArenaBaseException as e:
         raise HTTPException(status_code=e.status_code, detail=e.message)
 

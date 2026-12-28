@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from app.games.tormenta.models.campanha import TormentaCampanha
 from app.games.tormenta.models.personagem import TormentaPersonagem
@@ -974,6 +974,7 @@ class TormentaPersonagemService:
         self, personagem_id: int, payload: TormentaPersonagemUpdate
     ) -> TormentaPersonagemResponse:
         ent = self.obter_por_id(personagem_id)
+        pv_antes_patch = int(ent.pv_atual or 0)
         data = payload.model_dump(exclude_unset=True)
 
         tipo_final = (data.get("tipo", ent.tipo) or "").lower()
@@ -1036,6 +1037,13 @@ class TormentaPersonagemService:
         if ent.pa_max is not None and ent.pa_atual is not None:
             ent.pa_atual = min(ent.pa_atual, ent.pa_max)
 
+        if "pv_atual" in data or "pv_max" in data:
+            from app.games.tormenta.rules.ferimentos_t20 import (
+                aplicar_estado_vital_personagem,
+            )
+
+            aplicar_estado_vital_personagem(ent, pv_antes=pv_antes_patch)
+
         commit_with_rollback(self.repo.db)
         self.repo.db.refresh(ent)
         self._sincronizar_poderes_v13(ent.id, dict(ent.ficha_json or {}))
@@ -1067,3 +1075,117 @@ class TormentaPersonagemService:
                     combate.turno_atual = 0
             combate_repo.update(combate)
         self.repo.delete(ent)
+
+    def _salvar_personagem(self, ent: TormentaPersonagem) -> TormentaPersonagemResponse:
+        commit_with_rollback(self.repo.db)
+        self.repo.db.refresh(ent)
+        return self._para_resposta(ent)
+
+    def descansar(self, personagem_id: int, qualidade: str) -> Dict[str, Any]:
+        from app.games.tormenta.rules.descanso_t20 import aplicar_recuperacao_descanso
+        from app.games.tormenta.rules.ferimentos_t20 import (
+            aplicar_estado_vital_personagem,
+            estado_vital,
+            ferimentos_de_ficha,
+        )
+
+        ent = self.obter_por_id(personagem_id)
+        fer = ferimentos_de_ficha(ent.ficha_json)
+        if fer.get("morto"):
+            raise DadosInvalidos("Personagem morto nao recupera PV/PM por descanso.")
+        try:
+            rec = aplicar_recuperacao_descanso(
+                pv_atual=int(ent.pv_atual or 0),
+                pv_max=int(ent.pv_max or 0),
+                pa_atual=int(ent.pa_atual or 0),
+                pa_max=int(ent.pa_max or 0),
+                nivel=int(ent.nivel or 1),
+                qualidade=qualidade,
+            )
+        except ValueError as exc:
+            raise DadosInvalidos(str(exc)) from exc
+        pv_antes = int(ent.pv_atual or 0)
+        ent.pv_atual = int(rec["pv_depois"])
+        ent.pa_atual = int(rec["pa_depois"])
+        fer_depois = aplicar_estado_vital_personagem(ent, pv_antes=pv_antes)
+        personagem = self._salvar_personagem(ent)
+        return {
+            "personagem": personagem,
+            "qualidade": rec["qualidade"],
+            "recuperacao": rec["recuperacao"],
+            "pv_recuperados": rec["pv_recuperados"],
+            "pa_recuperados": rec["pa_recuperados"],
+            "estado": estado_vital(
+                pv_atual=int(ent.pv_atual or 0),
+                pv_max=int(ent.pv_max or 0),
+                ferimentos=fer_depois,
+            ),
+            "ferimentos": fer_depois,
+        }
+
+    def teste_sangramento(
+        self, personagem_id: int, seed: Optional[int] = None
+    ) -> Dict[str, Any]:
+        from app.games.tormenta.rules.atributos_t20 import contribuicao_atributo_t20
+        from app.games.tormenta.rules.ferimentos_t20 import (
+            estado_vital,
+            ferimentos_de_ficha,
+            gravar_ferimentos_na_ficha,
+            teste_sangramento,
+        )
+        from app.games.tormenta.rules.regra_versao_t20 import regra_versao_de_ficha
+
+        ent = self.obter_por_id(personagem_id)
+        fj = dict(ent.ficha_json or {})
+        rv = regra_versao_de_ficha(fj)
+        bonus = contribuicao_atributo_t20(int(ent.con_valor or 0), rv)
+        try:
+            teste = teste_sangramento(
+                pv_atual=int(ent.pv_atual or 0),
+                pv_max=int(ent.pv_max or 0),
+                bonus_constituicao=bonus,
+                ferimentos=ferimentos_de_ficha(fj),
+                seed=seed,
+            )
+        except ValueError as exc:
+            raise DadosInvalidos(str(exc)) from exc
+        ent.pv_atual = int(teste["pv_depois"])
+        ent.ficha_json = gravar_ferimentos_na_ficha(fj, teste["ferimentos"])
+        personagem = self._salvar_personagem(ent)
+        return {
+            "personagem": personagem,
+            "estado": teste["estado"],
+            "ferimentos": teste["ferimentos"],
+            "teste": teste,
+        }
+
+    def estabilizar(
+        self, personagem_id: int, seed: Optional[int] = None
+    ) -> Dict[str, Any]:
+        from app.games.tormenta.rules.ferimentos_t20 import (
+            bonus_cura_personagem,
+            estabilizar_com_cura,
+            ferimentos_de_ficha,
+            gravar_ferimentos_na_ficha,
+        )
+
+        ent = self.obter_por_id(personagem_id)
+        fj = dict(ent.ficha_json or {})
+        try:
+            teste = estabilizar_com_cura(
+                pv_atual=int(ent.pv_atual or 0),
+                pv_max=int(ent.pv_max or 0),
+                bonus_cura=bonus_cura_personagem(ent),
+                ferimentos=ferimentos_de_ficha(fj),
+                seed=seed,
+            )
+        except ValueError as exc:
+            raise DadosInvalidos(str(exc)) from exc
+        ent.ficha_json = gravar_ferimentos_na_ficha(fj, teste["ferimentos"])
+        personagem = self._salvar_personagem(ent)
+        return {
+            "personagem": personagem,
+            "estado": teste["estado"],
+            "ferimentos": teste["ferimentos"],
+            "teste": teste,
+        }

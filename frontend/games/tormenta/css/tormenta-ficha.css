@@ -2515,6 +2515,7 @@
 #modalGrimorioTormenta.equipamentos-overlay:not(.is-open),
 #modalConsumiveisTormenta.equipamentos-overlay:not(.is-open),
 #modalSubirNivelTormenta.equipamentos-overlay:not(.is-open),
+#modalDescansoTormenta.equipamentos-overlay:not(.is-open),
 #modalAtaquesTormenta.equipamentos-overlay:not(.is-open) {
     display: none !important;
     pointer-events: none;
@@ -3313,6 +3314,53 @@ article.t20-dnd-source--dragging {
     font-size: 0.74rem;
     padding: 0.32rem 0.62rem;
     white-space: nowrap;
+}
+
+.t20-mesa-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+}
+
+.t20-estado-vital {
+    display: inline-block;
+    margin-top: 0.2rem;
+    padding: 0.08rem 0.4rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: #7a1f1f;
+    color: #fff;
+}
+
+.ficha-pv-box[data-estado-vital="ok"] .t20-estado-vital,
+.ficha-pv-box:not([data-estado-vital]) .t20-estado-vital {
+    display: none;
+}
+
+.t20-descanso-modal {
+    max-width: min(28rem, 96vw) !important;
+}
+
+.t20-descanso-label {
+    display: block;
+    margin: 0.75rem 0 0.3rem;
+    font-weight: 600;
+}
+
+.t20-descanso-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    margin-top: 1rem;
+}
+
+#modalDescansoTormenta.equipamentos-overlay.is-open {
+    display: flex !important;
+    pointer-events: auto;
+    z-index: 2100;
 }
 
 /* ── Assistente Subir nível (wizard 3 passos) — tema pergaminho, alto contraste ─ */

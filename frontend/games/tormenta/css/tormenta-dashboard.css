@@ -1352,6 +1352,17 @@
     font-weight: 700;
 }
 
+.t20-arena-vital-badge {
+    display: inline-block;
+    margin-left: 0.3rem;
+    padding: 0.05rem 0.35rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: #7a1f1f;
+    color: #fff;
+}
+
 .t20-arena-cb-hp {
     font-size: 0.68rem;
     color: var(--t20-muted);

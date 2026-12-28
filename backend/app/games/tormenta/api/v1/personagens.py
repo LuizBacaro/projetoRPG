@@ -27,6 +27,12 @@ from app.games.tormenta.schemas.equipamento_personagem import (
     TormentaEquipamentoVinculoPatch,
     TormentaMigrarEquipJsonResponse,
 )
+from app.games.tormenta.schemas.ferimentos import (
+    TormentaDescansoRequest,
+    TormentaDescansoResponse,
+    TormentaFerimentosAcaoRequest,
+    TormentaFerimentosResponse,
+)
 from app.games.tormenta.schemas.habilidade_origem import (
     TormentaHabilidadeOrigemAtivarRequest,
     TormentaHabilidadeOrigemAtivarResponse,
@@ -840,6 +846,60 @@ def converter_ameaca(
 ):
     try:
         return service.converter_para_ameaca(usuario_atual, personagem_id, payload)
+    except DadosInvalidos as e:
+        raise HTTPException(status_code=422, detail=e.message)
+    except ArenaBaseException as e:
+        raise HTTPException(status_code=e.status_code, detail=e.message)
+
+
+@router.post(
+    "/{personagem_id}/descanso",
+    response_model=TormentaDescansoResponse,
+)
+def descansar_personagem(
+    personagem_id: int,
+    payload: TormentaDescansoRequest,
+    service: TormentaPersonagemService = Depends(get_tormenta_personagem_service),
+    _: Usuario = Depends(requer_dono_ou_admin_tormenta_personagem),
+):
+    try:
+        return service.descansar(personagem_id, payload.qualidade)
+    except DadosInvalidos as e:
+        raise HTTPException(status_code=422, detail=e.message)
+    except ArenaBaseException as e:
+        raise HTTPException(status_code=e.status_code, detail=e.message)
+
+
+@router.post(
+    "/{personagem_id}/ferimentos/sangramento",
+    response_model=TormentaFerimentosResponse,
+)
+def teste_sangramento_personagem(
+    personagem_id: int,
+    payload: TormentaFerimentosAcaoRequest = TormentaFerimentosAcaoRequest(),
+    service: TormentaPersonagemService = Depends(get_tormenta_personagem_service),
+    _: Usuario = Depends(requer_dono_ou_admin_tormenta_personagem),
+):
+    try:
+        return service.teste_sangramento(personagem_id, seed=payload.seed)
+    except DadosInvalidos as e:
+        raise HTTPException(status_code=422, detail=e.message)
+    except ArenaBaseException as e:
+        raise HTTPException(status_code=e.status_code, detail=e.message)
+
+
+@router.post(
+    "/{personagem_id}/ferimentos/estabilizar",
+    response_model=TormentaFerimentosResponse,
+)
+def estabilizar_personagem(
+    personagem_id: int,
+    payload: TormentaFerimentosAcaoRequest = TormentaFerimentosAcaoRequest(),
+    service: TormentaPersonagemService = Depends(get_tormenta_personagem_service),
+    _: Usuario = Depends(requer_dono_ou_admin_tormenta_personagem),
+):
+    try:
+        return service.estabilizar(personagem_id, seed=payload.seed)
     except DadosInvalidos as e:
         raise HTTPException(status_code=422, detail=e.message)
     except ArenaBaseException as e:

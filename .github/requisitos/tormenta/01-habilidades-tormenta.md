@@ -85,7 +85,7 @@ Valor **< −5**: FOR/DES → paralisado; CON → morte; INT/SAB → inconscient
 | 4d6 + reroll | **Parcial** | Falta Tabela 1-1 e soma ≥ 6 |
 | Defesa 10 + DES (valor) + armadura/escudo | **Feito** | `defesa_t20.py`, `t20-regra-versao.js`, ficha v1.3 |
 | PM universal | **Parcial** | |
-| Recuperação PV/PM por descanso | **Não feito** | |
+| Recuperação PV/PM por descanso | **Feito** | |
 
 ## Gap código
 
