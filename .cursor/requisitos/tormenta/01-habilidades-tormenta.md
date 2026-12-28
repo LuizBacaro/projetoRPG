@@ -171,12 +171,12 @@ RF-T01-ui-n (migração) — após ui-a…g em staging
 
 ## Gap código
 
+Wizard, compra por pontos, 4d6, defesa e descanso v1.3 já estão no código. Residual:
+
 | Ficheiro / módulo | Problema | Alvo v1.3 |
 |-------------------|----------|-----------|
-| `atributos_compra_pontos.json` | `pontos_iniciais: 20`, custos 8–18 | 10 pts, Tabela 1-1 p.17 |
-| `atributos_t20.py` | `modificador_atributo_t20`, validação 4d6 MB | Valor direto; conversão 4d6 v1.3 |
-| Ficha / combate | Defesa, CD magia, perícias | Valor de atributo, não modificador MB |
-| Personagens legados | Escala 8–18 | Estratégia de migração ou flag `edicao: mb` |
+| PM universal | Pool compartilhado magias + poderes | Fechar casos restantes de gasto/recuperação |
+| Personagens legados | Fichas MB com escala 8–18 | Estratégia de migração ou flag `edicao: mb` |
 
 ## Critérios de aceite
 
