@@ -52,6 +52,7 @@ Páginas em `frontend/games/gurps/pages/` (`dashboard.html`, `ficha-personagem.h
 - `rd` / `armadura_rd`: RD simplificada usada no fluxo de dano quando presente.
 - `armadura` / `escudo_item` / `arma_item`: itens escolhidos no catálogo Lite.
 - `ambientacao` / `raca` / `raca_custo`: GURPS genérico ou Fantasy (Yrth).
+- `modulos`: lista dos suplementos ligados na ficha (`magia`, `fantasy`; outros livros entram pelo mesmo campo).
 - `magias`: lista `{nome, nh, custo}` da ficha.
 - `raca_aplicada`: slug da raça cujos modificadores já foram somados nos atributos.
 - `rd_raca`: RD racial somada à RD da armadura em `rd`.

@@ -913,8 +913,9 @@
         const per = soma('.fg-per-custo');
         const vant = soma('.fg-vant-custo');
         const desv = soma('.fg-desv-custo');
-        const mag = soma('.fg-mag-custo');
-        const raca = Number(window.__gurpsRacaCusto || 0) || 0;
+        const magiaLigada = !window.GurpsFichaModulos || window.GurpsFichaModulos.estaAtivo('magia');
+        const mag = magiaLigada ? soma('.fg-mag-custo') : 0;
+        const raca = moduloFantasyAtivo() ? Number(window.__gurpsRacaCusto || 0) || 0 : 0;
         const setValNum = (sel, value) => {
             const inp = el(sel);
             if (inp) inp.value = String(Math.trunc(value));
@@ -963,6 +964,7 @@
             equipamento: el('#fg_equipamento')?.value || '',
             escudo: escudoItem ? `+${escudoItem.bd}` : str('#fg_escudo'),
             ambientacao: str('#fg_ambientacao') || 'generico',
+            modulos: window.GurpsFichaModulos ? window.GurpsFichaModulos.listar() : [],
             raca: str('#fg_raca') || 'humano',
             raca_custo: Number(window.__gurpsRacaCusto || 0) || 0,
             raca_aplicada: window.__gurpsRacaAplicada || '',
@@ -1041,6 +1043,7 @@
         if (o.escudo_item && o.escudo_item.slug) setVal('#fg_escudo_slug', o.escudo_item.slug);
         if (o.arma_item && o.arma_item.slug) setVal('#fg_arma_slug', o.arma_item.slug);
         if (Array.isArray(o.magias)) preencherMagias(o.magias);
+        window.__gurpsFichaExtrasCarregados = o;
         atualizarHintRaca();
         atualizarRdTotal();
         if (o.arma) {
@@ -1395,6 +1398,11 @@
             addRowPer();
             carregarLocal();
             aplicarDerivadosGurpsLiteFicha();
+            const usuario = AuthService.getUsuario?.();
+            await initCampanhaSolicitacao({
+                tipo: 'jogador',
+                dono_id: usuario?.id,
+            });
             return;
         }
         try {
@@ -1403,6 +1411,7 @@
             preencher(p);
             await initCampanhaSolicitacao(p);
             el('#fg_titulo_sub').textContent = p.nome ? ` — ${p.nome}` : '';
+            atualizarTituloPersonagem(p.nome);
             const ex = p.extras && typeof p.extras === 'object' ? p.extras : {};
             applyExtrasPayload(ex);
             if (extrasServidorVazio(ex)) {
@@ -1459,11 +1468,16 @@
 
     document.addEventListener('DOMContentLoaded', async () => {
         AuthService.configurarHeaderUsuario();
+        configurarVoltarFicha();
         await popularDatalistsLite();
         await popularCatalogosExtras();
         await carregar();
         aplicarAmbientacaoInicial();
         el('#btnSalvarFicha')?.addEventListener('click', salvar);
+        el('#fg_nome')?.addEventListener('input', () => atualizarTituloPersonagem(str('#fg_nome')));
+        el('#fg_vant_add')?.addEventListener('click', addRowVant);
+        el('#fg_desv_add')?.addEventListener('click', addRowDesv);
+        el('#fg_per_add')?.addEventListener('click', addRowPer);
         el('#fg_pt_total')?.addEventListener('input', syncXpMirror);
         el('#fg_ht_valor')?.addEventListener('input', onHtValorInput);
         el('#fg_dx_valor')?.addEventListener('input', aplicarDerivadosGurpsLiteFicha);
@@ -1570,8 +1584,10 @@
             }
         }, true);
 
-        el('#fg_ambientacao')?.addEventListener('change', () => {
+        window.GurpsFichaModulos?.iniciarUi();
+        document.addEventListener('gurps-ficha-modulos-change', () => {
             atualizarVisibilidadeRaca();
+            atualizarResumoPontosListas();
             salvarLocal();
         });
         el('#fg_raca')?.addEventListener('change', () => {
@@ -1628,47 +1644,103 @@
         if (btn) btn.disabled = Boolean(aplicada && aplicada === (raca && raca.slug));
     }
 
+    function moduloFantasyAtivo() {
+        if (window.GurpsFichaModulos) return window.GurpsFichaModulos.estaAtivo('fantasy');
+        return str('#fg_ambientacao') === 'fantasy';
+    }
+
     function atualizarVisibilidadeRaca() {
-        const wrap = el('#fg_raca_wrap');
-        const tplWrap = el('#fg_template_wrap');
-        const fantasy = str('#fg_ambientacao') === 'fantasy';
-        if (wrap) wrap.hidden = !fantasy;
-        if (tplWrap) tplWrap.hidden = !fantasy;
+        const fantasy = moduloFantasyAtivo();
         if (!fantasy) {
             setVal('#fg_raca', 'humano');
             window.__gurpsRacaCusto = 0;
         }
         atualizarHintRaca();
-        atualizarMarcaFicha(fantasy);
+        atualizarMarcaFicha();
+        window.GurpsFichaModulos?.aplicarNaFicha();
     }
 
-    function atualizarMarcaFicha(fantasy) {
+    function marcaFichaAtual() {
+        if (window.GurpsFichaModulos?.marcaAtiva) return window.GurpsFichaModulos.marcaAtiva();
+        return {
+            icone: moduloFantasyAtivo() ? '🏰' : '📋',
+            titulo: moduloFantasyAtivo() ? 'Ficha GURPS Fantasy' : 'Ficha GURPS',
+            lead: moduloFantasyAtivo()
+                ? 'Escolha a raça de Yrth, aplique os atributos e salve a ficha.'
+                : 'Preencha na ordem: quem é o personagem, atributos, perícias e equipamento. Depois salve.',
+            brand: moduloFantasyAtivo() ? 'GURPS Fantasy' : 'GURPS',
+            sub: moduloFantasyAtivo() ? 'Yrth · ficha de personagem' : 'Ficha de personagem',
+            badge: moduloFantasyAtivo() ? 'GURPS Fantasy' : 'GURPS',
+            documento: moduloFantasyAtivo()
+                ? 'Ficha de personagem — GURPS Fantasy · Arena TTRPG'
+                : 'Ficha de personagem — GURPS · Arena TTRPG',
+            dashboard: moduloFantasyAtivo() ? 'dashboard.html?ambientacao=fantasy' : 'dashboard.html',
+        };
+    }
+
+    function urlDashboardFicha() {
+        const marca = marcaFichaAtual();
+        if (marca.dashboard && marca.dashboard !== 'dashboard.html') return marca.dashboard;
+        const fantasy =
+            params.get('ambientacao') === 'fantasy' ||
+            AuthService.getGameSlugAtivo() === 'gurps_fantasy';
+        return fantasy ? 'dashboard.html?ambientacao=fantasy' : 'dashboard.html';
+    }
+
+    function configurarVoltarFicha() {
+        const btn = el('#btnVoltarFicha');
+        if (btn) btn.setAttribute('href', urlDashboardFicha());
+    }
+
+    function atualizarTituloPersonagem(nome) {
+        const titulo = el('#fg_header_titulo');
+        if (!titulo || !nome) return;
+        const marca = marcaFichaAtual();
+        titulo.textContent = `${marca.icone} ${nome}`;
+    }
+
+    function atualizarMarcaFicha() {
+        const marca = marcaFichaAtual();
         const titulo = el('#fg_header_titulo');
         const lead = el('#fg_header_lead');
         const brand = document.querySelector('.ficha-brand');
         const sub = document.querySelector('.ficha-subbrand');
         const badge = el('#badgeJogo');
-        if (fantasy) {
-            if (titulo) titulo.textContent = '🏰 Ficha GURPS Fantasy';
-            if (lead) lead.textContent = 'Escolha a raça de Yrth, aplique os atributos e salve a ficha.';
-            if (brand) brand.textContent = 'GURPS Fantasy';
-            if (sub) sub.textContent = 'Yrth · ficha de personagem';
-            if (badge) badge.textContent = 'GURPS Fantasy';
-            document.title = 'Ficha de personagem — GURPS Fantasy · Arena TTRPG';
-        }
+        const nome = str('#fg_nome');
+        if (titulo) titulo.textContent = nome ? `${marca.icone} ${nome}` : `${marca.icone} ${marca.titulo}`;
+        if (lead) lead.textContent = marca.lead;
+        if (brand) brand.textContent = marca.brand;
+        if (sub) sub.textContent = marca.sub;
+        if (badge) badge.textContent = marca.badge;
+        document.title = marca.documento;
+        configurarVoltarFicha();
     }
 
     function aplicarAmbientacaoInicial() {
-        const params = new URLSearchParams(window.location.search);
-        const slugJogo = AuthService.getGameSlugAtivo();
-        if (params.get('ambientacao') === 'fantasy' || slugJogo === 'gurps_fantasy') {
+        const extras = window.__gurpsFichaExtrasCarregados || {};
+        const fantasy =
+            params.get('ambientacao') === 'fantasy' ||
+            AuthService.getGameSlugAtivo() === 'gurps_fantasy' ||
+            extras.ambientacao === 'fantasy' ||
+            str('#fg_ambientacao') === 'fantasy';
+        const temMagias = Array.isArray(extras.magias) && extras.magias.length > 0;
+        if (window.GurpsFichaModulos) {
+            window.GurpsFichaModulos.definir(
+                window.GurpsFichaModulos.padrao({
+                    fantasy,
+                    temMagias,
+                    salvos: extras.modulos,
+                }),
+                { silencioso: true }
+            );
+        } else if (fantasy) {
             setVal('#fg_ambientacao', 'fantasy');
         }
         atualizarVisibilidadeRaca();
     }
 
     function rdRacialAtual() {
-        if (str('#fg_ambientacao') !== 'fantasy') return 0;
+        if (!moduloFantasyAtivo()) return 0;
         const raca = racaAtual();
         return raca ? Number(raca.rd || 0) || 0 : 0;
     }
