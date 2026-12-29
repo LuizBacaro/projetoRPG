@@ -93,6 +93,42 @@ def test_patch_nome_nao_apaga_extras(gurps_personagens_db):
     assert body["extras"].get("v") == 1
 
 
+def test_criar_personagem_persiste_lista_de_armas(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    r = client.post(
+        "/api/v1/gurps/personagens",
+        json=_payload_criar(
+            extras={
+                "v": 1,
+                "armas": [
+                    {
+                        "slug": "espada_larga",
+                        "nome": "Espada Larga",
+                        "golp": "sw+1",
+                        "nh": "14",
+                        "em_uso": True,
+                    },
+                    {
+                        "slug": "arco_longo",
+                        "nome": "Arco Longo",
+                        "golp": "gdp+2",
+                        "prec": "3",
+                        "em_uso": False,
+                    },
+                ],
+                "arma": {"golp": "sw+1", "nh": "14"},
+            }
+        ),
+    )
+    assert r.status_code == 201, r.text
+    extras = r.json()["extras"]
+    assert len(extras["armas"]) == 2
+    assert extras["armas"][0]["slug"] == "espada_larga"
+    assert extras["arma"]["golp"] == "sw+1"
+
+
 def test_patch_extras_substitui_objeto(gurps_personagens_db):
     SessionLocal, u1, _ = gurps_personagens_db
     client = _build_client(SessionLocal, _usuario(u1))

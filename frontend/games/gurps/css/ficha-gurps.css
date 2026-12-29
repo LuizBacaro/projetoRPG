@@ -1801,3 +1801,174 @@ ol.ficha-passos {
         flex-wrap: wrap;
     }
 }
+
+.ficha-equip-secao {
+    margin-bottom: 0.75rem;
+}
+
+.ficha-equip-secao-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.ficha-equip-secao-header h3 {
+    margin: 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ficha-text-label);
+}
+
+.ficha-equip-lista {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.ficha-equip-lista:empty::before {
+    content: attr(data-empty);
+    display: block;
+    padding: 0.45rem 0.2rem;
+    color: #6b675c;
+    font-size: 0.78rem;
+}
+
+.ficha-equip-item {
+    border: 1px solid #c9c1a8;
+    border-radius: 8px;
+    background: #fffef8;
+    padding: 0.45rem 0.5rem;
+}
+
+.ficha-equip-item.is-uso {
+    border-color: #8a7428;
+    box-shadow: inset 0 0 0 1px #d4af37;
+}
+
+.ficha-equip-item-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.4rem;
+}
+
+.ficha-equip-item-nome {
+    font-weight: 700;
+    color: #1e2a18;
+}
+
+.ficha-equip-item-meta {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.72rem;
+    color: #4d5346;
+}
+
+.ficha-equip-item-acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.ficha-equip-uso {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #2f3e26;
+}
+
+.ficha-equip-item .ficha-weapons-row {
+    margin-top: 0.4rem;
+}
+
+.ficha-equip-modal[hidden] {
+    display: none !important;
+}
+
+.ficha-equip-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(30, 42, 24, 0.45);
+}
+
+.ficha-equip-modal-card {
+    width: min(32rem, 100%);
+    max-height: min(36rem, 90vh);
+    overflow: auto;
+    background: #f6f3eb;
+    border: 1px solid #c9c1a8;
+    border-radius: 12px;
+    padding: 0.85rem;
+    box-shadow: 0 12px 32px rgba(30, 42, 24, 0.2);
+}
+
+.ficha-equip-modal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+}
+
+.ficha-equip-modal-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #1e2a18;
+}
+
+.ficha-equip-modal-header p {
+    margin: 0.2rem 0 0;
+    font-size: 0.78rem;
+    color: #4d5346;
+}
+
+.ficha-equip-modal-busca {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-bottom: 0.55rem;
+}
+
+.ficha-equip-modal-busca input {
+    font: inherit;
+    padding: 0.35rem 0.45rem;
+    border: 1px solid #c9c1a8;
+    border-radius: 8px;
+    background: #fffef8;
+}
+
+.ficha-equip-modal-lista {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.ficha-equip-catalogo-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.4rem 0.45rem;
+    border: 1px solid #d8d1bf;
+    border-radius: 8px;
+    background: #fffef8;
+}
+
+.ficha-equip-catalogo-linha strong {
+    display: block;
+    color: #1e2a18;
+}
+
+.ficha-equip-catalogo-linha span {
+    font-size: 0.72rem;
+    color: #4d5346;
+}

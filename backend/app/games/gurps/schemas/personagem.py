@@ -30,6 +30,15 @@ _GURPS_EXTRAS_OPENAPI_EXAMPLE: Dict[str, Any] = {
         "tiros": "1(2)",
         "alcance": "x15/x20",
     },
+    "armas": [
+        {
+            "slug": "espada_larga",
+            "nome": "Espada Larga",
+            "golp": "sw+1",
+            "nh": "14",
+            "em_uso": True,
+        }
+    ],
     "mt": "0",
     "nt": "3",
     "sequencia": "1",

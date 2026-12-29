@@ -134,6 +134,7 @@ class GurpsCombateService:
                 if isinstance(extras.get("armadura"), dict)
                 else None
             ),
+            self._rd_armadura_em_uso(extras),
             (
                 ((extras.get("equipamento") or {}).get("armadura") or {}).get("rd")
                 if isinstance(extras.get("equipamento"), dict)
@@ -146,6 +147,19 @@ class GurpsCombateService:
             except (TypeError, ValueError):
                 continue
         return 0
+
+    def _rd_armadura_em_uso(self, extras: Dict[str, Any]) -> Optional[int]:
+        lista = extras.get("armaduras")
+        if not isinstance(lista, list):
+            return None
+        itens = [item for item in lista if isinstance(item, dict)]
+        if not itens:
+            return None
+        uso = next((item for item in itens if item.get("em_uso")), itens[0])
+        try:
+            return max(0, int(uso.get("rd")))
+        except (TypeError, ValueError):
+            return None
 
     def _condicao_por_pv(self, personagem: Any) -> str:
         pvs_atual = int(personagem.pvs_atual or 0)

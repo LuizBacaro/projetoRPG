@@ -109,6 +109,8 @@
 
 Nesta branch (`feature/gurps-ficha-aprimorada-ops`): ficha com os campos acima em `extras`; V/D com Atrapalhado, Autodestruição, Bestial, Cegueira Noturna, Hemofilia e Temor; cache `private, max-age=60` nos catálogos GURPS. Honestidade contra Avareza não entrou: o PDF de Personagens não traz essa linha.
 
+O PR #149 já está em `feature/salva`. Próximo ajuste de usabilidade: a ficha passa a ter listas de armaduras, escudos e armas, com **+ Adicionar** no catálogo e um item **em uso** para RD e Arena. Fichas antigas com um único item continuam abrindo.
+
 ### Cruzamento com a “Ficha Aprimorada” (PDF no repo)
 
 Fonte: `livros/GURPS 4E - Ficha de Personagem (Aprimorada 1).pdf` (3 páginas). Sem copiar o layout do PDF.
