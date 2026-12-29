@@ -911,10 +911,10 @@ def atualizar(
     personagem_id: int,
     payload: TormentaPersonagemUpdate,
     service: TormentaPersonagemService = Depends(get_tormenta_personagem_service),
-    _: Usuario = Depends(requer_dono_ou_admin_tormenta_personagem),
+    usuario: Usuario = Depends(requer_dono_ou_admin_tormenta_personagem),
 ):
     try:
-        return service.atualizar(personagem_id, payload)
+        return service.atualizar(personagem_id, payload, usuario=usuario)
     except DadosInvalidos as e:
         raise HTTPException(status_code=422, detail=e.message)
     except ArenaBaseException as e:

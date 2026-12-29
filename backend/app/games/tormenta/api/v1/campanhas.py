@@ -416,6 +416,7 @@ def criar(
             nome=payload.nome,
             descricao=payload.descricao or "",
             personagem_ids=payload.personagem_ids,
+            regras_opcionais_ativas=payload.regras_opcionais_ativas,
         )
         return TormentaCampanhaResponse.model_validate(c)
     except ArenaBaseException as exc:
@@ -437,6 +438,7 @@ def atualizar(
             nome=payload.nome,
             descricao=payload.descricao,
             personagem_ids=payload.personagem_ids,
+            regras_opcionais_ativas=payload.regras_opcionais_ativas,
         )
         return TormentaCampanhaResponse.model_validate(c)
     except ArenaBaseException as exc:

@@ -1,0 +1,211 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf Cap.4",
+    "nota": "Catálogos mecânicos das regras opcionais. Domínios ficam como módulo de mesa, sem persistência própria nesta entrega."
+  },
+  "modulos": [
+    {
+      "slug": "complicacoes",
+      "nome": "Complicações"
+    },
+    {
+      "slug": "idades_variadas",
+      "nome": "Idades variadas"
+    },
+    {
+      "slug": "objetivos_heroicos",
+      "nome": "Objetivos heroicos"
+    },
+    {
+      "slug": "papeis_no_grupo",
+      "nome": "Papéis no grupo"
+    },
+    {
+      "slug": "combate_avancado",
+      "nome": "Combate avançado"
+    },
+    {
+      "slug": "efeitos_criticos",
+      "nome": "Efeitos críticos"
+    },
+    {
+      "slug": "culinaria_avancada",
+      "nome": "Culinária avançada"
+    },
+    {
+      "slug": "exploracao",
+      "nome": "Exploração"
+    },
+    {
+      "slug": "dominios",
+      "nome": "Domínios"
+    }
+  ],
+  "idades": [
+    {
+      "slug": "crianca",
+      "nome": "Criança",
+      "idade": "9–12",
+      "resumo": "For −2, Con −1, Sab −1; tamanho menor"
+    },
+    {
+      "slug": "adolescente",
+      "nome": "Adolescente",
+      "idade": "13–17",
+      "resumo": "Sab −1; origem em construção"
+    },
+    {
+      "slug": "jovem",
+      "nome": "Jovem",
+      "idade": "18–24",
+      "resumo": "Sem modificadores"
+    },
+    {
+      "slug": "adulto",
+      "nome": "Adulto",
+      "idade": "25–39",
+      "resumo": "Poder geral extra; complicação de idade opcional"
+    },
+    {
+      "slug": "maduro",
+      "nome": "Maduro",
+      "idade": "40–59",
+      "resumo": "Nível extra; duas complicações de idade"
+    },
+    {
+      "slug": "velho",
+      "nome": "Velho",
+      "idade": "60–79",
+      "resumo": "For −1, Des −1, Con −1; dois níveis extras; três complicações de idade"
+    }
+  ],
+  "pratos": [
+    {
+      "slug": "assado_de_carnes",
+      "nome": "Assado de carnes",
+      "beneficio": "+2 em rolagens de dano corpo a corpo"
+    },
+    {
+      "slug": "balinhas",
+      "nome": "Balinhas",
+      "beneficio": "+2 em rolagens de dano de magias"
+    },
+    {
+      "slug": "banquete_dos_herois",
+      "nome": "Banquete dos heróis",
+      "beneficio": "+1 em um atributo"
+    },
+    {
+      "slug": "batata_valkariana",
+      "nome": "Batata valkariana",
+      "beneficio": "+1d6 em um teste"
+    },
+    {
+      "slug": "bolo_de_cenoura",
+      "nome": "Bolo de cenoura",
+      "beneficio": "+2 em Percepção"
+    },
+    {
+      "slug": "bolo_do_panteao",
+      "nome": "Bolo do Panteão",
+      "beneficio": "Reduz em 1 PM o custo de uma habilidade"
+    },
+    {
+      "slug": "ensopado_reforcado",
+      "nome": "Ensopado reforçado",
+      "beneficio": "+20 PV temporários; −3 m deslocamento"
+    },
+    {
+      "slug": "estrogonofe",
+      "nome": "Estrogonofe",
+      "beneficio": "+2 em Vontade"
+    },
+    {
+      "slug": "futomaki",
+      "nome": "Futomaki",
+      "beneficio": "+2 em Diplomacia"
+    },
+    {
+      "slug": "gorad_quente",
+      "nome": "Gorad quente",
+      "beneficio": "+2 PM temporários"
+    },
+    {
+      "slug": "gorvela",
+      "nome": "Gorvelã",
+      "beneficio": "+5 PM temporários"
+    },
+    {
+      "slug": "javali_do_bosque_enevoado",
+      "nome": "Javali do Bosque Enevoado",
+      "beneficio": "+2 na Defesa"
+    },
+    {
+      "slug": "macarrao_de_yuvalin",
+      "nome": "Macarrão de Yuvalin",
+      "beneficio": "+5 PV temporários"
+    },
+    {
+      "slug": "manjar_dos_titas",
+      "nome": "Manjar dos titãs",
+      "beneficio": "+1d4 em testes de perícias físicas"
+    },
+    {
+      "slug": "ovo_de_monstro_frito",
+      "nome": "Ovo de monstro frito",
+      "beneficio": "+10 PV temporários"
+    },
+    {
+      "slug": "pao_de_queijo",
+      "nome": "Pão de queijo",
+      "beneficio": "+2 em Fortitude"
+    },
+    {
+      "slug": "pavao_celestial",
+      "nome": "Pavão celestial",
+      "beneficio": "+1d4 em testes de perícias mentais"
+    }
+  ],
+  "papeis": [
+    {
+      "slug": "advogado",
+      "nome": "Advogado",
+      "beneficio": "+1 PM"
+    },
+    {
+      "slug": "arquivista",
+      "nome": "Arquivista",
+      "beneficio": "+1 Diplomacia"
+    },
+    {
+      "slug": "bibliotecario",
+      "nome": "Bibliotecário",
+      "beneficio": "+1 Conhecimento"
+    },
+    {
+      "slug": "cartografo",
+      "nome": "Cartógrafo",
+      "beneficio": "+1 Sobrevivência"
+    },
+    {
+      "slug": "enfermeiro",
+      "nome": "Enfermeiro",
+      "beneficio": "+1 Cura"
+    },
+    {
+      "slug": "estrategista",
+      "nome": "Estrategista",
+      "beneficio": "controle de iniciativa e efeitos"
+    },
+    {
+      "slug": "tesoureiro",
+      "nome": "Tesoureiro",
+      "beneficio": "+1 Nobreza ou Ofício"
+    },
+    {
+      "slug": "xerife",
+      "nome": "Xerife",
+      "beneficio": "ajuda o mestre a manter o ritmo da sessão"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf p.241–243",
+    "nota": "Nomes e estatísticas mecânicas. Pilotagem CD 15; conserto Ofício CD 15."
+  },
+  "regras": {
+    "embarcar": "ação de movimento",
+    "pilotagem_cd": 15,
+    "pilotagem_cd_ruim": 25,
+    "conserto_cd": 15,
+    "conserto_pv": "1d8 + 1d8 por 5 acima da CD",
+    "conserto_custo_por_d8": 10
+  },
+  "itens": [
+    {
+      "slug": "barcaca",
+      "nome": "Barcaça",
+      "tamanho": "Enorme",
+      "deslocamento": "natação 6 m",
+      "defesa": "10 + Des do piloto",
+      "pv": 120,
+      "rd": 5,
+      "tripulacao": "piloto + 10",
+      "carga": "15 Médias ou 300 espaços",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "biga_de_guerra",
+      "nome": "Biga de Guerra",
+      "tamanho": "Grande",
+      "deslocamento": "12 m",
+      "defesa": "12 + Des do piloto",
+      "pv": 75,
+      "rd": 5,
+      "tripulacao": "piloto; 2 cavalos",
+      "carga": "2 Médias ou 40 espaços",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "dirigivel_goblin",
+      "nome": "Dirigível Goblin",
+      "tamanho": "Enorme",
+      "deslocamento": "voo 12 m",
+      "defesa": "5 + Des do piloto",
+      "pv": 180,
+      "rd": null,
+      "tripulacao": "piloto",
+      "carga": "16 Médias ou 320 espaços",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "jangada",
+      "nome": "Jangada",
+      "tamanho": "Grande",
+      "deslocamento": "natação 9 m",
+      "defesa": "6 + Des do piloto",
+      "pv": 50,
+      "rd": 5,
+      "tripulacao": "piloto + 1",
+      "carga": "4 Médias ou 80 espaços",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "veleiro",
+      "nome": "Veleiro",
+      "tamanho": "Colossal",
+      "deslocamento": "natação 12 m",
+      "defesa": "—",
+      "pv": 220,
+      "rd": 5,
+      "tripulacao": "piloto, navegador, capitão + 30",
+      "carga": "60 Médias ou 1.200 espaços",
+      "fonte_catalogo": "herois_arton"
+    }
+  ]
+}

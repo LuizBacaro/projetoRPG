@@ -622,11 +622,11 @@ Impacto: dados auxiliares para geração de personagem; `ficha_json.tabelas_pers
 | ID | Requisito | Prioridade |
 |----|-----------|------------|
 | RF-HA05a | Modelo `distincao` em `ficha_json`: slug + admissão + poderes adquiridos | **Feito** |
-| RF-HA05b | Catálogo de 36 distinções com admissão, pré-requisitos e árvore de poderes | **Parcial** | 36 distinções + admissão; árvores de poderes só onde já nomeadas no plano (ex.: Cavaleiro do Corvo) |
+| RF-HA05b | Catálogo de 36 distinções com admissão, pré-requisitos e árvore de poderes | **Feito** | 36 distinções com nomes mecânicos dos poderes |
 | RF-HA05c | UI de distinção na ficha: seção separada do wizard de criação | **Feito** |
-| RF-HA05d | Poderes de distinção disponíveis na seleção de poder de classe | **Feito** | Catálogo HA + filtro classe/distinção; só árvores já nomeadas (Cavaleiro do Corvo); exige `admissao_concluida` |
+| RF-HA05d | Poderes de distinção disponíveis na seleção de poder de classe | **Feito** | Catálogo HA + filtro classe/distinção; árvores das 36 distinções; exige `admissao_concluida` |
 | RF-HA05e | Validação de pré-requisito de raça (ex.: Aeronauta = goblin) | **Feito** |
-| RF-HA05f | Flag `admissao_concluida` controlado pelo mestre | **Parcial** | Checkbox na ficha; restrição só-mestre ainda P3 |
+| RF-HA05f | Flag `admissao_concluida` controlado pelo mestre | **Feito** | Backend recusa alteração por jogador; checkbox desabilitado fora de mestre/admin |
 
 ---
 
@@ -634,11 +634,11 @@ Impacto: dados auxiliares para geração de personagem; `ficha_json.tabelas_pers
 
 | ID | Requisito | Prioridade |
 |----|-----------|------------|
-| RF-HA06a | Novas armas no catálogo com stats completos (§8.1) | P2 |
-| RF-HA06b | Novos escudos (broquel, vime, torre) com RD/PV | P2 |
-| RF-HA06c | Armadura de Pedra: RD 2 extra; deslocamento ÷ 2 | P2 |
-| RF-HA06d | Capangas: modelo de NPC aliado vinculado ao personagem | P3 |
-| RF-HA06e | Veículos: PV de veículo; pilotagem via Ofício (artesão) | P3 |
+| RF-HA06a | Novas armas no catálogo com stats completos (§8.1) | **Feito** |
+| RF-HA06b | Novos escudos (broquel, vime, torre) com RD/PV | **Feito** |
+| RF-HA06c | Armadura de Pedra: RD 2 extra; deslocamento ÷ 2 | **Feito** |
+| RF-HA06d | Capangas: modelo de NPC aliado vinculado ao personagem | **Feito** |
+| RF-HA06e | Veículos: PV de veículo; pilotagem via Ofício (artesão) | **Feito** |
 
 ---
 
@@ -646,12 +646,12 @@ Impacto: dados auxiliares para geração de personagem; `ficha_json.tabelas_pers
 
 | ID | Requisito | Prioridade |
 |----|-----------|------------|
-| RF-HA07a | ~10 novas magias arcanas no grimório (§9) | P2 |
-| RF-HA07b | Itens mágicos específicos no catálogo (Florete do Vendaval, Lança da Fênix) | P3 |
-| RF-HA07c | Mobílias: modelo de `TormentaCômodo` com 1 mobília por cômodo | P3 |
-| RF-HA07d | Itens Inteligentes: personalidade + comunicação + poderes secundários | P3 |
-| RF-HA07e | Itens Amaldiçoados: efeitos negativos; identificação difícil | P3 |
-| RF-HA07f | Artefatos: poder extremo; não fabricáveis | P3 |
+| RF-HA07a | ~10 novas magias arcanas no grimório (§9) | **Feito** |
+| RF-HA07b | Itens mágicos específicos no catálogo (Florete do Vendaval, Lança da Fênix) | **Feito** |
+| RF-HA07c | Mobílias: modelo de `TormentaCômodo` com 1 mobília por cômodo | **Feito** | Base na ficha com cômodos e uma mobília cada |
+| RF-HA07d | Itens Inteligentes: personalidade + comunicação + poderes secundários | **Feito** | Tabelas de capacidade, poderes e ego |
+| RF-HA07e | Itens Amaldiçoados: efeitos negativos; identificação difícil | **Feito** | Catálogo de maldições de arma e equipamento |
+| RF-HA07f | Artefatos: poder extremo; não fabricáveis | **Feito** | Itens com `categoria=artefato` e `fabricavel=false` |
 
 ---
 
@@ -659,14 +659,14 @@ Impacto: dados auxiliares para geração de personagem; `ficha_json.tabelas_pers
 
 | ID | Requisito | Prioridade |
 |----|-----------|------------|
-| RF-HA08a | Flag por mesa: `regras_opcionais_ativas: ["combate_avancado", "lesoes", ...]` | P3 |
-| RF-HA08b | Complicações: lista por classe no catálogo; `ficha_json.complicacoes` | P3 |
-| RF-HA08c | Idades Variadas: faixa etária + complicações por faixa | P3 |
-| RF-HA08d | Objetivos Heroicos: campo na ficha + tracker de progresso | P3 |
-| RF-HA08e | Papéis no Grupo: campo `papel_no_grupo` na ficha | P3 |
-| RF-HA08f | Tabelas de Efeitos Críticos (d%): implementar como lookup table | P3 |
-| RF-HA08g | Culinária Avançada: receitas no catálogo; efeito por receita | P3 |
-| RF-HA08h | Sistema de Domínios: modelo `TormentaDominio` (Regente, Características, Turnos) | P3 |
+| RF-HA08a | Flag por mesa: `regras_opcionais_ativas: ["combate_avancado", "lesoes", ...]` | **Feito** | Cadastro da campanha grava os módulos HA |
+| RF-HA08b | Complicações: lista por classe no catálogo; `ficha_json.complicacoes` | **Feito** |
+| RF-HA08c | Idades Variadas: faixa etária + complicações por faixa | **Feito** |
+| RF-HA08d | Objetivos Heroicos: campo na ficha + tracker de progresso | **Feito** |
+| RF-HA08e | Papéis no Grupo: campo `papel_no_grupo` na ficha | **Feito** |
+| RF-HA08f | Tabelas de Efeitos Críticos (d%): implementar como lookup table | **Feito** | Consulta por tipo, local e severidade |
+| RF-HA08g | Culinária Avançada: receitas no catálogo; efeito por receita | **Feito** |
+| RF-HA08h | Sistema de Domínios: modelo `TormentaDominio` (Regente, Características, Turnos) | **Feito** | CRUD, catálogo e registro de turno |
 
 ---
 

@@ -138,6 +138,57 @@ class TormentaRegrasService {
         return this._handleJson(res, 'Erro ao carregar distinções');
     }
 
+    async obterCapangas() {
+        const res = await fetch(window.getApiUrl('/tormenta/regras/capangas'), {
+            headers: this._headers(),
+        });
+        return this._handleJson(res, 'Erro ao carregar capangas');
+    }
+
+    async obterVeiculos() {
+        const res = await fetch(window.getApiUrl('/tormenta/regras/veiculos'), {
+            headers: this._headers(),
+        });
+        return this._handleJson(res, 'Erro ao carregar veículos');
+    }
+
+    async obterComplicacoes(classe) {
+        let url = window.getApiUrl('/tormenta/regras/complicacoes');
+        url = this._appendQuery(url, 'classe', classe);
+        const res = await fetch(url, { headers: this._headers() });
+        return this._handleJson(res, 'Erro ao carregar complicações');
+    }
+
+    async obterRegrasOpcionaisHa() {
+        const res = await fetch(window.getApiUrl('/tormenta/regras/regras-opcionais'), {
+            headers: this._headers(),
+        });
+        return this._handleJson(res, 'Erro ao carregar regras opcionais');
+    }
+
+    async obterBasesHa() {
+        const res = await fetch(window.getApiUrl('/tormenta/regras/bases'), {
+            headers: this._headers(),
+        });
+        return this._handleJson(res, 'Erro ao carregar bases');
+    }
+
+    async obterCatalogoDominiosHa() {
+        const res = await fetch(window.getApiUrl('/tormenta/regras/dominios'), {
+            headers: this._headers(),
+        });
+        return this._handleJson(res, 'Erro ao carregar o catálogo de domínios');
+    }
+
+    async consultarEfeitoCriticoHa(tipoDano, localizacao, severidade) {
+        let url = window.getApiUrl('/tormenta/regras/efeitos-criticos/consultar');
+        url = this._appendQuery(url, 'tipo_dano', tipoDano);
+        url = this._appendQuery(url, 'localizacao', localizacao);
+        url = this._appendQuery(url, 'severidade', severidade);
+        const res = await fetch(url, { headers: this._headers() });
+        return this._handleJson(res, 'Erro ao consultar efeito crítico');
+    }
+
     async obterDistincaoPoderes(slug) {
         const res = await fetch(
             window.getApiUrl(
@@ -300,6 +351,7 @@ class TormentaRegrasService {
         if (params.classe_mb_slug) sp.set('classe_mb_slug', String(params.classe_mb_slug).trim());
         if (params.nivel_mb != null && params.nivel_mb !== '') sp.set('nivel_mb', String(params.nivel_mb));
         if (params.conjuracao_manual_mb) sp.set('conjuracao_manual_mb', 'true');
+        if (params.suplemento) sp.set('suplemento', String(params.suplemento).trim());
         const qs = sp.toString();
         const res = await fetch(this._urlMagias() + (qs ? `?${qs}` : ''), { headers: this._headers() });
         return this._handleJson(res, 'Erro ao carregar magias MB');

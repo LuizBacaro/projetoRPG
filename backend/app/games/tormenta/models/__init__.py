@@ -11,6 +11,7 @@ from app.games.tormenta.models.consumivel import (
     TormentaConsumivel,
     TormentaConsumivelPersonagem,
 )
+from app.games.tormenta.models.dominio import TormentaDominio
 from app.games.tormenta.models.equipamento import (
     TormentaEquipamento,
     TormentaEquipamentoPersonagem,
@@ -25,6 +26,7 @@ __all__ = [
     "TormentaHandout",
     "TormentaSessaoCampanha",
     "TormentaCombate",
+    "TormentaDominio",
     "TormentaPersonagem",
     "TormentaTalento",
     "TormentaTalentoPersonagem",

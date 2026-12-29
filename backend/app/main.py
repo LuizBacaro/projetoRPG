@@ -92,8 +92,10 @@ from .games.gurps.models import combate as gurps_combate_model
 from .games.gurps.models import personagem as gurps_personagem_model
 from .games.tormenta.api.v1 import campanhas as tormenta_campanhas
 from .games.tormenta.api.v1 import combate as tormenta_combate
+from .games.tormenta.api.v1 import dominios as tormenta_dominios
 from .games.tormenta.api.v1 import personagens as tormenta_personagens
 from .games.tormenta.api.v1 import regras as tormenta_regras
+from .games.tormenta.models import dominio as tormenta_dominio_model
 from .shared.api.v1 import auth, games, oauth_google, usuarios
 from .shared.core.config import settings
 from .shared.core.database import Base, SessionLocal, engine, get_db
@@ -538,6 +540,7 @@ app.include_router(gurps_combate.router, prefix=settings.API_V1_PREFIX)
 app.include_router(gurps_rolagens.router, prefix=settings.API_V1_PREFIX)
 app.include_router(tormenta_personagens.router, prefix=settings.API_V1_PREFIX)
 app.include_router(tormenta_campanhas.router, prefix=settings.API_V1_PREFIX)
+app.include_router(tormenta_dominios.router, prefix=settings.API_V1_PREFIX)
 app.include_router(tormenta_combate.router, prefix=settings.API_V1_PREFIX)
 app.include_router(tormenta_regras.router, prefix=settings.API_V1_PREFIX)
 app.include_router(dnd5e_regras.router, prefix=settings.API_V1_PREFIX)
@@ -855,6 +858,10 @@ def _inicializar_banco_schema_guards() -> None:
         (
             "garantir_coluna_gurps_campanha_mana",
             _garantir_coluna_gurps_campanha_mana,
+        ),
+        (
+            "garantir_tabela_tormenta_dominios",
+            _garantir_tabela_tormenta_dominios,
         ),
         (
             "garantir_coluna_pericia_destaque_arena",
@@ -1389,6 +1396,17 @@ def _garantir_colunas_tormenta_campanha_convite() -> None:
                     "ON tormenta_campanhas (convite_token)"
                 )
             )
+
+
+def _garantir_tabela_tormenta_dominios() -> None:
+    """Cria tormenta_dominios em bancos sem a migration s4t5."""
+    inspector = inspect(engine)
+    if "tormenta_dominios" in set(inspector.get_table_names()):
+        return
+    logger.warning("⚠️  tabela tormenta_dominios ausente; aplicando schema guard")
+    from app.games.tormenta.models.dominio import TormentaDominio
+
+    TormentaDominio.__table__.create(bind=engine, checkfirst=True)
 
 
 def _garantir_coluna_gurps_campanha_mana() -> None:

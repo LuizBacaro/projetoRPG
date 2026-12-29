@@ -1,0 +1,399 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf Cap.3 p.244–251",
+    "nota": "Tipos, portes, cômodos e mobílias com benefício mecânico curto."
+  },
+  "tipos": [
+    {
+      "slug": "centro_de_poder",
+      "nome": "Centro de Poder",
+      "resumo": "Residentes recebem +1 PM"
+    },
+    {
+      "slug": "empreendimento",
+      "nome": "Empreendimento",
+      "resumo": "Rende tibares entre aventuras"
+    },
+    {
+      "slug": "esconderijo",
+      "nome": "Esconderijo",
+      "resumo": "+1 em testes de resistência"
+    },
+    {
+      "slug": "fortificacao",
+      "nome": "Fortificação",
+      "resumo": "+5 segurança; +1 Defesa"
+    },
+    {
+      "slug": "movel",
+      "nome": "Móvel",
+      "resumo": "Veículo terrestre ou aquático, deslocamento 12m"
+    },
+    {
+      "slug": "residencia",
+      "nome": "Residência",
+      "resumo": "+3 PV; um prato especial por aventura"
+    }
+  ],
+  "portes": [
+    {"slug": "minima", "nome": "Mínima", "custo": "T$ 1.000", "manutencao": "T$ 100", "comodos_max": 0},
+    {"slug": "modesta", "nome": "Modesta", "custo": "T$ 3.000", "manutencao": "T$ 300", "comodos_max": 3},
+    {"slug": "basica", "nome": "Básica", "custo": "T$ 6.000", "manutencao": "T$ 600", "comodos_max": 6},
+    {"slug": "formidavel", "nome": "Formidável", "custo": "T$ 10.000", "manutencao": "T$ 1.000", "comodos_max": 9},
+    {"slug": "grandiosa", "nome": "Grandiosa", "custo": "T$ 15.000", "manutencao": "T$ 1.500", "comodos_max": 12},
+    {"slug": "suprema", "nome": "Suprema", "custo": "T$ 21.000", "manutencao": "T$ 2.100", "comodos_max": 15}
+  ],
+  "comodos": [
+    {
+      "slug": "adega",
+      "nome": "Adega",
+      "resumo": "Efeito de preparados e poções +1 por dado"
+    },
+    {
+      "slug": "ala_dos_criados",
+      "nome": "Ala dos criados",
+      "resumo": "1d4 PM temporários por patamar; base formidável+"
+    },
+    {
+      "slug": "armorial",
+      "nome": "Armorial",
+      "resumo": "Uma proficiência trocável"
+    },
+    {
+      "slug": "biblioteca",
+      "nome": "Biblioteca",
+      "resumo": "+1 em Conhecimento"
+    },
+    {
+      "slug": "calabouco",
+      "nome": "Calabouço",
+      "resumo": "+1 Intimidação e CD de medo"
+    },
+    {
+      "slug": "camara_de_meditacao",
+      "nome": "Câmara de meditação",
+      "resumo": "+1 em Vontade"
+    },
+    {
+      "slug": "chapelaria",
+      "nome": "Chapelaria",
+      "resumo": "Vestir um item adicional"
+    },
+    {
+      "slug": "cozinha",
+      "nome": "Cozinha",
+      "resumo": "Levar pratos para viagem"
+    },
+    {
+      "slug": "despensa",
+      "nome": "Despensa",
+      "resumo": "Capacidade de carga +2"
+    },
+    {
+      "slug": "enfermaria",
+      "nome": "Enfermaria",
+      "resumo": "+1 em Cura e testes para estancar"
+    },
+    {
+      "slug": "estabulo",
+      "nome": "Estábulo",
+      "resumo": "Bônus para animais e monstros"
+    },
+    {
+      "slug": "estufa",
+      "nome": "Estufa",
+      "resumo": "+1 na CD de preparados e poções"
+    },
+    {
+      "slug": "gabinete_mistico",
+      "nome": "Gabinete místico",
+      "resumo": "+1 em Misticismo"
+    },
+    {
+      "slug": "domo_protetor",
+      "nome": "Domo protetor",
+      "resumo": "Segurança +2 e proteção ambiental"
+    },
+    {
+      "slug": "laboratorio_arcano",
+      "nome": "Laboratório arcano",
+      "resumo": "Reduz o custo de uma magia arcana"
+    },
+    {
+      "slug": "ginasio",
+      "nome": "Ginásio",
+      "resumo": "+1 Atletismo e dano desarmado"
+    },
+    {
+      "slug": "guarita",
+      "nome": "Guarita",
+      "resumo": "Segurança +4"
+    },
+    {
+      "slug": "casa_da_guarda",
+      "nome": "Casa da guarda",
+      "resumo": "Segurança +4 e capangas"
+    },
+    {
+      "slug": "quarto_do_capitao",
+      "nome": "Quarto do capitão",
+      "resumo": "Segurança +2 e parceiro"
+    },
+    {
+      "slug": "jardim_ornamental",
+      "nome": "Jardim ornamental",
+      "resumo": "+1 em Enganação"
+    },
+    {
+      "slug": "lavanderia",
+      "nome": "Lavanderia",
+      "resumo": "Aumenta bônus de vestuário"
+    },
+    {
+      "slug": "memorial",
+      "nome": "Memorial",
+      "resumo": "Bônus para o próximo personagem"
+    },
+    {
+      "slug": "observatorio",
+      "nome": "Observatório",
+      "resumo": "Rola dois dados em uma perícia"
+    },
+    {
+      "slug": "oficina_de_trabalho",
+      "nome": "Oficina de trabalho",
+      "resumo": "+1 em Ofício"
+    },
+    {
+      "slug": "forjaria",
+      "nome": "Forjaria",
+      "resumo": "+1 no dano de uma arma; exige oficina"
+    },
+    {
+      "slug": "oratorio",
+      "nome": "Oratório",
+      "resumo": "+1 em Religião"
+    },
+    {
+      "slug": "tabernaculo",
+      "nome": "Tabernáculo",
+      "resumo": "Reduz o custo de uma magia divina; exige oratório"
+    },
+    {
+      "slug": "patio_de_treinamento",
+      "nome": "Pátio de treinamento",
+      "resumo": "+1 em ataques com uma arma"
+    },
+    {
+      "slug": "sacada",
+      "nome": "Sacada",
+      "resumo": "+1 em Diplomacia"
+    },
+    {
+      "slug": "sala_de_estar",
+      "nome": "Sala de estar",
+      "resumo": "Espaço para três mobílias"
+    },
+    {
+      "slug": "sala_de_guerra",
+      "nome": "Sala de guerra",
+      "resumo": "+1 em Guerra e Iniciativa"
+    },
+    {
+      "slug": "sala_de_jogos",
+      "nome": "Sala de jogos",
+      "resumo": "+1 em Jogatina e recuperação de PM"
+    },
+    {
+      "slug": "sala_de_mapas",
+      "nome": "Sala de mapas",
+      "resumo": "+2 em buscas e jornadas"
+    },
+    {
+      "slug": "sala_do_tesouro",
+      "nome": "Sala do tesouro",
+      "resumo": "+5% em rolagens de tesouro"
+    },
+    {
+      "slug": "salao_de_baile",
+      "nome": "Salão de baile",
+      "resumo": "+1 em Nobreza"
+    },
+    {
+      "slug": "sauna",
+      "nome": "Sauna",
+      "resumo": "Previne condições de cansaço; base formidável+"
+    },
+    {
+      "slug": "sistema_de_seguranca",
+      "nome": "Sistema de segurança",
+      "resumo": "Segurança +4 e bônus contra armadilhas"
+    },
+    {
+      "slug": "sala_de_perigo",
+      "nome": "Sala de perigo",
+      "resumo": "+2 em testes de treinamento"
+    },
+    {
+      "slug": "suites",
+      "nome": "Suítes",
+      "resumo": "+3 PV e descanso confortável; base básica+"
+    },
+    {
+      "slug": "tablado",
+      "nome": "Tablado",
+      "resumo": "+1 em Atuação"
+    },
+    {
+      "slug": "vergel",
+      "nome": "Vergel",
+      "resumo": "+1 em Sobrevivência"
+    }
+  ],
+  "mobilias": [
+    {
+      "slug": "armadura_decorativa",
+      "nome": "Armadura decorativa",
+      "resumo": "+1 na Defesa",
+      "custo": "T$ 2.000"
+    },
+    {
+      "slug": "armario_de_remedios",
+      "nome": "Armário de remédios",
+      "resumo": "+1 PV por dado de cura",
+      "custo": "T$ 2.000"
+    },
+    {
+      "slug": "banheira",
+      "nome": "Banheira",
+      "resumo": "Rola dois dados em Fortitude; suíte",
+      "custo": "T$ 300"
+    },
+    {
+      "slug": "bar",
+      "nome": "Bar",
+      "resumo": "+1 PM"
+    },
+    {
+      "slug": "bau_reforcado",
+      "nome": "Baú reforçado",
+      "resumo": "Mais espaço de carga"
+    },
+    {
+      "slug": "bigorna",
+      "nome": "Bigorna",
+      "resumo": "Bônus em Ofício ou dano"
+    },
+    {
+      "slug": "colchao_penas_exoticas",
+      "nome": "Colchão de penas exóticas",
+      "resumo": "+3 PV"
+    },
+    {
+      "slug": "colmeia_de_pergaminhos",
+      "nome": "Colmeia de pergaminhos",
+      "resumo": "Aprende uma magia arcana"
+    },
+    {
+      "slug": "criatura_empalhada",
+      "nome": "Criatura empalhada",
+      "resumo": "Bônus de dano contra o mesmo tipo"
+    },
+    {
+      "slug": "engenho_automatizado",
+      "nome": "Engenho automatizado",
+      "resumo": "Tempo de fabricação à metade; oficina",
+      "custo": "T$ 3.000"
+    },
+    {
+      "slug": "espelho_de_corpo",
+      "nome": "Espelho de corpo",
+      "resumo": "Item vestido extra ou +1 perícias de Carisma",
+      "custo": "T$ 2.000"
+    },
+    {
+      "slug": "gargula_animada",
+      "nome": "Gárgula animada",
+      "resumo": "Segurança +2 e parceiro; exterior",
+      "custo": "T$ 10.000"
+    },
+    {
+      "slug": "idolo_dourado",
+      "nome": "Ídolo dourado",
+      "resumo": "+1 no bônus de perícia do cômodo",
+      "custo": "T$ 1.200"
+    },
+    {
+      "slug": "lareira",
+      "nome": "Lareira",
+      "resumo": "+1 CD de fogo e redução de fogo 2",
+      "custo": "T$ 2.500"
+    },
+    {
+      "slug": "lustre_de_cristal",
+      "nome": "Lustre de cristal",
+      "resumo": "+1 por dado em efeito de luz",
+      "custo": "T$ 2.500"
+    },
+    {
+      "slug": "mapa_mundi",
+      "nome": "Mapa-múndi",
+      "resumo": "+1 no bônus da sala de guerra ou mapas",
+      "custo": "T$ 1.500"
+    },
+    {
+      "slug": "mesa_de_reunioes",
+      "nome": "Mesa de reuniões",
+      "resumo": "Trocar iniciativas no início do combate",
+      "custo": "T$ 2.000"
+    },
+    {
+      "slug": "obra_de_arte",
+      "nome": "Obra de arte",
+      "resumo": "Cura PM igual ao patamar",
+      "custo": "T$ 2.000"
+    },
+    {
+      "slug": "planetario",
+      "nome": "Planetário",
+      "resumo": "Uso extra do observatório",
+      "custo": "T$ 1.500"
+    },
+    {
+      "slug": "prataria",
+      "nome": "Prataria",
+      "resumo": "Refeição extra para viagem",
+      "custo": "T$ 2.000"
+    },
+    {
+      "slug": "prateleiras_reforcadas",
+      "nome": "Prateleiras reforçadas",
+      "resumo": "Perícia treinada; biblioteca",
+      "custo": "T$ 2.000"
+    },
+    {
+      "slug": "quadro_de_diagramas",
+      "nome": "Quadro de diagramas",
+      "resumo": "Custo de fabricação reduzido; oficina",
+      "custo": "T$ 3.000"
+    },
+    {
+      "slug": "reliquia_abencoada",
+      "nome": "Relíquia abençoada",
+      "resumo": "Magia divina extra ou +1 resistências",
+      "custo": "T$ 2.500"
+    },
+    {
+      "slug": "retratos",
+      "nome": "Retratos",
+      "resumo": "+5 em testes para ajudar",
+      "custo": "T$ 1.750"
+    },
+    {
+      "slug": "roleta_ahleniense",
+      "nome": "Roleta ahleniense",
+      "resumo": "Rola novamente um teste; sala de jogos",
+      "custo": "T$ 2.000"
+    }
+  ]
+}

@@ -30,6 +30,7 @@ from app.games.tormenta.rules.conjuracao_t20 import (
 from app.games.tormenta.rules.defesa_t20 import defesa_base_ca
 from app.games.tormenta.rules.distincoes_t20 import validar_pre_requisito_distincao
 from app.games.tormenta.rules.duende_t20 import validar_duende_ficha
+from app.games.tormenta.rules.herois_arton_catalogos_t20 import validar_base_ficha
 from app.games.tormenta.rules.melhor_amigo_t20 import validar_melhor_amigo_ficha
 from app.games.tormenta.rules.origens_t20 import (
     habilidade_ativa_origem,
@@ -566,6 +567,27 @@ class TormentaPersonagemService:
         if err:
             raise DadosInvalidos(err)
 
+    def _validar_admissao_distincao(
+        self,
+        usuario: Optional[Usuario],
+        ficha_nova: Optional[dict],
+        ficha_antiga: Optional[dict] = None,
+    ) -> None:
+        if usuario is None:
+            return
+        nova = dict(ficha_nova or {}).get("distincao")
+        antiga = dict(ficha_antiga or {}).get("distincao")
+        nova_flag = bool(isinstance(nova, dict) and nova.get("admissao_concluida"))
+        antiga_flag = bool(
+            isinstance(antiga, dict) and antiga.get("admissao_concluida")
+        )
+        if nova_flag == antiga_flag:
+            return
+        if not self._usuario_pode_mestrar_tormenta(usuario):
+            raise DadosInvalidos(
+                "Somente o mestre pode marcar ou desmarcar a admissão da distinção."
+            )
+
     @staticmethod
     def _preparar_ficha_json_tormenta(ficha_json: Optional[dict]) -> dict:
         """Normaliza ficha_json v1.3 (ex.: perícias treinadas pela origem)."""
@@ -772,6 +794,8 @@ class TormentaPersonagemService:
         self._validar_melhor_amigo_v13(payload.tipo, ficha_prep)
         self._validar_duende_v13(payload.tipo, ficha_prep)
         self._validar_distincao_v13(payload.tipo, ficha_prep)
+        self._validar_admissao_distincao(usuario, ficha_prep)
+        validar_base_ficha(ficha_prep)
         self._validar_devocao_v13(
             payload.tipo,
             ficha_prep,
@@ -998,7 +1022,10 @@ class TormentaPersonagemService:
         return self.criar(usuario, create)
 
     def atualizar(
-        self, personagem_id: int, payload: TormentaPersonagemUpdate
+        self,
+        personagem_id: int,
+        payload: TormentaPersonagemUpdate,
+        usuario: Optional[Usuario] = None,
     ) -> TormentaPersonagemResponse:
         ent = self.obter_por_id(personagem_id)
         pv_antes_patch = int(ent.pv_atual or 0)
@@ -1035,6 +1062,8 @@ class TormentaPersonagemService:
             self._validar_melhor_amigo_v13(tipo_final, fj)
             self._validar_duende_v13(tipo_final, fj)
             self._validar_distincao_v13(tipo_final, fj)
+            self._validar_admissao_distincao(usuario, fj, ent.ficha_json)
+            validar_base_ficha(fj)
             div_rot = str(data.get("divindade", ent.divindade) or "").strip() or None
             self._validar_devocao_v13(tipo_final, fj, divindade_rotulo=div_rot)
         fj = self._preparar_ficha_json_tormenta(fj)

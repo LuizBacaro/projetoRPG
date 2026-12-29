@@ -651,9 +651,14 @@ class TormentaMagiaMbCatalogoItem(BaseModel):
             "aceites apenas para vínculos legados MB."
         ),
     )
-    tipo: Literal["arcana", "divina"] = Field(
+    tipo: Literal["arcana", "divina", "universal"] = Field(
         ...,
-        description="Arcana ou divina.",
+        description="Arcana, divina ou universal (suplemento HA).",
+    )
+    fonte_catalogo: Optional[str] = Field(
+        default=None,
+        max_length=40,
+        description="core ou herois_arton.",
     )
     escola: Optional[str] = Field(default=None, max_length=80)
     resistencia: Optional[str] = Field(default=None, max_length=120)

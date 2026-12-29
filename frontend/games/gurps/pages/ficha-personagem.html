@@ -8,9 +8,10 @@
     <link rel="stylesheet" href="/games/dnd35/css/layout.css" />
     <link rel="stylesheet" href="/games/dnd35/css/dashboard.css?v=22" />
     <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20260724m" />
-    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261229g20" />
+    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261229g25" />
+    <link rel="stylesheet" href="../css/ficha-gurps-parity.css?v=20261229g25" />
 </head>
-<body class="ficha-gurps-body">
+<body class="ficha-gurps-body ficha-gurps-parity">
 
 <header class="dashboard-header gurps-dash-header ficha-gurps-header">
     <div class="ficha-gurps-topbar">
@@ -24,107 +25,72 @@
             </div>
         </div>
     </div>
-    <div class="header-titulo ficha-gurps-header-titulo">
-        <h1 id="fg_header_titulo">📋 Ficha GURPS</h1>
-        <p id="fg_header_lead">Preencha na ordem: quem é o personagem, atributos, perícias e equipamento. Depois salve.</p>
-    </div>
 </header>
 
-<div class="ficha-outer">
+<div class="ficha-outer ficha-wrapper">
     <article class="ficha-sheet">
-        <div class="ficha-sheet-head">
-            <h1 class="ficha-brand">GURPS</h1>
-            <p class="ficha-subbrand">Ficha de personagem</p>
-            <span id="fg_titulo_sub"></span>
-            <ol class="ficha-passos" aria-label="Ordem para preencher a ficha">
-                <li>Identidade</li>
-                <li>Módulos</li>
-                <li>Atributos</li>
-                <li>Perícias</li>
-                <li>Equipamento</li>
-                <li>Salvar</li>
-            </ol>
-        </div>
+        <header class="ficha-nameplate">
+            <div class="ficha-nameplate-main">
+                <h1 id="fg_header_titulo">📋 Ficha GURPS</h1>
+                <p id="fg_header_lead">Preencha identidade, atributos, perícias e equipamento. Depois salve.</p>
+                <div class="ficha-hdr-chips" aria-live="polite">
+                    <span class="ficha-hdr-chip"><span class="ficha-hdr-chip-label">Tipo</span> <span id="fg_chip_tipo">Jogador</span></span>
+                    <span class="ficha-hdr-chip"><span class="ficha-hdr-chip-label">Conceito</span> <span id="fg_chip_conceito">—</span></span>
+                    <span class="ficha-hdr-chip"><span class="ficha-hdr-chip-label">Campanha</span> <span id="fg_chip_campanha">—</span></span>
+                    <span class="ficha-hdr-chip"><span class="ficha-hdr-chip-label">Módulos</span> <span id="fg_chip_modulos">Só a ficha básica</span></span>
+                    <span class="ficha-hdr-chip ficha-hdr-chip--pontos"><span class="ficha-hdr-chip-label">Pontos</span> <span id="fg_chip_pontos">0</span></span>
+                </div>
+            </div>
+            <h1 class="ficha-brand" hidden>GURPS</h1>
+            <p class="ficha-subbrand" hidden>Ficha de personagem</p>
+            <span id="fg_titulo_sub" hidden></span>
+        </header>
 
-        <section class="ficha-secao" aria-labelledby="fg_sec_identidade">
-            <h2 class="ficha-secao-titulo" id="fg_sec_identidade"><span>1</span> Quem é o personagem</h2>
-            <div class="ficha-identidade-layout">
-                <aside class="ficha-identity-portrait">
-                    <h3 class="ficha-block-title">Retrato</h3>
-                    <div class="ficha-block-body">
-                        <div
-                            class="ficha-portrait-frame"
-                            id="fg_portrait_box"
-                            role="button"
-                            tabindex="0"
-                            title="Clique para enviar ou trocar o retrato"
-                            aria-label="Retrato do personagem. Clique para enviar ou trocar a imagem."
-                        >
-                            <img id="fg_portrait_img" alt="Retrato do personagem" hidden />
-                            <span class="ficha-portrait-placeholder" id="fg_portrait_ph">
-                                <span class="ficha-portrait-ph-icon" aria-hidden="true">⚔</span>
-                                Clique para enviar o retrato
-                            </span>
-                        </div>
-                        <div class="ficha-portrait-toolbar">
-                            <input
-                                type="file"
-                                id="fg_portrait_file"
-                                class="ficha-portrait-file-input"
-                                accept="image/jpeg,image/png,image/webp,image/gif"
-                            />
-                            <label for="fg_portrait_file" class="ficha-btn ficha-btn--gold">Enviar retrato</label>
-                            <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_portrait_clear">Remover</button>
-                        </div>
-                        <p class="ficha-hint ficha-portrait-hint" id="fg_portrait_hint_noid" hidden>
-                            Sem ficha salva: escolha a imagem e salve o personagem — o retrato sobe logo após a criação.
-                        </p>
-                    </div>
-                </aside>
-                <div class="ficha-identity">
-                    <div class="ficha-cell">
-                        <label class="ficha-label" for="fg_nome">Nome</label>
-                        <input id="fg_nome" type="text" required autocomplete="off" />
-                    </div>
-                    <div class="ficha-cell">
-                        <label class="ficha-label" for="fg_jogador_leitura">Jogador</label>
-                        <input id="fg_jogador_leitura" type="text" readonly tabindex="-1" title="Preenchido pela conta logada" />
-                    </div>
-                    <div class="ficha-cell">
-                        <label class="ficha-label" for="fg_conceito">Conceito</label>
-                        <input id="fg_conceito" type="text" placeholder="ex.: arqueiro élfico" />
-                    </div>
-                    <div class="ficha-cell">
-                        <label class="ficha-label" for="fg_tipo">Tipo</label>
-                        <select id="fg_tipo">
-                            <option value="jogador">Jogador</option>
-                            <option value="monstro">Monstro</option>
-                            <option value="npc">NPC</option>
-                        </select>
-                    </div>
-                    <div class="ficha-cell">
-                        <label class="ficha-label" for="fg_campanha">Campanha</label>
-                        <select id="fg_campanha">
-                            <option value="">— Nenhuma / escolher —</option>
-                        </select>
-                        <p id="gurpsCampanhaSolicitacaoHint" class="ficha-hint" hidden></p>
-                        <button type="button" class="ficha-btn" id="gurpsBtnCancelarSolicitacaoCampanha" hidden>Cancelar solicitação</button>
-                    </div>
-                    <div class="ficha-cell" id="fg_raca_wrap" data-modulo="fantasy" hidden>
-                        <label class="ficha-label" for="fg_raca">Raça</label>
-                        <select id="fg_raca">
-                            <option value="humano">Humano</option>
-                        </select>
-                        <p class="ficha-hint" id="fg_raca_hint">Escolha a raça e aplique os modificadores uma vez.</p>
-                        <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_raca_aplicar">Aplicar raça nos atributos</button>
-                    </div>
-                    <div class="ficha-cell" id="fg_template_wrap" data-modulo="fantasy" hidden>
-                        <label class="ficha-label" for="fg_template">Modelo de personagem</label>
-                        <select id="fg_template">
-                            <option value="">— escolher —</option>
-                        </select>
-                        <p class="ficha-hint" id="fg_template_hint">Opcional. Preenche o conceito se estiver vazio.</p>
-                    </div>
+        <section class="ficha-secao ficha-card" aria-labelledby="fg_sec_identidade">
+            <h2 class="ficha-secao-titulo" id="fg_sec_identidade">Quem é o personagem</h2>
+            <div class="ficha-identity">
+                <div class="ficha-cell">
+                    <label class="ficha-label" for="fg_nome">Nome</label>
+                    <input id="fg_nome" type="text" required autocomplete="off" />
+                </div>
+                <div class="ficha-cell">
+                    <label class="ficha-label" for="fg_jogador_leitura">Jogador</label>
+                    <input id="fg_jogador_leitura" type="text" readonly tabindex="-1" title="Preenchido pela conta logada" />
+                </div>
+                <div class="ficha-cell">
+                    <label class="ficha-label" for="fg_conceito">Conceito</label>
+                    <input id="fg_conceito" type="text" placeholder="ex.: arqueiro élfico" />
+                </div>
+                <div class="ficha-cell">
+                    <label class="ficha-label" for="fg_tipo">Tipo</label>
+                    <select id="fg_tipo">
+                        <option value="jogador">Jogador</option>
+                        <option value="monstro">Monstro</option>
+                        <option value="npc">NPC</option>
+                    </select>
+                </div>
+                <div class="ficha-cell">
+                    <label class="ficha-label" for="fg_campanha">Campanha</label>
+                    <select id="fg_campanha">
+                        <option value="">— Nenhuma / escolher —</option>
+                    </select>
+                    <p id="gurpsCampanhaSolicitacaoHint" class="ficha-hint" hidden></p>
+                    <button type="button" class="ficha-btn" id="gurpsBtnCancelarSolicitacaoCampanha" hidden>Cancelar solicitação</button>
+                </div>
+                <div class="ficha-cell" id="fg_raca_wrap" data-modulo="fantasy" hidden>
+                    <label class="ficha-label" for="fg_raca">Raça</label>
+                    <select id="fg_raca">
+                        <option value="humano">Humano</option>
+                    </select>
+                    <p class="ficha-hint" id="fg_raca_hint">Escolha a raça e aplique os modificadores uma vez.</p>
+                    <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_raca_aplicar">Aplicar raça nos atributos</button>
+                </div>
+                <div class="ficha-cell" id="fg_template_wrap" data-modulo="fantasy" hidden>
+                    <label class="ficha-label" for="fg_template">Modelo de personagem</label>
+                    <select id="fg_template">
+                        <option value="">— escolher —</option>
+                    </select>
+                    <p class="ficha-hint" id="fg_template_hint">Opcional. Preenche o conceito se estiver vazio.</p>
                 </div>
             </div>
             <details class="ficha-opcional">
@@ -158,8 +124,8 @@
             </details>
         </section>
 
-        <section class="ficha-secao ficha-modulos" aria-labelledby="fg_sec_modulos">
-            <h2 class="ficha-secao-titulo" id="fg_sec_modulos"><span>2</span> Módulos desta ficha</h2>
+        <section class="ficha-secao ficha-modulos ficha-card" aria-labelledby="fg_sec_modulos">
+            <h2 class="ficha-secao-titulo" id="fg_sec_modulos">Módulos desta ficha</h2>
             <div class="ficha-modulos-body">
                 <p class="ficha-hint">A ficha básica já basta para jogar. Ligue só o suplemento da mesa. Novos livros entram nesta lista.</p>
                 <p class="ficha-modulos-ativos">Ativos: <strong id="fg_modulos_ativos">Só a ficha básica</strong></p>
@@ -168,70 +134,169 @@
             </div>
         </section>
 
-        <div class="ficha-main">
-            <div class="ficha-col ficha-col--left">
-                <section class="ficha-block">
-                    <h2 class="ficha-block-title"><span class="ficha-num">3</span> Atributos e combate</h2>
+        <main class="ficha-corpo ficha-main">
+            <aside class="ficha-coluna-esquerda ficha-col ficha-col--left">
+                <section class="ficha-block ficha-card">
+                    <h2 class="ficha-block-title">Atributos</h2>
                     <div class="ficha-block-body">
                         <p class="ficha-hint">ST força, DX destreza, IQ inteligência, HT saúde. Os pontos ao lado recalculam sozinhos.</p>
-                        <div class="ficha-attr-grid">
-                            <div class="ficha-attr-pair">
-                                <div class="ficha-attr-pair-header"><span></span><span>Valor</span><span>Pontos</span></div>
-                                <div class="ficha-attr-row"><strong title="Força">ST</strong><input id="fg_st_valor" type="number" value="10" title="Ao mudar, GOLP e BAL seguem a tabela Lite (igual ao backend)." /><input id="fg_st_custo" type="number" value="0" title="Basic Set: ±10 pts por nível acima/abaixo de 10 (recalculado ao mudar o valor)." readonly tabindex="-1" /></div>
-                                <div class="ficha-attr-row"><strong title="Destreza">DX</strong><input id="fg_dx_valor" type="number" value="10" /><input id="fg_dx_custo" type="number" value="0" title="Basic Set: ±20 pts por nível acima/abaixo de 10." readonly tabindex="-1" /></div>
-                                <div class="ficha-attr-row"><strong title="Inteligência">IQ</strong><input id="fg_iq_valor" type="number" value="10" title="Com custo VON/PER = 0 (após recálculo Basic), Vontade e Percepção acompanham o IQ (regra Lite na ficha)." /><input id="fg_iq_custo" type="number" value="0" title="Basic Set: ±20 pts por nível acima/abaixo de 10." readonly tabindex="-1" /></div>
-                                <div class="ficha-attr-row"><strong title="Saúde">HT</strong><input id="fg_ht_valor" type="number" value="10" title="Afeta VB com DX, FAD (se custo FAD = 0) e limita FAD atual." /><input id="fg_ht_custo" type="number" value="0" title="Basic Set: ±10 pts por nível acima/abaixo de 10." readonly tabindex="-1" /></div>
-                            </div>
-                            <div class="ficha-attr-pair">
-                                <div class="ficha-attr-pair-header"><span></span><span>Valor</span><span>Pontos</span></div>
-                                <div class="ficha-attr-row"><strong title="Pontos de vida">PV</strong><input id="fg_hp_valor" type="number" value="10" title="= ST quando custo PV = 0; PV atual limitado ao novo máx ao mudar ST." /><input id="fg_hp_custo" type="number" value="0" title="Basic Set: 2 pts por PV acima/abaixo do ST (custo ≠ 0: PV não acompanha ST ao mudar ST)." readonly tabindex="-1" /></div>
-                                <div class="ficha-attr-row"><strong title="Percepção">PER</strong><input id="fg_per_valor" type="number" value="10" title="= IQ quando custo PER = 0; atualiza ao mudar IQ." /><input id="fg_per_custo" type="number" value="0" title="Basic Set: 5 pts por ponto acima/abaixo do IQ." readonly tabindex="-1" /></div>
-                                <div class="ficha-attr-row"><strong title="Vontade">VON</strong><input id="fg_will_valor" type="number" value="10" title="= IQ quando custo VON = 0; atualiza ao mudar IQ." /><input id="fg_will_custo" type="number" value="0" title="Basic Set: 5 pts por ponto acima/abaixo do IQ." readonly tabindex="-1" /></div>
-                                <div class="ficha-attr-row"><strong title="Fadiga">FAD</strong><input id="fg_fp_valor" type="number" value="10" title="= HT quando custo FAD = 0; FAD atual limitado ao novo máx ao mudar HT." /><input id="fg_fp_custo" type="number" value="0" title="Basic Set: 3 pts por PF acima/abaixo do HT." readonly tabindex="-1" /></div>
-                            </div>
+                        <div class="ficha-attr-tiles" aria-label="Atributos primários">
+                            <label class="ficha-attr-tile">
+                                <span class="ficha-attr-tile-label" title="Força">ST</span>
+                                <input id="fg_st_valor" type="number" value="10" title="Ao mudar, GOLP e BAL seguem a tabela Lite (igual ao backend)." />
+                                <span class="ficha-attr-tile-custo"><input id="fg_st_custo" type="number" value="0" title="Basic Set: ±10 pts por nível acima/abaixo de 10 (recalculado ao mudar o valor)." readonly tabindex="-1" /> pts</span>
+                            </label>
+                            <label class="ficha-attr-tile">
+                                <span class="ficha-attr-tile-label" title="Destreza">DX</span>
+                                <input id="fg_dx_valor" type="number" value="10" />
+                                <span class="ficha-attr-tile-custo"><input id="fg_dx_custo" type="number" value="0" title="Basic Set: ±20 pts por nível acima/abaixo de 10." readonly tabindex="-1" /> pts</span>
+                            </label>
+                            <label class="ficha-attr-tile">
+                                <span class="ficha-attr-tile-label" title="Inteligência">IQ</span>
+                                <input id="fg_iq_valor" type="number" value="10" title="Com custo VON/PER = 0 (após recálculo Basic), Vontade e Percepção acompanham o IQ (regra Lite na ficha)." />
+                                <span class="ficha-attr-tile-custo"><input id="fg_iq_custo" type="number" value="0" title="Basic Set: ±20 pts por nível acima/abaixo de 10." readonly tabindex="-1" /> pts</span>
+                            </label>
+                            <label class="ficha-attr-tile">
+                                <span class="ficha-attr-tile-label" title="Saúde">HT</span>
+                                <input id="fg_ht_valor" type="number" value="10" title="Afeta VB com DX, FAD (se custo FAD = 0) e limita FAD atual." />
+                                <span class="ficha-attr-tile-custo"><input id="fg_ht_custo" type="number" value="0" title="Basic Set: ±10 pts por nível acima/abaixo de 10." readonly tabindex="-1" /> pts</span>
+                            </label>
                         </div>
-                        <p class="ficha-hint">Valores atuais na mesa:</p>
-                        <div class="ficha-weapons-row">
-                            <div><label for="fg_hp_atual">PV atual</label><input id="fg_hp_atual" type="number" placeholder="máx." /></div>
-                            <div><label for="fg_fp_atual">FAD atual</label><input id="fg_fp_atual" type="number" placeholder="máx." /></div>
-                            <div><label for="fg_iniciativa" title="Nota na ficha; a arena ordena por Vel. bás. (e DX em empate)">Iniciativa</label><input id="fg_iniciativa" type="number" value="0" /></div>
+                        <div class="ficha-attr-tiles ficha-attr-tiles--sec" aria-label="Atributos secundários">
+                            <label class="ficha-attr-tile">
+                                <span class="ficha-attr-tile-label" title="Pontos de vida">PV</span>
+                                <input id="fg_hp_valor" type="number" value="10" title="= ST quando custo PV = 0; PV atual limitado ao novo máx ao mudar ST." />
+                                <span class="ficha-attr-tile-custo"><input id="fg_hp_custo" type="number" value="0" title="Basic Set: 2 pts por PV acima/abaixo do ST (custo ≠ 0: PV não acompanha ST ao mudar ST)." readonly tabindex="-1" /> pts</span>
+                            </label>
+                            <label class="ficha-attr-tile">
+                                <span class="ficha-attr-tile-label" title="Percepção">PER</span>
+                                <input id="fg_per_valor" type="number" value="10" title="= IQ quando custo PER = 0; atualiza ao mudar IQ." />
+                                <span class="ficha-attr-tile-custo"><input id="fg_per_custo" type="number" value="0" title="Basic Set: 5 pts por ponto acima/abaixo do IQ." readonly tabindex="-1" /> pts</span>
+                            </label>
+                            <label class="ficha-attr-tile">
+                                <span class="ficha-attr-tile-label" title="Vontade">VON</span>
+                                <input id="fg_will_valor" type="number" value="10" title="= IQ quando custo VON = 0; atualiza ao mudar IQ." />
+                                <span class="ficha-attr-tile-custo"><input id="fg_will_custo" type="number" value="0" title="Basic Set: 5 pts por ponto acima/abaixo do IQ." readonly tabindex="-1" /> pts</span>
+                            </label>
+                            <label class="ficha-attr-tile">
+                                <span class="ficha-attr-tile-label" title="Fadiga">FAD</span>
+                                <input id="fg_fp_valor" type="number" value="10" title="= HT quando custo FAD = 0; FAD atual limitado ao novo máx ao mudar HT." />
+                                <span class="ficha-attr-tile-custo"><input id="fg_fp_custo" type="number" value="0" title="Basic Set: 3 pts por PF acima/abaixo do HT." readonly tabindex="-1" /> pts</span>
+                            </label>
                         </div>
-                        <div class="ficha-combat-strip">
-                            <div class="ficha-combat-cell"><label for="fg_vel_valor" title="Lite: (HT + DX) / 4. Com HT/DX também atualizam Desl. (floor) e Esquiva (floor+3), salvo VB comprado (custo &gt; 0).">Vel. básica</label><input id="fg_vel_valor" type="text" value="5.00" inputmode="decimal" autocomplete="off" title="(HT + DX) ÷ 4 — com HT/DX atualiza Desl. e Esquiva (Lite)" /></div>
-                            <div class="ficha-combat-cell"><label for="fg_mov_valor" title="Lite: parte inteira da Vel. bás.; atualiza com HT/DX (ver Vel. bás.)">Deslocamento</label><input id="fg_mov_valor" type="number" value="5" /></div>
-                            <div class="ficha-combat-cell"><label for="fg_dano_imp" title="Lite: tabela ST → dano de ponta (thr); atualiza ao mudar ST (igual ao backend).">Golpe</label><input id="fg_dano_imp" type="text" placeholder="1d-1" autocomplete="off" title="Recalcula com ST (tabela Lite)" /></div>
-                            <div class="ficha-combat-cell"><label for="fg_dano_bal" title="Lite: tabela ST → dano de balanço (sw); atualiza ao mudar ST.">Balanço</label><input id="fg_dano_bal" type="text" placeholder="1d+1" autocomplete="off" title="Recalcula com ST (tabela Lite)" /></div>
-                        </div>
-                        <div class="ficha-combat-strip ficha-combat-strip--second">
-                            <div class="ficha-combat-cell"><label for="fg_esquiva" title="Lite: floor(VB) + 3; atualiza com HT/DX (ver Vel. bás.)">Esquiva</label><input id="fg_esquiva" type="number" value="0" /></div>
-                            <div class="ficha-combat-cell"><label for="fg_aparar">Aparar</label><input id="fg_aparar" type="number" value="0" /></div>
-                            <div class="ficha-combat-cell"><label for="fg_bloqueio">Bloqueio</label><input id="fg_bloqueio" type="text" placeholder="—" /></div>
-                            <div class="ficha-combat-cell"><label for="fg_escudo">Escudo (BD)</label><input id="fg_escudo" type="text" placeholder="—" title="Salvo na ficha (extras)" /></div>
-                        </div>
-                        <input type="hidden" id="fg_vel_custo" value="0" />
-                        <input type="hidden" id="fg_mov_custo" value="0" />
                     </div>
                 </section>
 
-                <section class="ficha-block">
+                <section class="ficha-block ficha-card">
                     <h2 class="ficha-block-title">Vantagens e desvantagens</h2>
                     <div class="ficha-block-body">
                         <p class="ficha-hint">Escolha no catálogo. O custo preenche sozinho.</p>
                         <div class="ficha-lines-toolbar">
                             <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_vant_add">+ Vantagem</button>
                         </div>
-                        <div id="fg_vant_wrap"></div>
+                        <div id="fg_vant_wrap" class="ficha-lista-vazia" data-empty="Nenhuma vantagem ainda."></div>
                         <div class="ficha-lines-toolbar">
                             <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_desv_add">+ Desvantagem</button>
                         </div>
-                        <div id="fg_desv_wrap"></div>
+                        <div id="fg_desv_wrap" class="ficha-lista-vazia" data-empty="Nenhuma desvantagem ainda."></div>
                     </div>
                 </section>
-            </div>
+            </aside>
 
-            <div class="ficha-col ficha-col--right">
-                <section class="ficha-block">
-                    <h2 class="ficha-block-title"><span class="ficha-num">4</span> Perícias</h2>
+            <section class="ficha-coluna-central">
+                <aside class="ficha-identity-portrait ficha-card">
+                    <h2 class="ficha-block-title">Retrato</h2>
+                    <div class="ficha-block-body">
+                        <div
+                            class="ficha-portrait-frame"
+                            id="fg_portrait_box"
+                            role="button"
+                            tabindex="0"
+                            title="Clique para enviar ou trocar o retrato"
+                            aria-label="Retrato do personagem. Clique para enviar ou trocar a imagem."
+                        >
+                            <img id="fg_portrait_img" alt="Retrato do personagem" hidden />
+                            <span class="ficha-portrait-placeholder" id="fg_portrait_ph">
+                                <span class="ficha-portrait-ph-icon" aria-hidden="true">⚔</span>
+                                Clique para enviar o retrato
+                            </span>
+                        </div>
+                        <div class="ficha-portrait-toolbar">
+                            <input
+                                type="file"
+                                id="fg_portrait_file"
+                                class="ficha-portrait-file-input"
+                                accept="image/jpeg,image/png,image/webp,image/gif"
+                            />
+                            <label for="fg_portrait_file" class="ficha-btn ficha-btn--gold">Enviar retrato</label>
+                            <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_portrait_clear">Remover</button>
+                        </div>
+                        <p class="ficha-hint ficha-portrait-hint" id="fg_portrait_hint_noid" hidden>
+                            Sem ficha salva: escolha a imagem e salve o personagem — o retrato sobe logo após a criação.
+                        </p>
+                    </div>
+                </aside>
+
+                <section class="ficha-block ficha-card">
+                    <h2 class="ficha-block-title">Combate</h2>
+                    <div class="ficha-block-body">
+                        <div class="ficha-combate-boxes">
+                            <label class="ficha-combate-box ficha-combate-box--pv">
+                                <span>PV atual</span>
+                                <input id="fg_hp_atual" type="number" placeholder="máx." />
+                            </label>
+                            <label class="ficha-combate-box ficha-combate-box--fad">
+                                <span>FAD atual</span>
+                                <input id="fg_fp_atual" type="number" placeholder="máx." />
+                            </label>
+                            <label class="ficha-combate-box">
+                                <span title="Lite: (HT + DX) / 4. Com HT/DX também atualizam Desl. (floor) e Esquiva (floor+3), salvo VB comprado (custo &gt; 0).">Vel. básica</span>
+                                <input id="fg_vel_valor" type="text" value="5.00" inputmode="decimal" autocomplete="off" title="(HT + DX) ÷ 4 — com HT/DX atualiza Desl. e Esquiva (Lite)" />
+                            </label>
+                            <label class="ficha-combate-box">
+                                <span title="Lite: parte inteira da Vel. bás.; atualiza com HT/DX (ver Vel. bás.)">Deslocamento</span>
+                                <input id="fg_mov_valor" type="number" value="5" />
+                            </label>
+                            <label class="ficha-combate-box">
+                                <span title="Lite: floor(VB) + 3; atualiza com HT/DX (ver Vel. bás.)">Esquiva</span>
+                                <input id="fg_esquiva" type="number" value="0" />
+                            </label>
+                            <label class="ficha-combate-box">
+                                <span>Aparar</span>
+                                <input id="fg_aparar" type="number" value="0" />
+                            </label>
+                            <label class="ficha-combate-box">
+                                <span>Bloqueio</span>
+                                <input id="fg_bloqueio" type="text" placeholder="—" />
+                            </label>
+                            <div class="ficha-combate-box ficha-combate-box--rd">
+                                <span>RD</span>
+                                <strong id="fg_rd_total">RD total: 0</strong>
+                            </div>
+                        </div>
+                        <div class="ficha-combate-extra">
+                            <label>Iniciativa
+                                <input id="fg_iniciativa" type="number" value="0" title="Nota na ficha; a arena ordena por Vel. bás. (e DX em empate)" />
+                            </label>
+                            <label title="Lite: tabela ST → dano de ponta (thr); atualiza ao mudar ST (igual ao backend).">Golpe
+                                <input id="fg_dano_imp" type="text" placeholder="1d-1" autocomplete="off" title="Recalcula com ST (tabela Lite)" />
+                            </label>
+                            <label title="Lite: tabela ST → dano de balanço (sw); atualiza ao mudar ST.">Balanço
+                                <input id="fg_dano_bal" type="text" placeholder="1d+1" autocomplete="off" title="Recalcula com ST (tabela Lite)" />
+                            </label>
+                            <label>Escudo (BD)
+                                <input id="fg_escudo" type="text" placeholder="—" title="Salvo na ficha (extras)" />
+                            </label>
+                        </div>
+                        <input type="hidden" id="fg_vel_custo" value="0" />
+                        <input type="hidden" id="fg_mov_custo" value="0" />
+                    </div>
+                </section>
+            </section>
+
+            <aside class="ficha-coluna-direita ficha-col ficha-col--right">
+                <section class="ficha-block ficha-card">
+                    <h2 class="ficha-block-title">Perícias</h2>
                     <div class="ficha-block-body ficha-block-body--scroll-x">
                         <p class="ficha-hint">NH e tipo recalculam os pontos automaticamente.</p>
                         <table class="ficha-skills-table">
@@ -244,7 +309,7 @@
                                     <th></th>
                                 </tr>
                             </thead>
-                            <tbody id="fg_per_wrap"></tbody>
+                            <tbody id="fg_per_wrap" class="ficha-lista-vazia" data-empty="Nenhuma perícia ainda."></tbody>
                         </table>
                         <div class="ficha-lines-toolbar">
                             <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_per_add">+ Perícia</button>
@@ -252,7 +317,7 @@
                     </div>
                 </section>
 
-                <section class="ficha-block" data-modulo="magia" hidden>
+                <section class="ficha-block ficha-card" data-modulo="magia" hidden>
                     <h2 class="ficha-block-title">Magias</h2>
                     <div class="ficha-block-body ficha-block-body--scroll-x">
                         <p class="ficha-hint">Escolha a magia no grimório. Sem Aptidão Mágica a ficha não grava a lista. Custo em PF; NH é o da perícia da magia.</p>
@@ -261,7 +326,7 @@
                             <thead>
                                 <tr><th>Magia</th><th>NH</th><th>Custo PF</th><th></th></tr>
                             </thead>
-                            <tbody id="fg_mag_wrap"></tbody>
+                            <tbody id="fg_mag_wrap" class="ficha-lista-vazia" data-empty="Nenhuma magia ainda."></tbody>
                         </table>
                         <div class="ficha-lines-toolbar">
                             <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_mag_add">+ Magia</button>
@@ -269,28 +334,10 @@
                     </div>
                 </section>
 
-                <section class="ficha-block" data-modulo="supers" hidden>
-                    <h2 class="ficha-block-title">Supers</h2>
-                    <div class="ficha-block-body ficha-block-body--scroll-x">
-                        <p class="ficha-hint">Origem e super-vantagens. O custo entra no total da ficha.</p>
-                        <label class="ficha-label" for="fg_supers_origem">Origem</label>
-                        <input id="fg_supers_origem" type="text" maxlength="120" placeholder="ex.: acidente, alienígena, mutação" />
-                        <table class="ficha-skills-table">
-                            <thead>
-                                <tr><th>Super-vantagem</th><th>Custo</th><th></th></tr>
-                            </thead>
-                            <tbody id="fg_supers_wrap"></tbody>
-                        </table>
-                        <div class="ficha-lines-toolbar">
-                            <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_supers_add">+ Super-vantagem</button>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="ficha-block">
-                    <h2 class="ficha-block-title"><span class="ficha-num">5</span> Equipamento</h2>
+                <section class="ficha-block ficha-card">
+                    <h2 class="ficha-block-title">Equipamento</h2>
                     <div class="ficha-block-body">
-                        <p class="ficha-hint">Escolha armadura, escudo e arma. A RD entra no combate. <span id="fg_rd_total">RD total: 0</span></p>
+                        <p class="ficha-hint">Escolha armadura, escudo e arma. A RD entra no combate.</p>
                         <div class="ficha-equip-grid">
                             <label>Armadura
                                 <select id="fg_armadura_slug"><option value="">Nenhuma</option></select>
@@ -311,10 +358,29 @@
                         <textarea id="fg_equipamento" class="ficha-equip-area" placeholder="Mochila, dinheiro, itens diversos."></textarea>
                     </div>
                 </section>
-            </div>
-        </div>
+            </aside>
+        </main>
 
-        <section class="ficha-block ficha-block--pontos">
+        <section class="ficha-block ficha-card" data-modulo="supers" hidden>
+            <h2 class="ficha-block-title">Supers</h2>
+            <div class="ficha-block-body ficha-block-body--scroll-x">
+                <p class="ficha-hint">Origem, super-vantagens e super-poderes. Ampliações e limitações alteram o custo. O total entra na ficha.</p>
+                <label class="ficha-label" for="fg_supers_origem">Origem</label>
+                <input id="fg_supers_origem" type="text" maxlength="120" placeholder="ex.: acidente, alienígena, mutação" />
+                <table class="ficha-skills-table ficha-supers-table">
+                    <thead>
+                        <tr><th>Tipo</th><th>Nome</th><th>Nível</th><th>Ampliações</th><th>Limitações</th><th>Custo</th><th></th></tr>
+                    </thead>
+                    <tbody id="fg_supers_wrap" class="ficha-lista-vazia" data-empty="Nenhum poder Supers ainda."></tbody>
+                </table>
+                <div class="ficha-lines-toolbar">
+                    <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_supers_add">+ Super-vantagem</button>
+                    <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_supers_poder_add">+ Super-poder</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="ficha-block ficha-block--pontos ficha-card">
             <h2 class="ficha-block-title">Resumo dos pontos</h2>
             <div class="ficha-block-body">
                 <table class="ficha-points-table">
@@ -339,7 +405,7 @@
         <details class="ficha-opcional ficha-opcional--mesa">
             <summary>Detalhes de mesa: carga e locais de acerto (opcional)</summary>
             <div class="ficha-mesa-grid">
-                <section class="ficha-block">
+                <section class="ficha-block ficha-card">
                     <h2 class="ficha-block-title">Nível de carga</h2>
                     <div class="ficha-block-body">
                         <table class="ficha-enc-table">
@@ -356,7 +422,7 @@
                         </table>
                     </div>
                 </section>
-                <section class="ficha-block">
+                <section class="ficha-block ficha-card">
                     <h2 class="ficha-block-title">Locais de acerto (RD / PV)</h2>
                     <div class="ficha-block-body ficha-silhouette">
                         <p class="ficha-hint">Opcional. Entra no Salvar ficha junto com o restante.</p>
@@ -391,6 +457,9 @@
 <datalist id="dlGurpsLiteDesvantagens"></datalist>
 <datalist id="dlGurpsMagias"></datalist>
 <datalist id="dlGurpsSupers"></datalist>
+<datalist id="dlGurpsSupersPoderes"></datalist>
+<datalist id="dlGurpsSupersAmpl"></datalist>
+<datalist id="dlGurpsSupersLimit"></datalist>
 
 <script src="/js/shared/render-api-origin-boot.js?v=2"></script>
 <script src="/games/dnd35/js/config/api-url-global.js?v=2"></script>
@@ -403,6 +472,6 @@
 <script src="../js/gurps-ficha-campanha-solicitacao.js?v=20260707solic"></script>
 <script src="../js/services/GurpsPersonagemService.js?v=20261229g20"></script>
 <script src="../js/gurps-ficha-modulos.js?v=20261229g20"></script>
-<script src="../js/pages/ficha-gurps.js?v=20261229g20"></script>
+<script src="../js/pages/ficha-gurps.js?v=20261229g25"></script>
 </body>
 </html>

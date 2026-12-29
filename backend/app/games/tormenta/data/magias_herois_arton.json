@@ -1,0 +1,228 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf p.254–257",
+    "nota": "Somente nome, círculo, tipo, escola e resumo mecânico."
+  },
+  "itens": [
+    {
+      "slug": "armadura_elemental",
+      "nome": "Armadura Elemental",
+      "circulo": 1,
+      "tipo": "arcana",
+      "escola": "Evocação",
+      "descricao_curta": "Armadura elemental pessoal; escolhe ácido, eletricidade, fogo ou frio.",
+      "pagina_referencia": "HA p.254",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "aura_de_morte",
+      "nome": "Aura de Morte",
+      "circulo": 2,
+      "tipo": "arcana",
+      "escola": "Necromancia",
+      "descricao_curta": "Aura de frio necrótico em área; o conjurador perde PV a cada turno.",
+      "pagina_referencia": "HA p.254",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "assobio_perigoso",
+      "nome": "Assobio Perigoso",
+      "circulo": 1,
+      "tipo": "arcana",
+      "escola": "Convocação",
+      "descricao_curta": "Convoca um grupo de criaturas agressivas temporárias.",
+      "pagina_referencia": "HA p.254",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "conjurar_armadilha",
+      "nome": "Conjurar Armadilha",
+      "circulo": 2,
+      "tipo": "arcana",
+      "escola": "Transmutação",
+      "descricao_curta": "Cria uma armadilha mágica na área.",
+      "pagina_referencia": "HA p.254",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "coracao_imortal",
+      "nome": "Coração Imortal",
+      "circulo": 3,
+      "tipo": "universal",
+      "escola": "Necromancia",
+      "descricao_curta": "Fortificação 100% e imunidade a sangramento na cena.",
+      "pagina_referencia": "HA p.254",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "desafio_corajoso",
+      "nome": "Desafio Corajoso",
+      "circulo": 2,
+      "tipo": "arcana",
+      "escola": "Encantamento",
+      "descricao_curta": "Desafia o alvo; ações hostis do turno devem ser contra o alvo.",
+      "pagina_referencia": "HA p.254",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "descobrir_fraqueza",
+      "nome": "Descobrir Fraqueza",
+      "circulo": 1,
+      "tipo": "arcana",
+      "escola": "Adivinhação",
+      "descricao_curta": "Analisa a criatura com Misticismo +10.",
+      "pagina_referencia": "HA p.255",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "desfazer_engenhoca",
+      "nome": "Desfazer Engenhoca",
+      "circulo": 2,
+      "tipo": "universal",
+      "escola": "Abjuração",
+      "descricao_curta": "Dissipa engenhocas no alvo ou objeto.",
+      "pagina_referencia": "HA p.255",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "discricao",
+      "nome": "Discrição",
+      "circulo": 1,
+      "tipo": "universal",
+      "escola": "Encantamento",
+      "descricao_curta": "O alvo se mistura à paisagem; Vontade anula.",
+      "pagina_referencia": "HA p.255",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "distracao_fugaz",
+      "nome": "Distração Fugaz",
+      "circulo": 1,
+      "tipo": "arcana",
+      "escola": "Ilusão",
+      "descricao_curta": "Distrai um humanoide; Vontade anula.",
+      "pagina_referencia": "HA p.255",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "emular_magia",
+      "nome": "Emular Magia",
+      "circulo": 2,
+      "tipo": "universal",
+      "escola": "Evocação",
+      "descricao_curta": "Reproduz o efeito de outra magia dentro do limite.",
+      "pagina_referencia": "HA p.255",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "espirito_balistico",
+      "nome": "Espírito Balístico",
+      "circulo": 1,
+      "tipo": "arcana",
+      "escola": "Convocação",
+      "descricao_curta": "Espírito auxiliar que dispara projéteis.",
+      "pagina_referencia": "HA p.255",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "farejar_fortuna",
+      "nome": "Farejar Fortuna",
+      "circulo": 1,
+      "tipo": "arcana",
+      "escola": "Adivinhação",
+      "descricao_curta": "Indica se há tesouro na área.",
+      "pagina_referencia": "HA p.256",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "maaais_klunc",
+      "nome": "Maaais Klunc",
+      "circulo": 1,
+      "tipo": "arcana",
+      "escola": "Transmutação",
+      "descricao_curta": "Aumenta força bruta e reduz capacidade mental.",
+      "pagina_referencia": "HA p.256",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "maquina_de_combate",
+      "nome": "Máquina de Combate",
+      "circulo": 2,
+      "tipo": "arcana",
+      "escola": "Transmutação",
+      "descricao_curta": "Energiza um construto para combate.",
+      "pagina_referencia": "HA p.256",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "ossos_de_adamante",
+      "nome": "Ossos de Adamante",
+      "circulo": 1,
+      "tipo": "arcana",
+      "escola": "Transmutação",
+      "descricao_curta": "Endurece o corpo; resistência extra.",
+      "pagina_referencia": "HA p.256",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "piscar",
+      "nome": "Piscar",
+      "circulo": 2,
+      "tipo": "arcana",
+      "escola": "Transmutação",
+      "descricao_curta": "Deslocamento breve entre pontos.",
+      "pagina_referencia": "HA p.257",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "pocao_explosiva",
+      "nome": "Poção Explosiva",
+      "circulo": 2,
+      "tipo": "arcana",
+      "escola": "Transmutação",
+      "descricao_curta": "Transforma uma poção em explosivo.",
+      "pagina_referencia": "HA p.257",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "punho_de_mitral",
+      "nome": "Punho de Mitral",
+      "circulo": 1,
+      "tipo": "arcana",
+      "escola": "Transmutação",
+      "descricao_curta": "A mão conta como mitral em ataques desarmados.",
+      "pagina_referencia": "HA p.257",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "toque_do_horizonte",
+      "nome": "Toque do Horizonte",
+      "circulo": 1,
+      "tipo": "arcana",
+      "escola": "Transmutação",
+      "descricao_curta": "Concede benefício a uma arma de ataque à distância.",
+      "pagina_referencia": "HA p.257",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "transposicao",
+      "nome": "Transposição",
+      "circulo": 2,
+      "tipo": "arcana",
+      "escola": "Convocação",
+      "descricao_curta": "Duas criaturas voluntárias trocam de lugar.",
+      "pagina_referencia": "HA p.257",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "viagem_onirica",
+      "nome": "Viagem Onírica",
+      "circulo": 2,
+      "tipo": "arcana",
+      "escola": "Adivinhação",
+      "descricao_curta": "O conjurador torna-se espírito incorpóreo com voo.",
+      "pagina_referencia": "HA p.257",
+      "fonte_catalogo": "herois_arton"
+    }
+  ]
+}

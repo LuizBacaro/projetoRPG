@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf p.240–241",
+    "nota": "Cada grupo conta como um parceiro. Capangas têm 1 PV salvo indicação."
+  },
+  "regras": {
+    "posicionar": "ação completa",
+    "mover": "ação de movimento",
+    "dano": "ação padrão; dano automático",
+    "pv": 1
+  },
+  "itens": [
+    {
+      "slug": "bando_duyshidakk",
+      "nome": "Bando Duyshidakk",
+      "iniciante": "5 combatentes; Desl. 9 m; Defesa 15; 1d6+1 corte",
+      "veterano": "6 infantes",
+      "mestre": "7 combatentes; dano 2d4+2",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "esqueletos_animados",
+      "nome": "Esqueletos Animados",
+      "iniciante": "4 esqueletos; Desl. 9 m; Defesa 18; 1d6+1 corte",
+      "veterano": "5 esqueletos; RD 5 corte/frio/perfuração",
+      "mestre": "6 esqueletos; dano 1d8+2",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "pelotao_de_infantaria",
+      "nome": "Pelotão de Infantaria",
+      "iniciante": "4 infantes; Desl. 9 m; Defesa 16; 2d4+1 corte",
+      "veterano": "5 infantes",
+      "mestre": "6 infantes; Defesa 18",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "tripulacao",
+      "nome": "Tripulação",
+      "iniciante": "4 tripulantes; Desl. 9 m; Defesa 14; 1d6 corte; +1 Pilotagem",
+      "veterano": "5 tripulantes; +2 Pilotagem",
+      "mestre": "6 tripulantes; 1d8; +5 Pilotagem",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "turba_de_camponeses",
+      "nome": "Turba de Camponeses",
+      "iniciante": "6 camponeses; Desl. 9 m; Defesa 10; 1d6 perfuração",
+      "veterano": "8 camponeses",
+      "mestre": "10 camponeses; dano 1d6+1",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "unidade_de_arqueiros",
+      "nome": "Unidade de Arqueiros",
+      "iniciante": "4 arqueiros; Desl. 9 m; Defesa 14; 1d6 perfuração; alcance curto",
+      "veterano": "5 arqueiros",
+      "mestre": "6 arqueiros; dano 1d8",
+      "fonte_catalogo": "herois_arton"
+    }
+  ]
+}

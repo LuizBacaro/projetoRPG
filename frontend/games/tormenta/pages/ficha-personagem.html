@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ficha Tormenta 20 — Arena TTRPG</title>
     <link rel="stylesheet" href="/games/tormenta/css/tormenta-tema.css?v=20260511outlineRed" />
-    <link rel="stylesheet" href="/games/tormenta/css/tormenta-ficha.css?v=20261228ha5" />
+    <link rel="stylesheet" href="/games/tormenta/css/tormenta-ficha.css?v=20261229ha8" />
     <link rel="stylesheet" href="/games/tormenta/css/tormenta-ficha-dnd-parity.css?v=20260728oficio1ln" />
 </head>
 <body class="tormenta-ficha-body">
@@ -174,6 +174,59 @@
                     </div>
                     <div id="t20DistincaoPoderes" class="t20-distincao-poderes" hidden></div>
                     <p id="t20DistincaoHint" class="t20-hint">Admissão narrativa: o mestre confirma na mesa.</p>
+                </section>
+                <section id="t20HaRestanteWrap" class="t20-distincao-wrap t20-ficha-secao--so-completa" hidden>
+                    <h3 class="t20-distincao-titulo">Heróis de Arton — mesa</h3>
+                    <label class="t20-distincao-label" for="t20HaCapanga">Capangas</label>
+                    <select id="t20HaCapanga" class="tormenta-input"></select>
+                    <label class="t20-distincao-label" for="t20HaCapangaGrau">Grau do grupo</label>
+                    <select id="t20HaCapangaGrau" class="tormenta-input">
+                        <option value="iniciante">Iniciante</option>
+                        <option value="veterano">Veterano</option>
+                        <option value="mestre">Mestre</option>
+                    </select>
+                    <p id="t20HaCapangaHint" class="t20-hint">Capangas: posicione com ação completa; dano automático com ação padrão.</p>
+                    <label class="t20-distincao-label" for="t20HaVeiculo">Veículo</label>
+                    <select id="t20HaVeiculo" class="tormenta-input"></select>
+                    <p id="t20HaVeiculoHint" class="t20-hint">Pilotagem CD 15 em combate; conserto Ofício CD 15.</p>
+                    <label class="t20-distincao-label" for="t20HaComplicacao">Complicação</label>
+                    <select id="t20HaComplicacao" class="tormenta-input"></select>
+                    <label class="t20-distincao-label" for="t20HaFaixaEtaria">Faixa etária</label>
+                    <select id="t20HaFaixaEtaria" class="tormenta-input"></select>
+                    <label class="t20-distincao-label" for="t20HaPapel">Papel no grupo</label>
+                    <select id="t20HaPapel" class="tormenta-input"></select>
+                    <label class="t20-distincao-label" for="t20HaObjetivo">Objetivo heroico</label>
+                    <input type="text" id="t20HaObjetivo" class="tormenta-input" maxlength="200" placeholder="objetivo grandioso e específico" />
+                    <label class="t20-distincao-label" for="t20HaPrato">Prato especial</label>
+                    <select id="t20HaPrato" class="tormenta-input"></select>
+                    <label class="t20-distincao-label" for="t20HaCritTipo">Efeito crítico — dano</label>
+                    <select id="t20HaCritTipo" class="tormenta-input">
+                        <option value="corte">Corte</option>
+                        <option value="impacto">Impacto</option>
+                        <option value="perfuracao">Perfuração</option>
+                        <option value="energia">Energia</option>
+                    </select>
+                    <label class="t20-distincao-label" for="t20HaCritLocal">Local</label>
+                    <select id="t20HaCritLocal" class="tormenta-input">
+                        <option value="perna">Perna</option>
+                        <option value="tronco">Tronco</option>
+                        <option value="braco">Braço</option>
+                        <option value="cabeca">Cabeça</option>
+                    </select>
+                    <label class="t20-distincao-label" for="t20HaCritSev">Severidade</label>
+                    <input type="number" id="t20HaCritSev" class="tormenta-input" min="1" max="20" value="4" />
+                    <p id="t20HaCritHint" class="t20-hint">Consulte o efeito crítico da mesa (HA p.298).</p>
+                    <label class="t20-distincao-label" for="t20HaBaseNome">Base — nome</label>
+                    <input type="text" id="t20HaBaseNome" class="tormenta-input" maxlength="120" placeholder="nome da base" />
+                    <label class="t20-distincao-label" for="t20HaBaseTipo">Tipo da base</label>
+                    <select id="t20HaBaseTipo" class="tormenta-input"></select>
+                    <label class="t20-distincao-label" for="t20HaBasePorte">Porte</label>
+                    <select id="t20HaBasePorte" class="tormenta-input"></select>
+                    <label class="t20-distincao-label" for="t20HaBaseSeguranca">Segurança</label>
+                    <input type="number" id="t20HaBaseSeguranca" class="tormenta-input" min="0" max="20" value="0" />
+                    <p id="t20HaBaseHint" class="t20-hint">Cada cômodo aceita uma mobília. Sala de estar aceita até três.</p>
+                    <div id="t20HaBaseComodos" class="t20-ha-base-comodos"></div>
+                    <button type="button" class="tormenta-btn" id="t20HaBaseAddComodo">+ Cômodo</button>
                 </section>
                 <details id="t20FontesBonusDetails" class="t20-fontes-details ficha-secao--so-completa" style="margin-top:0.45rem">
                     <summary class="t20-fontes-summary">Fontes de bônus e penalidades</summary>
@@ -1881,7 +1934,7 @@
 <script src="/games/tormenta/js/t20-atributos-geracao.js?v=20260707v13attr"></script>
 <script src="/games/tormenta/js/t20-atributos-ui.js?v=20260707v13attr"></script>
 <script src="/games/tormenta/js/t20-atributos-resumo.js?v=20260707v13attr"></script>
-<script src="/games/tormenta/js/services/TormentaRegrasService.js?v=20261229ha6"></script>
+<script src="/games/tormenta/js/services/TormentaRegrasService.js?v=20261229ha11"></script>
 <script src="/games/tormenta/js/services/TormentaGrimorioService.js?v=20260614grimorioPolish"></script>
 <script src="/games/tormenta/js/t20-ficha-mb-extras.js?v=20260515"></script>
 <script src="/games/tormenta/js/t20-tracos-raciais.js?v=20260726defesa"></script>
@@ -1917,7 +1970,8 @@
 <script src="/games/tormenta/js/t20-kit-inicial-v13.js?v=20260629"></script>
 <script src="/games/tormenta/js/t20-sync-ficha-arena.js?v=20260726defesa"></script>
 <script src="/games/tormenta/js/t20-descanso-ferimentos.js?v=20261228descanso"></script>
-<script src="/games/tormenta/js/t20-distincoes-v13.js?v=20261228ha5"></script>
+<script src="/games/tormenta/js/t20-distincoes-v13.js?v=20261229ha5b"></script>
+<script src="/games/tormenta/js/t20-ha-restante-v13.js?v=20261229ha11"></script>
 <script src="/games/tormenta/js/t20-ficha-layout-compacto.js?v=20260710sync"></script>
 <script>
 (function () {
@@ -2895,6 +2949,9 @@
         }
         if (window.T20DistincoesV13 && typeof window.T20DistincoesV13.aplicarVisibilidade === 'function') {
             window.T20DistincoesV13.aplicarVisibilidade();
+        }
+        if (window.T20HaRestanteV13 && typeof window.T20HaRestanteV13.aplicarVisibilidade === 'function') {
+            window.T20HaRestanteV13.aplicarVisibilidade();
         }
     }
 
@@ -6838,6 +6895,10 @@
             if (circRaw !== null && Number.isFinite(circRaw)) params.circulo = circRaw;
             if (tipoRaw) params.tipo = tipoRaw;
             if (escolaRaw) params.escola = escolaRaw;
+            if (typeof t20GetSuplementoFichaAtivo === 'function') {
+                const sup = t20GetSuplementoFichaAtivo();
+                if (sup) params.suplemento = sup;
+            }
             const useRestr =
                 q('grimorioTormentaRestricaoMb') &&
                 q('grimorioTormentaRestricaoMb').checked &&
@@ -7877,6 +7938,7 @@
             ...(window.T20MelhorAmigoV13 ? window.T20MelhorAmigoV13.lerPayload() : {}),
             ...(window.T20DuendeV13 ? window.T20DuendeV13.lerPayload() : {}),
             ...(window.T20DistincoesV13 ? window.T20DistincoesV13.lerPayload() : {}),
+            ...(window.T20HaRestanteV13 ? window.T20HaRestanteV13.lerPayload() : {}),
             ...(__t20GameSuplementoFicha ? { game_suplemento: __t20GameSuplementoFicha } : {}),
             tormenta_classe_mb_slug: (q('f_classe_mb') && q('f_classe_mb').value) || null,
             arcanista_caminho:
@@ -7975,13 +8037,14 @@
     function aplicarFichaJson(j) {
         if (!j || typeof j !== 'object') return;
         t20AplicarGameSuplementoFicha(j);
-        if (window.T20DistincoesV13) window.T20DistincoesV13.aplicarDoJson(j);
         aplicarRacaCamposDoJson(j);
         const mbSel = q('f_classe_mb');
         if (mbSel && j.tormenta_classe_mb_slug != null && String(j.tormenta_classe_mb_slug).trim()) {
             const cs = String(j.tormenta_classe_mb_slug).trim();
             mbSel.value = CLASSES_MB.some((x) => x.slug === cs) ? cs : mbSel.value;
         }
+        if (window.T20DistincoesV13) window.T20DistincoesV13.aplicarDoJson(j);
+        if (window.T20HaRestanteV13) window.T20HaRestanteV13.aplicarDoJson(j);
         const camSel = q('f_arcanista_caminho');
         if (camSel && j.arcanista_caminho != null && String(j.arcanista_caminho).trim()) {
             camSel.value = String(j.arcanista_caminho).trim().toLowerCase();

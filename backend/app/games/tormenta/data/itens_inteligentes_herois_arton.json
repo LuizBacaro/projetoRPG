@@ -1,0 +1,223 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf Cap.3 p.269–270",
+    "nota": "Tabelas de geração e ego. Estado mutável do item fica na ficha quando a mesa usar."
+  },
+  "capacidades": [
+    {
+      "d_min": 1,
+      "d_max": 25,
+      "atributos": "Int −1, Sab +0, Car −2",
+      "sentidos": "Visão e audição normais",
+      "comunicacao": "Empatia",
+      "poderes": "Um menor"
+    },
+    {
+      "d_min": 26,
+      "d_max": 50,
+      "atributos": "Int +0, Sab +1, Car −1",
+      "sentidos": "Visão e audição normais",
+      "comunicacao": "Empatia",
+      "poderes": "Dois menores"
+    },
+    {
+      "d_min": 51,
+      "d_max": 75,
+      "atributos": "Int +1, Sab +2, Car +0",
+      "sentidos": "Visão no escuro",
+      "comunicacao": "Fala",
+      "poderes": "Dois menores e um maior"
+    },
+    {
+      "d_min": 76,
+      "d_max": 90,
+      "atributos": "Int +2, Sab +3, Car +1",
+      "sentidos": "Percepção às cegas (curto)",
+      "comunicacao": "Fala",
+      "poderes": "Três menores e um maior"
+    },
+    {
+      "d_min": 91,
+      "d_max": 100,
+      "atributos": "Int +3, Sab +4, Car +2",
+      "sentidos": "Percepção às cegas (médio)",
+      "comunicacao": "Telepatia",
+      "poderes": "Três menores e dois maiores"
+    }
+  ],
+  "poderes_menores": [
+    {
+      "d_min": 1,
+      "d_max": 10,
+      "nome": "Lança Adaga Mental"
+    },
+    {
+      "d_min": 11,
+      "d_max": 15,
+      "nome": "Lança Bênção (só no usuário)"
+    },
+    {
+      "d_min": 16,
+      "d_max": 19,
+      "nome": "Lança Compreensão"
+    },
+    {
+      "d_min": 20,
+      "d_max": 22,
+      "nome": "Lança Controlar Plantas"
+    },
+    {
+      "d_min": 23,
+      "d_max": 26,
+      "nome": "Lança Criar Ilusão"
+    },
+    {
+      "d_min": 27,
+      "d_max": 31,
+      "nome": "Lança Disfarce Ilusório"
+    },
+    {
+      "d_min": 32,
+      "d_max": 33,
+      "nome": "Lança Escuridão"
+    },
+    {
+      "d_min": 34,
+      "d_max": 36,
+      "nome": "Lança Hipnotismo"
+    },
+    {
+      "d_min": 37,
+      "d_max": 40,
+      "nome": "Lança Visão Mística"
+    },
+    {
+      "d_min": 41,
+      "d_max": 45,
+      "nome": "Lança Vitalidade Fantasma"
+    },
+    {
+      "d_min": 46,
+      "d_max": 55,
+      "nome": "Treinado em Conhecimento e Religião"
+    },
+    {
+      "d_min": 56,
+      "d_max": 65,
+      "nome": "Treinado em Diplomacia e Nobreza"
+    },
+    {
+      "d_min": 66,
+      "d_max": 75,
+      "nome": "Treinado em Enganação e Jogatina"
+    },
+    {
+      "d_min": 76,
+      "d_max": 80,
+      "nome": "Treinado em Intimidação e Sobrevivência"
+    },
+    {
+      "d_min": 81,
+      "d_max": 90,
+      "nome": "Treinado em Intuição e Percepção"
+    },
+    {
+      "d_min": 91,
+      "d_max": 100,
+      "nome": "Treinado em Misticismo"
+    }
+  ],
+  "poderes_maiores": [
+    {
+      "d_min": 1,
+      "d_max": 8,
+      "nome": "Lança Augúrio"
+    },
+    {
+      "d_min": 9,
+      "d_max": 14,
+      "nome": "Lança Campo de Força"
+    },
+    {
+      "d_min": 15,
+      "d_max": 20,
+      "nome": "Lança Círculo da Justiça"
+    },
+    {
+      "d_min": 21,
+      "d_max": 26,
+      "nome": "Lança Condição"
+    },
+    {
+      "d_min": 27,
+      "d_max": 31,
+      "nome": "Lança Controlar Fogo"
+    },
+    {
+      "d_min": 32,
+      "d_max": 40,
+      "nome": "Lança Curar Ferimentos"
+    },
+    {
+      "d_min": 41,
+      "d_max": 45,
+      "nome": "Lança Desespero Esmagador"
+    },
+    {
+      "d_min": 46,
+      "d_max": 50,
+      "nome": "Lança Globo da Verdade de Gwen"
+    },
+    {
+      "d_min": 51,
+      "d_max": 55,
+      "nome": "Lança Ligação Telepática"
+    },
+    {
+      "d_min": 56,
+      "d_max": 60,
+      "nome": "Lança Localização"
+    },
+    {
+      "d_min": 61,
+      "d_max": 65,
+      "nome": "Lança Purificação"
+    },
+    {
+      "d_min": 66,
+      "d_max": 75,
+      "nome": "Lança Raio Solar"
+    },
+    {
+      "d_min": 76,
+      "d_max": 80,
+      "nome": "Lança Soco de Arsenal"
+    },
+    {
+      "d_min": 81,
+      "d_max": 85,
+      "nome": "Lança Sopro das Uivantes"
+    },
+    {
+      "d_min": 86,
+      "d_max": 90,
+      "nome": "Lança Velocidade"
+    },
+    {
+      "d_min": 91,
+      "d_max": 100,
+      "nome": "+1 em um atributo aleatório do usuário"
+    }
+  ],
+  "ego": {
+    "item_menor": 5,
+    "item_medio": 10,
+    "item_maior": 15,
+    "artefato": 20,
+    "por_ponto_atributo": 1,
+    "poder_menor": 1,
+    "poder_maior": 2,
+    "comunicacao_fala": 1,
+    "comunicacao_telepatia": 2
+  }
+}

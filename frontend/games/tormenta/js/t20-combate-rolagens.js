@@ -729,7 +729,12 @@
             /* ignore */
         }
         try {
-            const res = await regrasSvc().listarMagiasCatalogo({ q: s, limit: 30 });
+            const paramsMag = { q: s, limit: 30 };
+            if (typeof window.t20GetSuplementoFichaAtivo === 'function') {
+                const sup = window.t20GetSuplementoFichaAtivo();
+                if (sup) paramsMag.suplemento = sup;
+            }
+            const res = await regrasSvc().listarMagiasCatalogo(paramsMag);
             const item = (res.itens || []).find(
                 (m) => String(m.slug || '').toLowerCase() === s
             );

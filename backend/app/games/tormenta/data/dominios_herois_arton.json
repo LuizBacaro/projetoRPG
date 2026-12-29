@@ -1,0 +1,682 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf Cap.4 p.314–327",
+    "nota": "Características e construções com benefício mecânico curto."
+  },
+  "terrenos": [
+    {
+      "slug": "colinas",
+      "nome": "Colinas",
+      "nivel_maximo": 5,
+      "potencial_magico": 5
+    },
+    {
+      "slug": "deserto",
+      "nome": "Deserto",
+      "nivel_maximo": 4,
+      "potencial_magico": 6
+    },
+    {
+      "slug": "floresta",
+      "nome": "Floresta",
+      "nivel_maximo": 4,
+      "potencial_magico": 6,
+      "nivel_maximo_natureza": 6
+    },
+    {
+      "slug": "montanha",
+      "nome": "Montanha",
+      "nivel_maximo": 3,
+      "potencial_magico": 7
+    },
+    {
+      "slug": "pantano",
+      "nome": "Pântano",
+      "nivel_maximo": 3,
+      "potencial_magico": 7
+    },
+    {
+      "slug": "planicie",
+      "nome": "Planície",
+      "nivel_maximo": 6,
+      "potencial_magico": 4
+    },
+    {
+      "slug": "subterraneo",
+      "nome": "Subterrâneo",
+      "nivel_maximo": 2,
+      "potencial_magico": 8,
+      "nivel_maximo_subterraneo": 6
+    }
+  ],
+  "modificadores_terreno": [
+    {
+      "slug": "rio_ou_mar",
+      "nome": "Rio ou mar",
+      "nivel_maximo_delta": 1
+    },
+    {
+      "slug": "elemento_mistico",
+      "nome": "Elemento místico",
+      "potencial_magico_delta": 1
+    }
+  ],
+  "cortes": [
+    {
+      "slug": "inexistente",
+      "nome": "Inexistente",
+      "manutencao_lo": 0,
+      "mod_acoes": -2
+    },
+    {
+      "slug": "pobre",
+      "nome": "Pobre",
+      "manutencao_lo": 1,
+      "mod_acoes": 0
+    },
+    {
+      "slug": "comum",
+      "nome": "Comum",
+      "manutencao_lo": 3,
+      "mod_acoes": 0,
+      "conselheiros": 1
+    },
+    {
+      "slug": "rica",
+      "nome": "Rica",
+      "manutencao_lo": 5,
+      "mod_acoes": 0,
+      "conselheiros": 3,
+      "acao_extra": true
+    }
+  ],
+  "popularidades": [
+    {
+      "slug": "adorado",
+      "nome": "Adorado",
+      "mod_acoes": 2
+    },
+    {
+      "slug": "popular",
+      "nome": "Popular",
+      "mod_acoes": 1
+    },
+    {
+      "slug": "tolerado",
+      "nome": "Tolerado",
+      "mod_acoes": 0
+    },
+    {
+      "slug": "impopular",
+      "nome": "Impopular",
+      "mod_acoes": -2
+    },
+    {
+      "slug": "odiado",
+      "nome": "Odiado",
+      "mod_acoes": -5
+    }
+  ],
+  "construcoes": [
+    {
+      "slug": "adega",
+      "nome": "Adega",
+      "custo": "4 LO",
+      "resumo": "+3 pontos de mana",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "aqueduto",
+      "nome": "Aqueduto",
+      "custo": "15 LO",
+      "resumo": "Rola duas vezes encontros aleatórios e usa o melhor",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "banhos_publicos",
+      "nome": "Banhos públicos",
+      "custo": "7 LO",
+      "resumo": "+5 em testes de governar",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "biblioteca",
+      "nome": "Biblioteca",
+      "custo": "10 LO",
+      "resumo": "Torna-se treinado em uma perícia",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "universidade",
+      "nome": "Universidade",
+      "custo": "25 LO",
+      "resumo": "Recebe um poder geral",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "botica",
+      "nome": "Botica",
+      "custo": "3 LO",
+      "resumo": "+1 em Fortitude",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "cabana_de_caca",
+      "nome": "Cabana de caça",
+      "custo": "2 LO",
+      "resumo": "Dano de Marca da Presa aumenta em um passo",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "cadafalso",
+      "nome": "Cadafalso",
+      "custo": "1 LO",
+      "resumo": "+2 em Intimidação",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "campo_de_treinamento",
+      "nome": "Campo de treinamento",
+      "custo": "2 LO",
+      "resumo": "Recruta milícia",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "corte_de_lei",
+      "nome": "Corte de lei",
+      "custo": "5 LO",
+      "resumo": "Rola dois dados em testes de resistência contra efeitos mentais",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "curtume",
+      "nome": "Curtume",
+      "custo": "4 LO",
+      "resumo": "+2 na Defesa de capangas",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "estatua",
+      "nome": "Estátua",
+      "custo": "2 LO",
+      "resumo": "Aumenta gasto máximo de PM em +1",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "estrada",
+      "nome": "Estrada",
+      "custo": "10 LO",
+      "resumo": "+2 em Iniciativa",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "estalagem",
+      "nome": "Estalagem",
+      "custo": "8 LO",
+      "resumo": "Uma ação padrão adicional uma vez por aventura",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "fazenda",
+      "nome": "Fazenda",
+      "custo": "2 LO",
+      "resumo": "+1d6-2 LO por turno",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "celeiro",
+      "nome": "Celeiro",
+      "custo": "3 LO",
+      "resumo": "Elimina penalidade no ganho da fazenda",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "moinho",
+      "nome": "Moinho",
+      "custo": "5 LO",
+      "resumo": "Muda dado de ganho da fazenda para d8",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "feira",
+      "nome": "Feira",
+      "custo": "5 LO",
+      "resumo": "+1d4 LO por turno",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "mercado",
+      "nome": "Mercado",
+      "custo": "10 LO",
+      "resumo": "Muda ganho da feira para 1d8 LO",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "forja",
+      "nome": "Forja",
+      "custo": "6 LO",
+      "resumo": "+1 nas rolagens de dano de capangas",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "forte",
+      "nome": "Forte",
+      "custo": "10 LO",
+      "resumo": "Fortificação +2",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "armorial",
+      "nome": "Armorial",
+      "custo": "3 LO",
+      "resumo": "Diminui custo de Orgulho em -1 PM",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "castelo",
+      "nome": "Castelo",
+      "custo": "25 LO",
+      "resumo": "Muda fortificação do forte para +5",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "ordem_de_cavalaria",
+      "nome": "Ordem de cavalaria",
+      "custo": "20 LO",
+      "resumo": "Diminui custo de Baluarte em -1 PM",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "sala_do_trono",
+      "nome": "Sala do trono",
+      "custo": "5 LO",
+      "resumo": "+2 em Diplomacia",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "madeireira",
+      "nome": "Madeireira",
+      "custo": "15 LO",
+      "resumo": "+1d8 LO, -10% em eventos, apenas florestas",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "masmorra",
+      "nome": "Masmorra",
+      "custo": "20 LO",
+      "resumo": "+2 na CD de habilidades de classe (exceto magias)",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "mina",
+      "nome": "Mina",
+      "custo": "20 LO",
+      "resumo": "+1d12 LO, -20% em eventos, apenas montanhas e subterrâneos",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "obra_de_arte",
+      "nome": "Obra de arte",
+      "custo": "3 LO",
+      "resumo": "+1 em Vontade",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "oficina",
+      "nome": "Oficina",
+      "custo": "2 LO",
+      "resumo": "+2 em Ofício",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "sede_de_guilda",
+      "nome": "Sede de guilda",
+      "custo": "15 LO",
+      "resumo": "Adiciona uma melhoria a um item, uma vez por aventura",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "palacio",
+      "nome": "Palácio",
+      "custo": "100 LO",
+      "resumo": "Aumenta limite de parceiros em +1",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "palicada",
+      "nome": "Paliçada",
+      "custo": "4 LO",
+      "resumo": "Fortificação +2",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "muralha",
+      "nome": "Muralha",
+      "custo": "10 LO",
+      "resumo": "Muda fortificação da paliçada para +5",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "poco_de_piche",
+      "nome": "Poço de piche",
+      "custo": "6 LO",
+      "resumo": "Bônus em alquímicos, apenas pântanos",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "porto",
+      "nome": "Porto",
+      "custo": "10 LO",
+      "resumo": "Ganha 1d6 LO por turno",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "docas",
+      "nome": "Docas",
+      "custo": "4 LO",
+      "resumo": "Bônus de Audácia aumenta em +1 e pode ser usado em ataques",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "povoado_afastado",
+      "nome": "Povoado afastado",
+      "custo": "4 LO",
+      "resumo": "Permite uma construção de outro terreno",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "quarto_luxuoso",
+      "nome": "Quarto luxuoso",
+      "custo": "2 LO",
+      "resumo": "+5 pontos de vida",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "torre_de_vigia",
+      "nome": "Torre de vigia",
+      "custo": "2 LO",
+      "resumo": "+2 em Percepção",
+      "grupo": "nobreza"
+    },
+    {
+      "slug": "canil",
+      "nome": "Canil",
+      "custo": "4 LO",
+      "resumo": "Recruta cães de guerra",
+      "grupo": "guerra"
+    },
+    {
+      "slug": "estrebaria",
+      "nome": "Estrebaria",
+      "custo": "10 LO",
+      "resumo": "Recebe montaria",
+      "grupo": "guerra"
+    },
+    {
+      "slug": "pista_de_justa",
+      "nome": "Pista de justa",
+      "custo": "10 LO",
+      "resumo": "Recruta cavaleiros",
+      "grupo": "guerra"
+    },
+    {
+      "slug": "patio_de_treinamento",
+      "nome": "Pátio de treinamento",
+      "custo": "6 LO",
+      "resumo": "+1 em testes de ataque ou uma proficiência",
+      "grupo": "guerra"
+    },
+    {
+      "slug": "licas",
+      "nome": "Liças",
+      "custo": "2 LO",
+      "resumo": "Aumenta bônus de Fúria em +1",
+      "grupo": "guerra"
+    },
+    {
+      "slug": "salao_de_guerreiros",
+      "nome": "Salão de guerreiros",
+      "custo": "4 LO",
+      "resumo": "Diminui custo de Ataque Especial em -1 PM",
+      "grupo": "guerra"
+    },
+    {
+      "slug": "pista_de_arquearia",
+      "nome": "Pista de arquearia",
+      "custo": "2 LO",
+      "resumo": "Recruta arqueiros",
+      "grupo": "guerra"
+    },
+    {
+      "slug": "posto_de_pedagio",
+      "nome": "Posto de pedágio",
+      "custo": "2 LO",
+      "resumo": "Aumenta ganho de impostos altos; exige estradas",
+      "grupo": "guerra"
+    },
+    {
+      "slug": "sala_de_mapas",
+      "nome": "Sala de mapas",
+      "custo": "8 LO",
+      "resumo": "Ação de movimento adicional no primeiro turno de cada combate",
+      "grupo": "guerra"
+    },
+    {
+      "slug": "torre_de_guarnicao",
+      "nome": "Torre de guarnição",
+      "custo": "5 LO",
+      "resumo": "Recruta guardas",
+      "grupo": "guerra"
+    },
+    {
+      "slug": "bazar",
+      "nome": "Bazar",
+      "custo": "5 LO",
+      "resumo": "+10% ao negociar itens comuns",
+      "grupo": "enganacao"
+    },
+    {
+      "slug": "caravancara",
+      "nome": "Caravançará",
+      "custo": "10 LO",
+      "resumo": "Cria caravanas; exige estradas",
+      "grupo": "enganacao"
+    },
+    {
+      "slug": "emporio",
+      "nome": "Empório",
+      "custo": "10 LO",
+      "resumo": "+10% ao negociar um item especial, uma vez por aventura",
+      "grupo": "enganacao"
+    },
+    {
+      "slug": "esconderijo",
+      "nome": "Esconderijo",
+      "custo": "8 LO",
+      "resumo": "Recruta bandidos",
+      "grupo": "enganacao"
+    },
+    {
+      "slug": "taverna",
+      "nome": "Taverna",
+      "custo": "10 LO",
+      "resumo": "Interrogar como ação livre uma vez por aventura",
+      "grupo": "enganacao"
+    },
+    {
+      "slug": "antro_de_jogatina",
+      "nome": "Antro de jogatina",
+      "custo": "10 LO",
+      "resumo": "+2 em Enganação",
+      "grupo": "enganacao"
+    },
+    {
+      "slug": "arena_clandestina",
+      "nome": "Arena clandestina",
+      "custo": "15 LO",
+      "resumo": "Recebe Ataque Furtivo",
+      "grupo": "enganacao"
+    },
+    {
+      "slug": "casa_de_prazeres",
+      "nome": "Casa de prazeres",
+      "custo": "10 LO",
+      "resumo": "Recebe um favor uma vez por aventura",
+      "grupo": "enganacao"
+    },
+    {
+      "slug": "palco",
+      "nome": "Palco",
+      "custo": "4 LO",
+      "resumo": "+2 em Atuação",
+      "grupo": "enganacao"
+    },
+    {
+      "slug": "trupe_de_malabaristas",
+      "nome": "Trupe de malabaristas",
+      "custo": "4 LO",
+      "resumo": "+1 em Reflexos",
+      "grupo": "enganacao"
+    },
+    {
+      "slug": "abadia",
+      "nome": "Abadia",
+      "custo": "12 LO",
+      "resumo": "Aprende uma magia divina",
+      "grupo": "religiao"
+    },
+    {
+      "slug": "capela",
+      "nome": "Capela",
+      "custo": "5 LO",
+      "resumo": "+2 em Religião",
+      "grupo": "religiao"
+    },
+    {
+      "slug": "relicario",
+      "nome": "Relicário",
+      "custo": "8 LO",
+      "resumo": "+5 num teste de resistência uma vez por aventura",
+      "grupo": "religiao"
+    },
+    {
+      "slug": "mosteiro",
+      "nome": "Mosteiro",
+      "custo": "15 LO",
+      "resumo": "+3 PM, apenas conjuradores divinos",
+      "grupo": "religiao"
+    },
+    {
+      "slug": "santuario",
+      "nome": "Santuário",
+      "custo": "4 LO",
+      "resumo": "Fornece um poder de druida",
+      "grupo": "religiao"
+    },
+    {
+      "slug": "bosque_sagrado",
+      "nome": "Bosque sagrado",
+      "custo": "5 LO",
+      "resumo": "Companheiro animal não conta no limite de parceiros",
+      "grupo": "religiao"
+    },
+    {
+      "slug": "circulo_de_pedras",
+      "nome": "Círculo de pedras",
+      "custo": "10 LO",
+      "resumo": "Aumenta bônus de atributo de Forma selvagem em +2",
+      "grupo": "religiao"
+    },
+    {
+      "slug": "templo",
+      "nome": "Templo",
+      "custo": "15 LO",
+      "resumo": "Fornece um poder de clérigo",
+      "grupo": "religiao"
+    },
+    {
+      "slug": "altar",
+      "nome": "Altar",
+      "custo": "3 LO",
+      "resumo": "Canalizar energia aumenta para d8",
+      "grupo": "religiao"
+    },
+    {
+      "slug": "catedral",
+      "nome": "Catedral",
+      "custo": "20 LO",
+      "resumo": "Dobra os efeitos de uma Missa",
+      "grupo": "religiao"
+    },
+    {
+      "slug": "estante_de_pergaminhos",
+      "nome": "Estante de pergaminhos",
+      "custo": "12 LO",
+      "resumo": "Aprende uma magia arcana",
+      "grupo": "misticismo"
+    },
+    {
+      "slug": "poco_de_adivinhacao",
+      "nome": "Poço de adivinhação",
+      "custo": "10 LO",
+      "resumo": "Rola 2d20 num teste e usa o melhor uma vez por aventura",
+      "grupo": "misticismo"
+    },
+    {
+      "slug": "salao_dos_misterios",
+      "nome": "Salão dos mistérios",
+      "custo": "15 LO",
+      "resumo": "+2 em Misticismo",
+      "grupo": "misticismo"
+    },
+    {
+      "slug": "pedra_de_maldicoes",
+      "nome": "Pedra de maldições",
+      "custo": "6 LO",
+      "resumo": "Alvo sofre -5 na próxima resistência uma vez por aventura",
+      "grupo": "misticismo"
+    },
+    {
+      "slug": "sala_de_meditacao",
+      "nome": "Sala de meditação",
+      "custo": "5 LO",
+      "resumo": "+3 PM, apenas conjuradores arcanos",
+      "grupo": "misticismo"
+    },
+    {
+      "slug": "torre_de_estudos",
+      "nome": "Torre de estudos",
+      "custo": "10 LO",
+      "resumo": "Fornece um poder de arcanista",
+      "grupo": "misticismo"
+    },
+    {
+      "slug": "arena_arcana",
+      "nome": "Arena arcana",
+      "custo": "6 LO",
+      "resumo": "+1 ponto de dano por dado de Raio Arcano",
+      "grupo": "misticismo"
+    },
+    {
+      "slug": "camara_mistica",
+      "nome": "Câmara mística",
+      "custo": "15 LO",
+      "resumo": "Pode usar um poder de aprimoramento uma vez por aventura",
+      "grupo": "misticismo"
+    },
+    {
+      "slug": "circulo_de_poder",
+      "nome": "Círculo de poder",
+      "custo": "10 LO",
+      "resumo": "+1 na CD de magias arcanas",
+      "grupo": "misticismo"
+    },
+    {
+      "slug": "linhas_misticas",
+      "nome": "Linhas místicas",
+      "custo": "25 LO",
+      "resumo": "Recuperação de PM aumenta em +1/nível",
+      "grupo": "misticismo"
+    }
+  ]
+}

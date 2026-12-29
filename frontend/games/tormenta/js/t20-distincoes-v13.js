@@ -8,6 +8,19 @@
         return document.getElementById(id);
     }
 
+    function ehMestre() {
+        try {
+            const perfil = String(
+                (window.AuthService && AuthService.getPerfil && AuthService.getPerfil()) || ''
+            )
+                .trim()
+                .toLowerCase();
+            return perfil === 'mestre' || perfil === 'administrador';
+        } catch (_e) {
+            return false;
+        }
+    }
+
     function suplementoAtivo() {
         if (typeof window.t20GetSuplementoFichaAtivo === 'function') {
             return String(window.t20GetSuplementoFichaAtivo() || '')
@@ -114,8 +127,11 @@
             hint.textContent = 'Admissão narrativa: o mestre confirma na mesa.';
             return;
         }
-        hint.textContent =
-            'Pré-requisitos mecânicos são validados ao salvar; a admissão fica a cargo do mestre.';
+        hint.textContent = ehMestre()
+            ? 'Pré-requisitos mecânicos são validados ao salvar. Só o mestre marca a admissão.'
+            : 'Pré-requisitos mecânicos são validados ao salvar. A admissão só o mestre altera.';
+        const adm = q('t20DistincaoAdmissao');
+        if (adm) adm.disabled = !ehMestre();
     }
 
     function atualizarNomeAnterior() {
@@ -159,7 +175,10 @@
         pendenteSlug = d && d.slug ? String(d.slug) : '';
         const adm = q('t20DistincaoAdmissao');
         const nomeAnt = q('t20DistincaoNomeAnterior');
-        if (adm) adm.checked = !!(d && d.admissao_concluida);
+        if (adm) {
+            adm.checked = !!(d && d.admissao_concluida);
+            adm.disabled = !ehMestre();
+        }
         if (nomeAnt) nomeAnt.value = d && d.nome_anterior ? String(d.nome_anterior) : '';
         aplicarVisibilidade();
         atualizarNomeAnterior();
@@ -196,9 +215,13 @@
         document.addEventListener('DOMContentLoaded', () => {
             bindOnce();
             aplicarVisibilidade();
+            const adm = q('t20DistincaoAdmissao');
+            if (adm) adm.disabled = !ehMestre();
         });
     } else {
         bindOnce();
         aplicarVisibilidade();
+        const adm = q('t20DistincaoAdmissao');
+        if (adm) adm.disabled = !ehMestre();
     }
 })();

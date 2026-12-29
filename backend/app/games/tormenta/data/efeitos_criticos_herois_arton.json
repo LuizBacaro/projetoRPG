@@ -1,0 +1,226 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf Cap.4 p.298–299",
+    "nota": "Lookup mecânico de localização e severidade. Texto integral permanece no livro."
+  },
+  "localizacao_d10": [
+    {
+      "d10": 1,
+      "slug": "perna_direita",
+      "grupo": "perna",
+      "nome": "Perna direita"
+    },
+    {
+      "d10": 2,
+      "slug": "perna_esquerda",
+      "grupo": "perna",
+      "nome": "Perna esquerda"
+    },
+    {
+      "d10": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "slug": "tronco",
+      "grupo": "tronco",
+      "nome": "Tronco"
+    },
+    {
+      "d10": 8,
+      "slug": "braco_direito",
+      "grupo": "braco",
+      "nome": "Braço direito"
+    },
+    {
+      "d10": 9,
+      "slug": "braco_esquerdo",
+      "grupo": "braco",
+      "nome": "Braço esquerdo"
+    },
+    {
+      "d10": 10,
+      "slug": "cabeca",
+      "grupo": "cabeca",
+      "nome": "Cabeça"
+    }
+  ],
+  "modificador_multiplicador": {
+    "2": 0,
+    "3": 2,
+    "4": 3,
+    "5": 4
+  },
+  "faixas_severidade": [
+    {
+      "min": 1,
+      "max": 3,
+      "chave": "1_3"
+    },
+    {
+      "min": 4,
+      "max": 6,
+      "chave": "4_6"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "chave": "7_8"
+    },
+    {
+      "min": 9,
+      "max": 10,
+      "chave": "9_10"
+    },
+    {
+      "min": 11,
+      "max": 12,
+      "chave": "11_12"
+    },
+    {
+      "min": 13,
+      "max": 99,
+      "chave": "13"
+    }
+  ],
+  "efeitos": {
+    "corte": {
+      "perna": {
+        "1_3": "Sangrando",
+        "4_6": "Caído",
+        "7_8": "Lento",
+        "9_10": "Vagaroso (leve)",
+        "11_12": "Vagaroso (grave)",
+        "13": "Vagaroso (permanente); perna decepada"
+      },
+      "tronco": {
+        "1_3": "Sangrando",
+        "4_6": "Sangrando",
+        "7_8": "Vulnerável",
+        "9_10": "Fraco",
+        "11_12": "Debilitado",
+        "13": "Morto; bucho aberto"
+      },
+      "braco": {
+        "1_3": "Sangrando",
+        "4_6": "Derruba o que está segurando",
+        "7_8": "Vulnerável",
+        "9_10": "Maneta (leve)",
+        "11_12": "Maneta (grave)",
+        "13": "Maneta (permanente); braço decepado"
+      },
+      "cabeca": {
+        "1_3": "Sangrando",
+        "4_6": "Cego (1d4 rodadas)",
+        "7_8": "Atordoado por 1 rodada",
+        "9_10": "Caolho (leve)",
+        "11_12": "Caolho (grave)",
+        "13": "Morto; decapitado"
+      }
+    },
+    "impacto": {
+      "perna": {
+        "1_3": "Caído",
+        "4_6": "Perde a próxima ação de movimento",
+        "7_8": "Enredado",
+        "9_10": "Vagaroso (leve)",
+        "11_12": "Vagaroso (grave)",
+        "13": "Vagaroso (permanente); joelho estilhaçado"
+      },
+      "tronco": {
+        "1_3": "Vulnerável",
+        "4_6": "Indefeso por 1 rodada",
+        "7_8": "Fraco",
+        "9_10": "Enjoado",
+        "11_12": "Debilitado",
+        "13": "Morto; esterno afundado"
+      },
+      "braco": {
+        "1_3": "Derruba o que está segurando",
+        "4_6": "Perde a próxima ação de movimento",
+        "7_8": "Vulnerável",
+        "9_10": "Maneta (leve)",
+        "11_12": "Maneta (grave)",
+        "13": "Maneta (permanente); ombro ou cotovelo estilhaçado"
+      },
+      "cabeca": {
+        "1_3": "Vulnerável",
+        "4_6": "Alquebrado",
+        "7_8": "Atordoado por 1 rodada",
+        "9_10": "Par = Caolho/Cego (leve); ímpar = Surdo (leve)",
+        "11_12": "Par = Cego (permanente); ímpar = Surdo (permanente)",
+        "13": "Morto; crânio esmigalhado"
+      }
+    },
+    "perfuracao": {
+      "perna": {
+        "1_3": "Sangrando",
+        "4_6": "Sangrando",
+        "7_8": "Caído",
+        "9_10": "Vagaroso (leve)",
+        "11_12": "Vagaroso (grave)",
+        "13": "Vagaroso (permanente); músculos trespassados"
+      },
+      "tronco": {
+        "1_3": "Sangrando",
+        "4_6": "Vulnerável",
+        "7_8": "Fraco",
+        "9_10": "Sangrando",
+        "11_12": "Debilitado e indefeso por 1 rodada",
+        "13": "Morto; coração perfurado"
+      },
+      "braco": {
+        "1_3": "Sangrando",
+        "4_6": "Derruba o que está segurando",
+        "7_8": "Vulnerável",
+        "9_10": "Sangrando",
+        "11_12": "Maneta (grave)",
+        "13": "Maneta (permanente); tendões trespassados"
+      },
+      "cabeca": {
+        "1_3": "Sangrando",
+        "4_6": "Abalado por 1 rodada e sangrando",
+        "7_8": "Frustrado",
+        "9_10": "Cego (grave)",
+        "11_12": "Cego (permanente)",
+        "13": "Morto; tiro na cabeça"
+      }
+    },
+    "energia": {
+      "perna": {
+        "1_3": "Caído",
+        "4_6": "Vulnerável",
+        "7_8": "Desprevenido por 1 rodada",
+        "9_10": "Vagaroso (leve); pé queimado",
+        "11_12": "Vagaroso (grave); perna queimada",
+        "13": "Vagaroso (permanente); perna incinerada"
+      },
+      "tronco": {
+        "1_3": "Sobrecarregado por 1d6 rodadas",
+        "4_6": "Vulnerável",
+        "7_8": "Engolfado por energia",
+        "9_10": "Um item vestido aleatório é destruído",
+        "11_12": "Enjoado",
+        "13": "Morto; transformado em cinzas"
+      },
+      "braco": {
+        "1_3": "Derruba o que está segurando",
+        "4_6": "Vulnerabilidade ao tipo de dano por 1 rodada",
+        "7_8": "Não pode usar o braço por 1 rodada",
+        "9_10": "Maneta (leve); mão queimada",
+        "11_12": "Maneta (grave); braço queimado",
+        "13": "Maneta (permanente); braço incinerado"
+      },
+      "cabeca": {
+        "1_3": "Ofuscado",
+        "4_6": "Alquebrado",
+        "7_8": "Cego",
+        "9_10": "Pasmo por 1 rodada",
+        "11_12": "Confuso",
+        "13": "Morto; cabeça vaporizada"
+      }
+    }
+  }
+}

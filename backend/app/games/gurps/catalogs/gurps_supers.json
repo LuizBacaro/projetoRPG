@@ -1,48 +1,855 @@
 {
   "meta": {
-    "fonte": "GURPS 3E - Supers.pdf, Super-vantagens (custo mecânico apenas).",
-    "nota_legal": "Somente nome e custo; sem texto do livro.",
+    "fonte": "GURPS 3E - Supers.pdf: super-vantagens, ampliações, limitações e super-poderes (custo mecânico apenas).",
+    "nota_legal": "Somente nome, CN/custo e percentual; sem texto do livro.",
     "edicao_origem": "3e"
   },
   "vantagens": [
-    {"slug": "absorcao", "nome": "Absorção", "custo_texto": "variável"},
-    {"slug": "visao_360", "nome": "Visão de 360 Graus", "custo": 25},
-    {"slug": "anfibio", "nome": "Anfíbio", "custo": 10},
-    {"slug": "corpo_etereo", "nome": "Corpo Etéreo", "custo": 50},
-    {"slug": "corpo_flamejante", "nome": "Corpo Flamejante", "custo_texto": "5/nível"},
-    {"slug": "corpo_gelo", "nome": "Corpo de Gelo", "custo": 25},
-    {"slug": "corpo_metalico", "nome": "Corpo Metálico", "custo_texto": "9/nível"},
-    {"slug": "corpo_pedra", "nome": "Corpo de Pedra", "custo_texto": "8/nível"},
-    {"slug": "corpo_aquoso", "nome": "Corpo Aquoso", "custo": 40},
-    {"slug": "corpo_terrestre", "nome": "Corpo Terrestre", "custo": 40},
-    {"slug": "quicar", "nome": "Quicar", "custo_texto": "12/nível"},
-    {"slug": "aderencia", "nome": "Aderência", "custo": 25},
-    {"slug": "respiracao_desnecessaria", "nome": "Respiração Desnecessária", "custo": 20},
-    {"slug": "comida_desnecessaria", "nome": "Comida ou Bebida Desnecessárias", "custo": 10},
-    {"slug": "sono_desnecessario", "nome": "Sono Desnecessário", "custo": 20},
-    {"slug": "duplicacao", "nome": "Duplicação", "custo_texto": "75/cópia"},
-    {"slug": "flexibilidade", "nome": "Flexibilidade", "custo": 15},
-    {"slug": "voo", "nome": "Vôo", "custo": 40},
-    {"slug": "supervoo", "nome": "Supervôo", "custo_texto": "variável"},
-    {"slug": "hipervoo", "nome": "Hipervôo", "custo_texto": "50/75", "pre_requisitos": "Supervôo"},
-    {"slug": "coordenacao_plena", "nome": "Coordenação Plena", "custo_texto": "50/ataque"},
-    {"slug": "dificil_de_matar", "nome": "Difícil de Matar", "custo_texto": "5/nível"},
-    {"slug": "imortalidade", "nome": "Imortalidade", "custo": 140},
-    {"slug": "imunidade_veneno", "nome": "Imunidade a Veneno", "custo": 15},
-    {"slug": "densidade_ampliada", "nome": "Densidade Ampliada", "custo_texto": "5/150 kg"},
-    {"slug": "velocidade_ampliada", "nome": "Velocidade Ampliada", "custo_texto": "25/nível"},
-    {"slug": "crescimento", "nome": "Crescimento", "custo_texto": "10/nível"},
-    {"slug": "insubstancialidade", "nome": "Insubstancialidade", "custo": 80},
-    {"slug": "invisibilidade", "nome": "Invisibilidade", "custo_texto": "variável"},
-    {"slug": "invisibilidade_maquinas", "nome": "Invisibilidade às Máquinas", "custo": 20},
-    {"slug": "multiplas_formas", "nome": "Múltiplas Formas", "custo_texto": "5/forma"},
-    {"slug": "defesa_passiva", "nome": "Defesa Passiva", "custo_texto": "25/nível"},
-    {"slug": "regeneracao", "nome": "Regeneração", "custo": 40},
-    {"slug": "ressurreicao", "nome": "Ressurreição", "custo": 150},
-    {"slug": "ver_invisivel", "nome": "Ver o Invisível", "custo": 15},
-    {"slug": "infravisao", "nome": "Infravisão", "custo": 15},
-    {"slug": "visao_penetrante", "nome": "Visão Penetrante", "custo_texto": "10/nível"},
-    {"slug": "equilibrio_perfeito", "nome": "Equilíbrio Perfeito", "custo": 15},
-    {"slug": "recuperacao_fisica", "nome": "Recuperação Física", "custo_texto": "10/25/50/100"}
+    {
+      "slug": "absorcao",
+      "nome": "Absorção",
+      "custo_texto": "variável"
+    },
+    {
+      "slug": "visao_360",
+      "nome": "Visão de 360 Graus",
+      "custo": 25
+    },
+    {
+      "slug": "anfibio",
+      "nome": "Anfíbio",
+      "custo": 10
+    },
+    {
+      "slug": "corpo_etereo",
+      "nome": "Corpo Etéreo",
+      "custo": 50
+    },
+    {
+      "slug": "corpo_flamejante",
+      "nome": "Corpo Flamejante",
+      "custo_texto": "5/nível"
+    },
+    {
+      "slug": "corpo_gelo",
+      "nome": "Corpo de Gelo",
+      "custo": 25
+    },
+    {
+      "slug": "corpo_metalico",
+      "nome": "Corpo Metálico",
+      "custo_texto": "9/nível"
+    },
+    {
+      "slug": "corpo_pedra",
+      "nome": "Corpo de Pedra",
+      "custo_texto": "8/nível"
+    },
+    {
+      "slug": "corpo_aquoso",
+      "nome": "Corpo Aquoso",
+      "custo": 40
+    },
+    {
+      "slug": "corpo_terrestre",
+      "nome": "Corpo Terrestre",
+      "custo": 40
+    },
+    {
+      "slug": "quicar",
+      "nome": "Quicar",
+      "custo_texto": "12/nível"
+    },
+    {
+      "slug": "aderencia",
+      "nome": "Aderência",
+      "custo": 25
+    },
+    {
+      "slug": "respiracao_desnecessaria",
+      "nome": "Respiração Desnecessária",
+      "custo": 20
+    },
+    {
+      "slug": "comida_desnecessaria",
+      "nome": "Comida ou Bebida Desnecessárias",
+      "custo": 10
+    },
+    {
+      "slug": "sono_desnecessario",
+      "nome": "Sono Desnecessário",
+      "custo": 20
+    },
+    {
+      "slug": "duplicacao",
+      "nome": "Duplicação",
+      "custo_texto": "75/cópia"
+    },
+    {
+      "slug": "flexibilidade",
+      "nome": "Flexibilidade",
+      "custo": 15
+    },
+    {
+      "slug": "voo",
+      "nome": "Vôo",
+      "custo": 40
+    },
+    {
+      "slug": "supervoo",
+      "nome": "Supervôo",
+      "custo_texto": "variável"
+    },
+    {
+      "slug": "hipervoo",
+      "nome": "Hipervôo",
+      "custo_texto": "50/75",
+      "pre_requisitos": "Supervôo"
+    },
+    {
+      "slug": "coordenacao_plena",
+      "nome": "Coordenação Plena",
+      "custo_texto": "50/ataque"
+    },
+    {
+      "slug": "dificil_de_matar",
+      "nome": "Difícil de Matar",
+      "custo_texto": "5/nível"
+    },
+    {
+      "slug": "imortalidade",
+      "nome": "Imortalidade",
+      "custo": 140
+    },
+    {
+      "slug": "imunidade_veneno",
+      "nome": "Imunidade a Veneno",
+      "custo": 15
+    },
+    {
+      "slug": "densidade_ampliada",
+      "nome": "Densidade Ampliada",
+      "custo_texto": "5/150 kg"
+    },
+    {
+      "slug": "velocidade_ampliada",
+      "nome": "Velocidade Ampliada",
+      "custo_texto": "25/nível"
+    },
+    {
+      "slug": "crescimento",
+      "nome": "Crescimento",
+      "custo_texto": "10/nível"
+    },
+    {
+      "slug": "insubstancialidade",
+      "nome": "Insubstancialidade",
+      "custo": 80
+    },
+    {
+      "slug": "invisibilidade",
+      "nome": "Invisibilidade",
+      "custo_texto": "variável"
+    },
+    {
+      "slug": "invisibilidade_maquinas",
+      "nome": "Invisibilidade às Máquinas",
+      "custo": 20
+    },
+    {
+      "slug": "multiplas_formas",
+      "nome": "Múltiplas Formas",
+      "custo_texto": "5/forma"
+    },
+    {
+      "slug": "defesa_passiva",
+      "nome": "Defesa Passiva",
+      "custo_texto": "25/nível"
+    },
+    {
+      "slug": "regeneracao",
+      "nome": "Regeneração",
+      "custo": 40
+    },
+    {
+      "slug": "ressurreicao",
+      "nome": "Ressurreição",
+      "custo": 150
+    },
+    {
+      "slug": "ver_invisivel",
+      "nome": "Ver o Invisível",
+      "custo": 15
+    },
+    {
+      "slug": "infravisao",
+      "nome": "Infravisão",
+      "custo": 15
+    },
+    {
+      "slug": "visao_penetrante",
+      "nome": "Visão Penetrante",
+      "custo_texto": "10/nível"
+    },
+    {
+      "slug": "equilibrio_perfeito",
+      "nome": "Equilíbrio Perfeito",
+      "custo": 15
+    },
+    {
+      "slug": "recuperacao_fisica",
+      "nome": "Recuperação Física",
+      "custo_texto": "10/25/50/100"
+    }
+  ],
+  "amplificacoes": [
+    {
+      "slug": "precisao",
+      "nome": "Precisão",
+      "percentual": 10
+    },
+    {
+      "slug": "afeta_insubstanciais",
+      "nome": "Afeta Insubstanciais",
+      "percentual": 20
+    },
+    {
+      "slug": "afeta_os_outros",
+      "nome": "Afeta os Outros",
+      "percentual": 40
+    },
+    {
+      "slug": "afeta_substancial",
+      "nome": "Afeta Substancial",
+      "percentual": 40
+    },
+    {
+      "slug": "afeta_area",
+      "nome": "Afeta Área",
+      "percentual": 50
+    },
+    {
+      "slug": "perfurante_de_armadura",
+      "nome": "Perfurante de Armadura",
+      "percentual": 50
+    },
+    {
+      "slug": "dano_continuo",
+      "nome": "Dano Contínuo",
+      "percentual_texto": "+50%/+100%"
+    },
+    {
+      "slug": "raio_continuo",
+      "nome": "Raio Contínuo",
+      "percentual": 50
+    },
+    {
+      "slug": "corte",
+      "nome": "Corte",
+      "percentual": 30
+    },
+    {
+      "slug": "retardo",
+      "nome": "Retardo",
+      "percentual_texto": "+20%/+40%"
+    },
+    {
+      "slug": "teleguiado",
+      "nome": "Teleguiado",
+      "percentual": 50
+    },
+    {
+      "slug": "nunca_atinge_quem_usa",
+      "nome": "Nunca Atinge Quem Usa",
+      "percentual": 20
+    },
+    {
+      "slug": "efeito_explosivo",
+      "nome": "Efeito Explosivo",
+      "percentual": 40
+    },
+    {
+      "slug": "prazo_dilatado",
+      "nome": "Prazo Dilatado",
+      "percentual": 30
+    },
+    {
+      "slug": "leque",
+      "nome": "Leque",
+      "percentual_texto": "variável"
+    },
+    {
+      "slug": "interligacao",
+      "nome": "Interligação",
+      "percentual_texto": "+10%/+20%"
+    },
+    {
+      "slug": "area_movel",
+      "nome": "Área Móvel",
+      "percentual": 40
+    },
+    {
+      "slug": "fogo_continuo",
+      "nome": "Fogo Contínuo",
+      "percentual": 40
+    },
+    {
+      "slug": "sem_efeito_visivel",
+      "nome": "Sem Nenhum Efeito Visível",
+      "percentual": 20
+    },
+    {
+      "slug": "custo_fadiga_reduzido",
+      "nome": "Custo em Pontos de Fadiga Reduzido",
+      "percentual": 20
+    },
+    {
+      "slug": "efeito_seletivo",
+      "nome": "Efeito Seletivo",
+      "percentual": 50
+    },
+    {
+      "slug": "ricochete",
+      "nome": "Ricochete",
+      "percentual": 20
+    },
+    {
+      "slug": "atordoamento",
+      "nome": "Atordoamento",
+      "percentual": 10
+    },
+    {
+      "slug": "barreira",
+      "nome": "Barreira",
+      "percentual": 30
+    },
+    {
+      "slug": "perfuracao",
+      "nome": "Perfuração",
+      "percentual": 50
+    },
+    {
+      "slug": "area_expandida",
+      "nome": "Área Expandida",
+      "percentual": 20
+    },
+    {
+      "slug": "projecao_intensificada",
+      "nome": "Projeção Intensificada",
+      "percentual": 20
+    },
+    {
+      "slug": "instantaneo",
+      "nome": "Instantâneo",
+      "percentual": 20
+    }
+  ],
+  "limitacoes": [
+    {
+      "slug": "acesso_variavel",
+      "nome": "Acesso",
+      "percentual_texto": "variável"
+    },
+    {
+      "slug": "apenas_emergencias",
+      "nome": "Apenas em Emergências",
+      "percentual": -30
+    },
+    {
+      "slug": "sem_projecao",
+      "nome": "Sem Projeção",
+      "percentual": -10
+    },
+    {
+      "slug": "somente_em_contato",
+      "nome": "Somente em Contato",
+      "percentual": -20
+    },
+    {
+      "slug": "precisa_recarregar",
+      "nome": "Precisa Recarregar",
+      "percentual_texto": "variável"
+    },
+    {
+      "slug": "incontrolavel",
+      "nome": "Incontrolável",
+      "percentual": -30
+    },
+    {
+      "slug": "gasto_extra_de_tempo",
+      "nome": "Gasto Extra de Tempo",
+      "percentual": -10
+    },
+    {
+      "slug": "inconstante",
+      "nome": "Inconstante",
+      "percentual_texto": "variável"
+    },
+    {
+      "slug": "exclusividade",
+      "nome": "Exclusividade",
+      "percentual": -10
+    },
+    {
+      "slug": "uso_limitado",
+      "nome": "Uso Limitado",
+      "percentual_texto": "−10% a −40%"
+    },
+    {
+      "slug": "sempre_em_funcionamento",
+      "nome": "Sempre em Funcionamento",
+      "percentual_texto": "variável"
+    },
+    {
+      "slug": "efeito_incomodo",
+      "nome": "Efeito Incômodo",
+      "percentual_texto": "variável"
+    }
+  ],
+  "poderes": [
+    {
+      "slug": "analisar",
+      "nome": "Analisar",
+      "tipo": "Longa Distância/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "absorve_atributo",
+      "nome": "Absorve Atributo",
+      "tipo": "Longa Distância/Mental",
+      "cn": 5
+    },
+    {
+      "slug": "animar",
+      "nome": "Animar",
+      "tipo": "Longa Distância/Mental",
+      "cn": 4
+    },
+    {
+      "slug": "animar_plantas",
+      "nome": "Animar Plantas",
+      "tipo": "Área/Mental",
+      "cn": 3
+    },
+    {
+      "slug": "animar_sombras",
+      "nome": "Animar Sombras",
+      "tipo": "Longa Distância/Mental",
+      "cn": 5
+    },
+    {
+      "slug": "transformar",
+      "nome": "Transformar",
+      "tipo": "Longa Distância/Mental",
+      "cn": 5
+    },
+    {
+      "slug": "antigravidade",
+      "nome": "Antigravidade",
+      "tipo": "Longa Distância/Mental",
+      "cn": 3
+    },
+    {
+      "slug": "cegar",
+      "nome": "Cegar",
+      "tipo": "Longa Distância/Físico",
+      "cn": 5
+    },
+    {
+      "slug": "solda",
+      "nome": "Solda",
+      "tipo": "Longa Distância/Físico",
+      "cn": 5
+    },
+    {
+      "slug": "lancadeira",
+      "nome": "Lançadeira",
+      "tipo": "Especial/Físico",
+      "cn": 8
+    },
+    {
+      "slug": "granizo",
+      "nome": "Granizo",
+      "tipo": "Área/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "paralisar",
+      "nome": "Paralisar",
+      "tipo": "Longa Distância/Físico",
+      "cn": 6
+    },
+    {
+      "slug": "controle_de_peixes",
+      "nome": "Controle de Peixes",
+      "tipo": "Longa Distância/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "cor",
+      "nome": "Cor",
+      "tipo": "Longa Distância/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "controle_de_liquidos",
+      "nome": "Controle de Líquidos",
+      "tipo": "Área/Mental",
+      "cn": 2
+    },
+    {
+      "slug": "confusao",
+      "nome": "Confusão",
+      "tipo": "Longa Distância/Mental",
+      "cn": 4
+    },
+    {
+      "slug": "controle_de_plantas",
+      "nome": "Controle de Plantas",
+      "tipo": "Longa Distância/Mental",
+      "cn": 2
+    },
+    {
+      "slug": "controle_de_animais",
+      "nome": "Controle de Animais",
+      "tipo": "Longa Distância/Mental",
+      "cn": 3
+    },
+    {
+      "slug": "controle_de_temperatura",
+      "nome": "Controle de Temperatura",
+      "tipo": "Área/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "controle_do_clima",
+      "nome": "Controle do Clima",
+      "tipo": "Área/Mental",
+      "cn": 5
+    },
+    {
+      "slug": "controle_do_fogo",
+      "nome": "Controle do Fogo",
+      "tipo": "Área/Mental",
+      "cn": 3
+    },
+    {
+      "slug": "criar_trevas",
+      "nome": "Criar Trevas",
+      "tipo": "Área/Físico",
+      "cn": 3
+    },
+    {
+      "slug": "criar_gas",
+      "nome": "Criar Gás",
+      "tipo": "Área/Físico",
+      "cn": 3
+    },
+    {
+      "slug": "controle_do_vento",
+      "nome": "Controle do Vento",
+      "tipo": "Área/Mental",
+      "cn": 2
+    },
+    {
+      "slug": "criar_liquido",
+      "nome": "Criar Líquido",
+      "tipo": "Longa Distância/Físico",
+      "cn": 1
+    },
+    {
+      "slug": "controle_de_dano",
+      "nome": "Controle de Dano",
+      "tipo": "Especial/Físico",
+      "cn": 3
+    },
+    {
+      "slug": "esfriar",
+      "nome": "Esfriar",
+      "tipo": "Área/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "criar_ar",
+      "nome": "Criar Ar",
+      "tipo": "Área/Físico",
+      "cn": 1
+    },
+    {
+      "slug": "escoar_pericia",
+      "nome": "Escoar Perícia",
+      "tipo": "Longa Distância/Mental",
+      "cn": 3
+    },
+    {
+      "slug": "desidratar",
+      "nome": "Desidratar",
+      "tipo": "Longa Distância/Físico",
+      "cn": 8
+    },
+    {
+      "slug": "suprimir",
+      "nome": "Suprimir",
+      "tipo": "Área/Mental",
+      "cn": 3
+    },
+    {
+      "slug": "destruir_liquido",
+      "nome": "Destruir Líquido",
+      "tipo": "Longa Distância/Físico",
+      "cn": 1
+    },
+    {
+      "slug": "desintegrar",
+      "nome": "Desintegrar",
+      "tipo": "Longa Distância/Físico",
+      "cn": 8
+    },
+    {
+      "slug": "ensurdecer",
+      "nome": "Ensurdecer",
+      "tipo": "Longa Distância/Físico",
+      "cn": 3
+    },
+    {
+      "slug": "diminuir_a_densidade",
+      "nome": "Diminuir a Densidade",
+      "tipo": "Longa Distância/Mental",
+      "cn": 6
+    },
+    {
+      "slug": "clarao",
+      "nome": "Clarão",
+      "tipo": "Área/Mental",
+      "cn": 4
+    },
+    {
+      "slug": "jato_de_gelo",
+      "nome": "Jato de Gelo",
+      "tipo": "Longa Distância/Físico",
+      "cn": 6
+    },
+    {
+      "slug": "lanca_de_gelo",
+      "nome": "Lança de Gelo",
+      "tipo": "Longa Distância/Físico",
+      "cn": 9
+    },
+    {
+      "slug": "bola_de_fogo",
+      "nome": "Bola de Fogo",
+      "tipo": "Longa Distância/Físico",
+      "cn": 6
+    },
+    {
+      "slug": "esfera_de_gelo",
+      "nome": "Esfera de Gelo",
+      "tipo": "Longa Distância/Físico",
+      "cn": 6
+    },
+    {
+      "slug": "jato_de_fogo",
+      "nome": "Jato de Fogo",
+      "tipo": "Longa Distância/Físico",
+      "cn": 6
+    },
+    {
+      "slug": "barreira_de_gelo",
+      "nome": "Barreira de Gelo",
+      "tipo": "Longa Distância/Físico",
+      "cn": 4
+    },
+    {
+      "slug": "recupera_vitalidade",
+      "nome": "Recupera Vitalidade",
+      "tipo": "Longa Distância/Mental",
+      "cn": 3
+    },
+    {
+      "slug": "superficie_gelada",
+      "nome": "Superfície Gelada",
+      "tipo": "Área/Físico",
+      "cn": 4
+    },
+    {
+      "slug": "laser",
+      "nome": "Laser",
+      "tipo": "Longa Distância/Físico",
+      "cn": 6
+    },
+    {
+      "slug": "iluminar",
+      "nome": "Iluminar",
+      "tipo": "Área/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "ilusao",
+      "nome": "Ilusão",
+      "tipo": "Longa Distância/Mental",
+      "cn_texto": "variável"
+    },
+    {
+      "slug": "densidade_aumentada",
+      "nome": "Densidade Aumentada",
+      "tipo": "Longa Distância/Mental",
+      "cn": 5
+    },
+    {
+      "slug": "gravidade_aumentada",
+      "nome": "Gravidade Aumentada",
+      "tipo": "Longa Distância/Mental",
+      "cn": 6
+    },
+    {
+      "slug": "raio",
+      "nome": "Raio",
+      "tipo": "Longa Distância/Físico",
+      "cn": 6
+    },
+    {
+      "slug": "imitar_super_habilidade",
+      "nome": "Imitar Super-habilidade",
+      "tipo": "Longa Distância/Mental",
+      "cn": 7
+    },
+    {
+      "slug": "magnetizar",
+      "nome": "Magnetizar",
+      "tipo": "Longa Distância/Mental",
+      "cn": 5
+    },
+    {
+      "slug": "controle_do_metabolismo",
+      "nome": "Controle do Metabolismo",
+      "tipo": "Especial/Físico",
+      "cn": 1
+    },
+    {
+      "slug": "arremedo",
+      "nome": "Arremedo",
+      "tipo": "Especial/Físico",
+      "cn": 2
+    },
+    {
+      "slug": "imitar_pericia",
+      "nome": "Imitar Perícia",
+      "tipo": "Longa Distância/Mental",
+      "cn": 2
+    },
+    {
+      "slug": "moldar_terra",
+      "nome": "Moldar Terra",
+      "tipo": "Área/Mental",
+      "cn": 4
+    },
+    {
+      "slug": "desenvolvimento_das_plantas",
+      "nome": "Desenvolvimento das Plantas",
+      "tipo": "Área/Mental",
+      "cn": 3
+    },
+    {
+      "slug": "morfose",
+      "nome": "Morfose",
+      "tipo": "Especial/Mental",
+      "cn": 40
+    },
+    {
+      "slug": "neutralizar_sons",
+      "nome": "Neutralizar Sons",
+      "tipo": "Área/Físico",
+      "cn": 2
+    },
+    {
+      "slug": "moldar_pedra",
+      "nome": "Moldar Pedra",
+      "tipo": "Longa Distância/Mental",
+      "cn": 4
+    },
+    {
+      "slug": "memoria_morfica",
+      "nome": "Memória Mórfica",
+      "tipo": "Especial/Mental",
+      "cn": 2
+    },
+    {
+      "slug": "neutralizar_fogo",
+      "nome": "Neutralizar Fogo",
+      "tipo": "Área/Físico",
+      "cn": 2
+    },
+    {
+      "slug": "anel_de_fogo",
+      "nome": "Anel de Fogo",
+      "tipo": "Área/Físico",
+      "cn": 3
+    },
+    {
+      "slug": "missil_de_pedra",
+      "nome": "Míssil de Pedra",
+      "tipo": "Longa Distância/Físico",
+      "cn": 6
+    },
+    {
+      "slug": "jato_de_areia",
+      "nome": "Jato de Areia",
+      "tipo": "Longa Distância/Físico",
+      "cn": 4
+    },
+    {
+      "slug": "sobretensao",
+      "nome": "Sobre-tensão",
+      "tipo": "Longa Distância/Mental",
+      "cn": 4
+    },
+    {
+      "slug": "percepcao_de_animais",
+      "nome": "Percepção de Animais",
+      "tipo": "Área/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "percepcao_de_peixes",
+      "nome": "Percepção de Peixes",
+      "tipo": "Área/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "percepcao_de_plantas",
+      "nome": "Percepção de Plantas",
+      "tipo": "Área/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "percepcao_de_superpoderes",
+      "nome": "Percepção de Superpoderes",
+      "tipo": "Área/Mental",
+      "cn": 3
+    },
+    {
+      "slug": "moldar_gelo",
+      "nome": "Moldar Gelo",
+      "tipo": "Área/Mental",
+      "cn": 1
+    },
+    {
+      "slug": "onda_de_choque",
+      "nome": "Onda de Choque",
+      "tipo": "Área/Físico",
+      "cn": 8
+    },
+    {
+      "slug": "feixe_sonoro",
+      "nome": "Feixe Sonoro",
+      "tipo": "Longa Distância/Físico",
+      "cn": 7
+    },
+    {
+      "slug": "fumaca",
+      "nome": "Fumaça",
+      "tipo": "Área/Físico",
+      "cn": 3
+    }
   ]
 }
