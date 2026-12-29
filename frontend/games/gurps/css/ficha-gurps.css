@@ -1902,14 +1902,72 @@ ol.ficha-passos {
 }
 
 .ficha-equip-modal-card {
-    width: min(32rem, 100%);
-    max-height: min(36rem, 90vh);
+    width: min(34rem, 100%);
+    max-height: min(40rem, 92vh);
     overflow: auto;
     background: #f6f3eb;
     border: 1px solid #c9c1a8;
     border-radius: 12px;
     padding: 0.85rem;
     box-shadow: 0 12px 32px rgba(30, 42, 24, 0.2);
+}
+
+.ficha-equip-modal-abas {
+    display: flex;
+    gap: 0.35rem;
+    margin: 0 0 0.65rem;
+}
+
+.ficha-equip-modal-aba {
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.32rem 0.7rem;
+    border: 1px solid #c9c1a8;
+    border-radius: 999px;
+    background: #fffef8;
+    color: #2f3e26;
+    cursor: pointer;
+}
+
+.ficha-equip-modal-aba.is-ativa {
+    background: #2f3e26;
+    border-color: #2f3e26;
+    color: #f6f3eb;
+}
+
+.ficha-equip-criar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 0.55rem;
+    margin: 0.45rem 0 0.7rem;
+}
+
+.ficha-equip-criar-grid label {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--ficha-text-label, #2f3e26);
+}
+
+.ficha-equip-criar-grid input,
+.ficha-equip-criar-grid select {
+    font: inherit;
+    width: 100%;
+    padding: 0.32rem 0.4rem;
+    border: 1px solid #c9c1a8;
+    border-radius: 8px;
+    background: #fffef8;
+}
+
+.ficha-equip-criar-span {
+    grid-column: 1 / -1;
+}
+
+.ficha-equip-criar [hidden],
+.ficha-equip-criar label[hidden] {
+    display: none !important;
 }
 
 .ficha-equip-modal-header {

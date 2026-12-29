@@ -1796,6 +1796,13 @@
             if (ev.target === el('#fg_equip_modal')) fecharModalEquipamento();
         });
         el('#fg_equip_modal_busca')?.addEventListener('input', renderizarCatalogoEquipamento);
+        el('#fg_equip_aba_catalogo')?.addEventListener('click', () => mostrarAbaEquipamento('catalogo'));
+        el('#fg_equip_aba_criar')?.addEventListener('click', () => mostrarAbaEquipamento('criar'));
+        el('#fg_criar_alcance_tipo')?.addEventListener('change', atualizarCamposCriarArma);
+        el('#fg_equip_form_criar')?.addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            salvarItemCustomizado();
+        });
         document.addEventListener('keydown', (ev) => {
             if (ev.key === 'Escape') fecharModalEquipamento();
         });
@@ -1857,6 +1864,12 @@
             nome: row.dataset.nome || '',
             rd: Number(row.dataset.rd || 0) || 0,
             peso_kg: Number(row.dataset.peso || 0) || 0,
+            custo: row.dataset.custo === '' ? null : Number(row.dataset.custo),
+            nt: row.dataset.nt || '',
+            local: row.dataset.local || '',
+            cl: row.dataset.cl || '',
+            observacoes: row.dataset.obs || '',
+            custom: row.dataset.custom === '1',
             em_uso: Boolean(row.querySelector('.fg-equip-uso')?.checked),
         })).filter((item) => item.slug || item.nome);
     }
@@ -1866,7 +1879,13 @@
             slug: row.dataset.slug || '',
             nome: row.dataset.nome || '',
             bd: Number(row.dataset.bd || 0) || 0,
+            rd: Number(row.dataset.rd || 0) || 0,
             peso_kg: Number(row.dataset.peso || 0) || 0,
+            custo: row.dataset.custo === '' ? null : Number(row.dataset.custo),
+            nt: row.dataset.nt || '',
+            cl: row.dataset.cl || '',
+            observacoes: row.dataset.obs || '',
+            custom: row.dataset.custom === '1',
             em_uso: Boolean(row.querySelector('.fg-equip-uso')?.checked),
         })).filter((item) => item.slug || item.nome);
     }
@@ -1881,11 +1900,17 @@
             tipo_dano: row.dataset.tipoDano || '',
             st_min: row.dataset.stMin === '' ? null : Number(row.dataset.stMin),
             peso_kg: Number(row.dataset.peso || 0) || 0,
+            custo: row.dataset.custo === '' ? null : Number(row.dataset.custo),
+            nt: row.dataset.nt || '',
+            aparar: row.dataset.aparar || '',
+            observacoes: row.dataset.obs || '',
+            custom: row.dataset.custom === '1',
             golp: String(row.querySelector('.fg-arma-golp')?.value || '').trim(),
             bal: String(row.querySelector('.fg-arma-bal')?.value || '').trim(),
             nh: String(row.querySelector('.fg-arma-nh')?.value || '').trim(),
             prec: String(row.querySelector('.fg-arma-prec')?.value || '').trim(),
             alcance: String(row.querySelector('.fg-arma-alcance')?.value || '').trim(),
+            alcance_txt: String(row.querySelector('.fg-arma-alcance')?.value || '').trim(),
             cdt: String(row.querySelector('.fg-arma-cdt')?.value || '').trim(),
             tiros: String(row.querySelector('.fg-arma-tiros')?.value || '').trim(),
             em_uso: Boolean(row.querySelector('.fg-equip-uso')?.checked),
@@ -1939,9 +1964,17 @@
         row.dataset.slug = cat.slug || dados.slug || '';
         row.dataset.nome = cat.nome || dados.nome || '';
         if (tipo === 'armaduras') row.dataset.rd = String(cat.rd ?? dados.rd ?? 0);
-        if (tipo === 'escudos') row.dataset.bd = String(cat.bd ?? dados.bd ?? 0);
+        if (tipo === 'escudos') {
+            row.dataset.bd = String(cat.bd ?? dados.bd ?? 0);
+            row.dataset.rd = String(cat.rd ?? dados.rd ?? 0);
+        }
         row.dataset.peso = String(cat.peso_kg ?? dados.peso_kg ?? 0);
         row.dataset.custo = String(cat.custo ?? dados.custo ?? '');
+        row.dataset.nt = String(cat.nt ?? dados.nt ?? '');
+        row.dataset.local = String(dados.local || cat.local || '');
+        row.dataset.cl = String(dados.cl || cat.cl || '');
+        row.dataset.obs = String(dados.observacoes || cat.observacoes || '');
+        row.dataset.custom = dados.custom || String(row.dataset.slug).startsWith('custom_') ? '1' : '';
         const emUso = dados.em_uso || !listaEquipDoWrap(sel).length;
         row.innerHTML =
             '<div class="ficha-equip-item-topo">' +
@@ -2008,8 +2041,13 @@
         row.dataset.alcanceTipo = cat.alcance || dados.alcance_tipo || '';
         row.dataset.pericia = cat.pericia || dados.pericia || '';
         row.dataset.tipoDano = cat.tipo_dano || dados.tipo_dano || '';
-        row.dataset.stMin = cat.st_min == null ? '' : String(cat.st_min);
+        row.dataset.stMin = cat.st_min == null && dados.st_min == null ? '' : String(cat.st_min ?? dados.st_min);
         row.dataset.peso = String(cat.peso_kg ?? dados.peso_kg ?? 0);
+        row.dataset.custo = String(cat.custo ?? dados.custo ?? '');
+        row.dataset.nt = String(cat.nt ?? dados.nt ?? '');
+        row.dataset.aparar = String(dados.aparar || cat.aparar || '');
+        row.dataset.obs = String(dados.observacoes || cat.observacoes || '');
+        row.dataset.custom = dados.custom || String(row.dataset.slug).startsWith('custom_') ? '1' : '';
         row.innerHTML =
             '<div class="ficha-equip-item-topo">' +
             `<div><span class="ficha-equip-item-nome">${escapeHtmlEquip(row.dataset.nome || 'Arma')}</span>` +
@@ -2184,7 +2222,14 @@
         return Math.max(0, base - redutorDefault);
     }
 
-    function bonusApararArma(slug) {
+    function bonusApararArma(arma) {
+        const slug = typeof arma === 'string' ? arma : (arma?.slug || '');
+        const bruto = typeof arma === 'object' ? String(arma?.aparar || '').trim() : '';
+        if (bruto) {
+            if (/^n/i.test(bruto)) return 0;
+            const n = Number(String(bruto).replace(/[^\d+-]/g, ''));
+            if (Number.isFinite(n)) return n;
+        }
         if (slug === 'cajado') return 2;
         if (slug === 'facao') return -1;
         return 0;
@@ -2200,7 +2245,7 @@
             let bonus = 0;
             if (arma && arma.alcance_tipo !== 'distancia') {
                 nh = Number(arma.nh) || nhPericiaOuDefault(arma.pericia, '#fg_dx_valor', 5);
-                bonus = bonusApararArma(arma.slug);
+                bonus = bonusApararArma(arma);
             } else {
                 const briga = nhDaPericia('Briga');
                 const carate = nhDaPericia('Caratê') || nhDaPericia('Carate');
@@ -2270,6 +2315,8 @@
         if (titulo) titulo.textContent = nomes[tipo] || 'Adicionar equipamento';
         if (busca) busca.value = '';
         modal.hidden = false;
+        limparFormCriarEquipamento();
+        mostrarAbaEquipamento('catalogo');
         renderizarCatalogoEquipamento();
         busca?.focus();
     }
@@ -2277,6 +2324,132 @@
     function fecharModalEquipamento() {
         const modal = el('#fg_equip_modal');
         if (modal) modal.hidden = true;
+    }
+
+    function mostrarAbaEquipamento(aba) {
+        const catalogo = aba !== 'criar';
+        el('#fg_equip_aba_catalogo')?.classList.toggle('is-ativa', catalogo);
+        el('#fg_equip_aba_criar')?.classList.toggle('is-ativa', !catalogo);
+        el('#fg_equip_aba_catalogo')?.setAttribute('aria-selected', catalogo ? 'true' : 'false');
+        el('#fg_equip_aba_criar')?.setAttribute('aria-selected', catalogo ? 'false' : 'true');
+        const painelCat = el('#fg_equip_painel_catalogo');
+        const form = el('#fg_equip_form_criar');
+        if (painelCat) painelCat.hidden = !catalogo;
+        if (form) form.hidden = catalogo;
+        if (!catalogo) {
+            atualizarCamposCriarEquipamento();
+            el('#fg_criar_nome')?.focus();
+        }
+    }
+
+    function atualizarCamposCriarEquipamento() {
+        const tipo = equipModalTipo;
+        document.querySelectorAll('#fg_equip_form_criar [data-mostra]').forEach((campo) => {
+            const lista = String(campo.getAttribute('data-mostra') || '').split(/\s+/);
+            campo.hidden = !lista.includes(tipo);
+        });
+        atualizarCamposCriarArma();
+        const hints = {
+            armaduras: 'Armadura: nome, local, RD, custo, peso, NT e CL.',
+            escudos: 'Escudo: nome, BD, RD, custo, peso, NT e CL.',
+            armas: 'Arma: nome, perícia, dano, ST, peso, custo e os campos de corpo a corpo ou distância.',
+        };
+        const hint = el('#fg_equip_criar_hint');
+        if (hint) hint.textContent = hints[tipo] || 'Preencha as estatísticas do item. Só o nome é obrigatório.';
+    }
+
+    function atualizarCamposCriarArma() {
+        if (equipModalTipo !== 'armas') return;
+        const distancia = String(el('#fg_criar_alcance_tipo')?.value || 'corpo') === 'distancia';
+        document.querySelectorAll('#fg_equip_form_criar [data-arma]').forEach((campo) => {
+            const modo = campo.getAttribute('data-arma');
+            campo.hidden = distancia ? modo !== 'distancia' : modo !== 'corpo';
+        });
+    }
+
+    function limparFormCriarEquipamento() {
+        const form = el('#fg_equip_form_criar');
+        form?.reset();
+        if (el('#fg_criar_rd')) el('#fg_criar_rd').value = '0';
+        if (el('#fg_criar_bd')) el('#fg_criar_bd').value = '1';
+        if (el('#fg_criar_peso')) el('#fg_criar_peso').value = '0';
+        if (el('#fg_criar_alcance_tipo')) el('#fg_criar_alcance_tipo').value = 'corpo';
+    }
+
+    function slugItemCustom(nome) {
+        const base = String(nome || 'item')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '_')
+            .replace(/^_|_$/g, '')
+            .slice(0, 40) || 'item';
+        return `custom_${base}_${Date.now().toString(36)}`;
+    }
+
+    function numeroOuNulo(sel) {
+        const raw = String(el(sel)?.value || '').trim();
+        if (!raw) return null;
+        const n = Number(raw);
+        return Number.isFinite(n) ? n : null;
+    }
+
+    function salvarItemCustomizado() {
+        const nome = String(el('#fg_criar_nome')?.value || '').trim();
+        if (!nome) {
+            Toast.error('Informe o nome do item');
+            el('#fg_criar_nome')?.focus();
+            return;
+        }
+        const comum = {
+            slug: slugItemCustom(nome),
+            nome,
+            peso_kg: Number(el('#fg_criar_peso')?.value || 0) || 0,
+            custo: numeroOuNulo('#fg_criar_custo'),
+            nt: String(el('#fg_criar_nt')?.value || '').trim(),
+            observacoes: String(el('#fg_criar_obs')?.value || '').trim(),
+            custom: true,
+            em_uso: false,
+        };
+        if (equipModalTipo === 'armaduras') {
+            addItemArmadura({
+                ...comum,
+                rd: Number(el('#fg_criar_rd')?.value || 0) || 0,
+                local: String(el('#fg_criar_local')?.value || '').trim(),
+                cl: String(el('#fg_criar_cl')?.value || '').trim(),
+            });
+        } else if (equipModalTipo === 'escudos') {
+            addItemEscudo({
+                ...comum,
+                bd: Number(el('#fg_criar_bd')?.value || 0) || 0,
+                rd: Number(el('#fg_criar_rd')?.value || 0) || 0,
+                cl: String(el('#fg_criar_cl')?.value || '').trim(),
+            });
+        } else {
+            const distancia = String(el('#fg_criar_alcance_tipo')?.value || 'corpo') === 'distancia';
+            const alcanceTxt = distancia
+                ? String(el('#fg_criar_alcance_dist')?.value || '').trim()
+                : String(el('#fg_criar_alcance_corpo')?.value || '').trim();
+            addItemArma({
+                ...comum,
+                alcance_tipo: distancia ? 'distancia' : 'corpo',
+                alcance: distancia ? 'distancia' : 'corpo',
+                alcance_txt: alcanceTxt,
+                pericia: String(el('#fg_criar_pericia')?.value || '').trim(),
+                dano: String(el('#fg_criar_dano')?.value || '').trim(),
+                tipo_dano: String(el('#fg_criar_tipo_dano')?.value || '').trim(),
+                st_min: numeroOuNulo('#fg_criar_st'),
+                aparar: distancia ? '' : String(el('#fg_criar_aparar')?.value || '').trim(),
+                prec: distancia ? String(el('#fg_criar_prec')?.value || '').trim() : '',
+                cdt: distancia ? String(el('#fg_criar_cdt')?.value || '').trim() : '',
+                tiros: distancia ? String(el('#fg_criar_tiros')?.value || '').trim() : '',
+            });
+        }
+        salvarLocal();
+        limparFormCriarEquipamento();
+        atualizarCamposCriarEquipamento();
+        Toast.success('Item criado e adicionado à ficha');
+        el('#fg_criar_nome')?.focus();
     }
 
     function renderizarCatalogoEquipamento() {
