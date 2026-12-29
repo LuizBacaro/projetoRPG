@@ -334,7 +334,7 @@ jobs:
       - name: Smoke catálogo GURPS (opcional)
         run: |
           if [ -z "${SMOKE_TOKEN_GURPS:-}" ]; then
-            echo "::notice::SMOKE_TOKEN_GURPS não definido — smoke GURPS omitido."
+            echo "::warning::SMOKE_TOKEN_GURPS não definido no environment production — smoke GURPS omitido."
             exit 0
           fi
           curl -fsS -H "Authorization: Bearer ${SMOKE_TOKEN_GURPS}" \

@@ -226,6 +226,10 @@
 
     function onStValorInput() {
         aplicarDerivadosGurpsLiteFicha();
+        const levantar = el('#fg_st_levantar');
+        if (levantar && !String(levantar.value || '').trim()) {
+            levantar.value = String(Math.trunc(num('#fg_st_valor', 10)));
+        }
     }
 
     function onHtValorInput() {
@@ -1115,7 +1119,18 @@
                 golp: str('#fg_arma_golp'),
                 bal: str('#fg_arma_bal'),
                 nh: str('#fg_arma_nh'),
+                prec: str('#fg_arma_prec'),
+                alcance: str('#fg_arma_alcance'),
+                cdt: str('#fg_arma_cdt'),
+                tiros: str('#fg_arma_tiros'),
             },
+            mt: str('#fg_mt'),
+            nt: str('#fg_nt'),
+            sequencia: str('#fg_sequencia'),
+            xp_gastar: str('#fg_xp_gastar'),
+            pf_turno: str('#fg_pf_turno'),
+            st_levantar: str('#fg_st_levantar'),
+            velocidade_alcance: str('#fg_vel_alcance'),
         };
     }
 
@@ -1173,7 +1188,19 @@
             setVal('#fg_arma_golp', o.arma.golp);
             setVal('#fg_arma_bal', o.arma.bal);
             setVal('#fg_arma_nh', o.arma.nh);
+            setVal('#fg_arma_prec', o.arma.prec);
+            setVal('#fg_arma_alcance', o.arma.alcance);
+            setVal('#fg_arma_cdt', o.arma.cdt);
+            setVal('#fg_arma_tiros', o.arma.tiros);
         }
+        setVal('#fg_mt', o.mt);
+        setVal('#fg_nt', o.nt);
+        setVal('#fg_sequencia', o.sequencia);
+        setVal('#fg_xp_gastar', o.xp_gastar);
+        setVal('#fg_pf_turno', o.pf_turno);
+        setVal('#fg_st_levantar', o.st_levantar);
+        setVal('#fg_vel_alcance', o.velocidade_alcance);
+        atualizarHintVelocidadeAlcance();
         if (o.enc) {
             Object.keys(o.enc).forEach((k) => {
                 const row = o.enc[k];
@@ -1594,8 +1621,12 @@
         AuthService.configurarHeaderUsuario();
         configurarVoltarFicha();
         await popularDatalistsLite();
+        preencherTabelaVelocidadeAlcance();
         await popularCatalogosExtras();
         await carregar();
+        if (!str('#fg_st_levantar')) {
+            setVal('#fg_st_levantar', String(Math.trunc(num('#fg_st_valor', 10))));
+        }
         aplicarAmbientacaoInicial();
         atualizarChipsFicha();
         el('#btnSalvarFicha')?.addEventListener('click', salvar);
@@ -1652,9 +1683,10 @@
             updatePortraitHint();
         });
 
-        document.querySelectorAll('.ficha-local-enc, .ficha-local-enc-d, .ficha-local-hit, .ficha-local-arma, #fg_aparencia_long, #fg_equipamento, #fg_escudo, #fg_criacao').forEach((elem) => {
+        document.querySelectorAll('.ficha-local-enc, .ficha-local-enc-d, .ficha-local-hit, .ficha-local-arma, #fg_aparencia_long, #fg_equipamento, #fg_escudo, #fg_criacao, #fg_mt, #fg_nt, #fg_sequencia, #fg_xp_gastar, #fg_pf_turno, #fg_st_levantar, #fg_vel_alcance').forEach((elem) => {
             elem.addEventListener('change', salvarLocal);
         });
+        el('#fg_vel_alcance')?.addEventListener('change', atualizarHintVelocidadeAlcance);
 
         document.addEventListener('focusin', (ev) => {
             const inp = ev.target;
@@ -1963,7 +1995,9 @@
 
     function aplicarArmaCatalogo() {
         const item = itemCatalogoEquip('armas', str('#fg_arma_slug'));
+        const blocoRanged = el('#fg_arma_ranged');
         if (!item) {
+            if (blocoRanged) blocoRanged.hidden = false;
             salvarLocal();
             return;
         }
@@ -1973,7 +2007,41 @@
         if (/^\d+d/.test(dano)) setVal('#fg_arma_golp', dano);
         const nh = nhDaPericia(item.pericia) || Number(el('#fg_dx_valor')?.value || 10);
         if (nh) setVal('#fg_arma_nh', String(nh));
+        const ranged = String(item.alcance || '') === 'distancia';
+        if (blocoRanged) blocoRanged.hidden = !ranged && item.prec == null;
+        if (item.prec != null) setVal('#fg_arma_prec', String(item.prec));
+        if (item.alcance_txt) setVal('#fg_arma_alcance', String(item.alcance_txt));
+        if (item.cdt != null) setVal('#fg_arma_cdt', String(item.cdt));
+        if (item.tiros != null) setVal('#fg_arma_tiros', String(item.tiros));
         salvarLocal();
+    }
+
+    const TABELA_VELOCIDADE_DISTANCIA = [
+        ['2 m', 0], ['3 m', -1], ['5 m', -2], ['7 m', -3], ['10 m', -4],
+        ['15 m', -5], ['20 m', -6], ['30 m', -7], ['50 m', -8], ['70 m', -9],
+        ['100 m', -10], ['150 m', -11], ['200 m', -12], ['300 m', -13],
+        ['500 m', -14], ['700 m', -15], ['1 km', -16],
+    ];
+
+    function preencherTabelaVelocidadeAlcance() {
+        const sel = el('#fg_vel_alcance');
+        if (!sel || sel.options.length > 1) return;
+        TABELA_VELOCIDADE_DISTANCIA.forEach(([medida, mod]) => {
+            const opt = document.createElement('option');
+            opt.value = medida;
+            opt.textContent = `${medida} (${mod})`;
+            sel.appendChild(opt);
+        });
+    }
+
+    function atualizarHintVelocidadeAlcance() {
+        const hint = el('#fg_vel_alcance_hint');
+        const medida = str('#fg_vel_alcance');
+        if (!hint) return;
+        const linha = TABELA_VELOCIDADE_DISTANCIA.find((x) => x[0] === medida);
+        hint.textContent = linha
+            ? `A ${linha[0]}, o ataque à distância recebe ${linha[1]}.`
+            : 'Modificador de ataque à distância conforme a tabela 4E.';
     }
 
     function aplicarTemplateFantasy() {

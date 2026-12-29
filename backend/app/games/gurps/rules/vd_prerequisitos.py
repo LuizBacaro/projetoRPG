@@ -50,14 +50,18 @@ def carregar_prerequisitos_vd() -> dict[str, Any]:
         return json.load(f)
 
 
-def _regra_por_nome(nome: str) -> dict[str, Any] | None:
-    regras = carregar_prerequisitos_vd().get("vantagens") or {}
+def _buscar_regra(nome: str, bloco: str) -> dict[str, Any] | None:
+    regras = carregar_prerequisitos_vd().get(bloco) or {}
     n = _norm(nome)
     for chave, regra in regras.items():
         k = _norm(chave)
         if n == k or n.startswith(k + " ") or n.startswith(k + "("):
             return regra if isinstance(regra, dict) else None
     return None
+
+
+def _regra_por_nome(nome: str) -> dict[str, Any] | None:
+    return _buscar_regra(nome, "vantagens") or _buscar_regra(nome, "desvantagens")
 
 
 def resumo_prerequisito_vd(nome: str) -> str | None:
@@ -78,12 +82,13 @@ def resumo_prerequisito_vd(nome: str) -> str | None:
 
 def anexar_prerequisitos_vd_ao_catalogo(catalogo: dict[str, Any]) -> None:
     """Acrescenta `pre_requisitos_resumo` nos itens de vantagem do catálogo da ficha."""
-    for item in catalogo.get("vantagens") or []:
-        if not isinstance(item, dict):
-            continue
-        resumo = resumo_prerequisito_vd(str(item.get("nome") or ""))
-        if resumo:
-            item["pre_requisitos_resumo"] = resumo
+    for chave in ("vantagens", "desvantagens"):
+        for item in catalogo.get(chave) or []:
+            if not isinstance(item, dict):
+                continue
+            resumo = resumo_prerequisito_vd(str(item.get("nome") or ""))
+            if resumo:
+                item["pre_requisitos_resumo"] = resumo
 
 
 def _checar_atributos(
@@ -96,6 +101,13 @@ def _checar_atributos(
         atual = int(attrs.get(chave, 0) or 0)
         if atual < int(minimo):
             erros.append(f"{nome} requer {rotulos.get(chave, chave.upper())} {minimo}+")
+    maximos = regra.get("atributos_maximos") or {}
+    for chave, maximo in maximos.items():
+        atual = int(attrs.get(chave, 0) or 0)
+        if atual > int(maximo):
+            erros.append(
+                f"{nome} exige {rotulos.get(chave, chave.upper())} {maximo} ou menos"
+            )
     return erros
 
 
@@ -192,4 +204,19 @@ def validar_pre_requisitos_vd(
                 _checar_exige_vantagens(nome, sub.get("exige_vantagens") or [], nomes_v)
             )
             erros.extend(_checar_um_de(nome, sub.get("um_de") or [], nomes_v, nomes_d))
+    for nome in nomes_d:
+        regra = _buscar_regra(nome, "desvantagens")
+        if not regra:
+            continue
+        erros.extend(_checar_atributos(nome, regra, attrs))
+        incompat_d = regra.get("incompativel_com_desvantagens") or []
+        if incompat_d and _tem_nome(nomes_d, incompat_d):
+            erros.append(
+                f"{nome} é incompatível com {', '.join(incompat_d)}; não compre as duas"
+            )
+        incompat_v = regra.get("incompativel_com_vantagens") or []
+        if incompat_v and _tem_nome(nomes_v, incompat_v):
+            erros.append(
+                f"{nome} é incompatível com {', '.join(incompat_v)}; não compre as duas"
+            )
     return erros

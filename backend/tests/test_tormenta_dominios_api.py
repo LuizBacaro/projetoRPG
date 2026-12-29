@@ -93,3 +93,54 @@ def test_criar_listar_e_registrar_turno(dominio_db):
     )
     assert turno.status_code == 200, turno.text
     assert turno.json()["turnos"][0]["acoes"] == "governar"
+
+
+def test_turno_governar_construir_e_recrutar(dominio_db):
+    SessionLocal, jog = dominio_db
+    client = _client(SessionLocal, jog)
+    criado = client.post(
+        "/api/v1/tormenta/dominios",
+        json={
+            "nome": "Vale das Águias",
+            "terreno": "planicie",
+            "corte": "inexistente",
+            "popularidade": "tolerado",
+            "nivel": 1,
+            "tesouro_lo": 20,
+            "construcoes": ["campo_de_treinamento"],
+        },
+    )
+    assert criado.status_code == 201, criado.text
+    dominio_id = criado.json()["id"]
+    turno = client.patch(
+        f"/api/v1/tormenta/dominios/{dominio_id}",
+        json={
+            "turno": {
+                "itens": [
+                    {
+                        "acao": "construir",
+                        "sucesso": True,
+                        "construcao": "fazenda",
+                    },
+                    {
+                        "acao": "recrutar_tropas",
+                        "sucesso": True,
+                        "unidade": "milicia",
+                        "quantidade": 1,
+                    },
+                ]
+            }
+        },
+    )
+    assert turno.status_code == 200, turno.text
+    body = turno.json()
+    assert "fazenda" in body["construcoes"]
+    assert body["tropas"]["milicia"] == 1
+    assert body["tesouro_lo"] == 17
+    governar = client.patch(
+        f"/api/v1/tormenta/dominios/{dominio_id}",
+        json={"turno": {"itens": [{"acao": "governar", "sucesso": True}]}},
+    )
+    assert governar.status_code == 200, governar.text
+    assert governar.json()["nivel"] == 2
+    assert governar.json()["tesouro_lo"] == 7

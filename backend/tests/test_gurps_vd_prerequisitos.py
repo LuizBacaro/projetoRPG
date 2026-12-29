@@ -191,9 +191,16 @@ def test_regeneracao_incompativel_com_sem_recuperacao():
 
 
 def test_catalogo_recebe_resumo_de_prerequisito():
-    catalogo = {"vantagens": [{"nome": "Recuperação Acelerada", "custo": 5}]}
+    catalogo = {
+        "vantagens": [{"nome": "Recuperação Acelerada", "custo": 5}],
+        "desvantagens": [{"nome": "Atrapalhado", "custo": -5}],
+    }
     anexar_prerequisitos_vd_ao_catalogo(catalogo)
     assert catalogo["vantagens"][0]["pre_requisitos_resumo"] == "HT 10+"
+    assert (
+        "Destreza Manual Elevada"
+        in catalogo["desvantagens"][0]["pre_requisitos_resumo"]
+    )
 
 
 def test_visao_hiperespectral_incompativel_com_infravisao():
@@ -233,6 +240,42 @@ def test_audicao_agucada_incompativel_com_duro_de_ouvido():
         ht_valor=10,
     )
     assert any("Duro de Ouvido" in e for e in erros)
+
+
+def test_atrapalhado_incompativel_com_destreza_manual():
+    erros = validar_pre_requisitos_vd(
+        vantagens=[{"nome": "Destreza Manual Elevada", "custo": 5}],
+        desvantagens=[{"nome": "Atrapalhado", "custo": -5}],
+        st_valor=10,
+        dx_valor=10,
+        iq_valor=10,
+        ht_valor=10,
+    )
+    assert any("Destreza Manual Elevada" in e for e in erros)
+
+
+def test_hemofilia_exige_ht_maximo_10():
+    erros = validar_pre_requisitos_vd(
+        vantagens=[],
+        desvantagens=[{"nome": "Hemofilia", "custo": -30}],
+        st_valor=10,
+        dx_valor=10,
+        iq_valor=10,
+        ht_valor=11,
+    )
+    assert any("HT 10" in e for e in erros)
+
+
+def test_cegueira_noturna_incompativel_com_visao_noturna():
+    erros = validar_pre_requisitos_vd(
+        vantagens=[{"nome": "Visão Noturna", "custo": 1}],
+        desvantagens=[{"nome": "Cegueira Noturna", "custo": -10}],
+        st_valor=10,
+        dx_valor=10,
+        iq_valor=10,
+        ht_valor=10,
+    )
+    assert any("Visão Noturna" in e for e in erros)
 
 
 def test_voz_melodiosa_incompativel_com_voz_irritante():

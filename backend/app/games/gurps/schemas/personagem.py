@@ -21,7 +21,22 @@ _GURPS_EXTRAS_OPENAPI_EXAMPLE: Dict[str, Any] = {
     "escudo": "+2",
     "enc": {"nenhuma": {"fp": "0", "d": "—"}, "leve": {"fp": "", "d": ""}},
     "hit": {"cranio": "4", "torso": "0 / 10"},
-    "arma": {"golp": "sw+1", "bal": "thr", "nh": "14"},
+    "arma": {
+        "golp": "sw+1",
+        "bal": "thr",
+        "nh": "14",
+        "prec": "3",
+        "cdt": "1",
+        "tiros": "1(2)",
+        "alcance": "x15/x20",
+    },
+    "mt": "0",
+    "nt": "3",
+    "sequencia": "1",
+    "xp_gastar": "0",
+    "pf_turno": "1",
+    "st_levantar": "10",
+    "velocidade_alcance": "10 m",
 }
 # Convenção de evolução (G4.4):
 # - `extras` guarda campos ainda não canonizados em coluna.
