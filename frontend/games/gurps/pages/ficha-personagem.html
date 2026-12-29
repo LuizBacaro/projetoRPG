@@ -8,8 +8,8 @@
     <link rel="stylesheet" href="/games/dnd35/css/layout.css" />
     <link rel="stylesheet" href="/games/dnd35/css/dashboard.css?v=22" />
     <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20260724m" />
-    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261229g30" />
-    <link rel="stylesheet" href="../css/ficha-gurps-parity.css?v=20261229g30" />
+    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261229g31" />
+    <link rel="stylesheet" href="../css/ficha-gurps-parity.css?v=20261229g31" />
 </head>
 <body class="ficha-gurps-body ficha-gurps-parity">
 
@@ -400,6 +400,34 @@
                         <textarea id="fg_equipamento" class="ficha-equip-area" hidden></textarea>
                     </div>
                 </section>
+
+                <section class="ficha-block ficha-card">
+                    <h2 class="ficha-block-title">Montaria / Familiar</h2>
+                    <div class="ficha-block-body">
+                        <p class="ficha-hint">Montaria e animal treinado entram como propriedade. Familiar é Aliado e usa o custo em pontos. PV começa igual à ST e PF igual à HT.</p>
+                        <div class="ficha-equip-secao">
+                            <div class="ficha-equip-secao-header">
+                                <h3>Criaturas</h3>
+                                <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_montaria_add">+ Adicionar</button>
+                            </div>
+                            <div id="fg_montarias_lista" class="ficha-equip-lista" data-empty="Nenhuma montaria ou familiar ainda."></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="ficha-block ficha-card">
+                    <h2 class="ficha-block-title">Condução</h2>
+                    <div class="ficha-block-body">
+                        <p class="ficha-hint">Veículos da mesa: ST/PV, Mnb/IE, HT, deslocamento, RD, ocupantes e a perícia de operação.</p>
+                        <div class="ficha-equip-secao">
+                            <div class="ficha-equip-secao-header">
+                                <h3>Veículos</h3>
+                                <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_veiculo_add">+ Adicionar</button>
+                            </div>
+                            <div id="fg_veiculos_lista" class="ficha-equip-lista" data-empty="Nenhum veículo ainda."></div>
+                        </div>
+                    </div>
+                </section>
             </aside>
         </main>
 
@@ -513,9 +541,10 @@
 </script>
 <script src="../js/services/GurpsCampanhaService.js?v=20260707solic"></script>
 <script src="../js/gurps-ficha-campanha-solicitacao.js?v=20260707solic"></script>
-<script src="../js/services/GurpsPersonagemService.js?v=20261229g20"></script>
+<script src="../js/services/GurpsPersonagemService.js?v=20261229g31"></script>
 <script src="../js/gurps-ficha-modulos.js?v=20261229g20"></script>
-<script src="../js/pages/ficha-gurps.js?v=20261229g30"></script>
+<script src="../js/pages/ficha-gurps-companheiros.js?v=20261229g31"></script>
+<script src="../js/pages/ficha-gurps.js?v=20261229g31"></script>
 <div id="fg_equip_modal" class="ficha-equip-modal" hidden>
     <div class="ficha-equip-modal-card" role="dialog" aria-modal="true" aria-labelledby="fg_equip_modal_titulo">
         <div class="ficha-equip-modal-header">
@@ -603,6 +632,130 @@
                 </label>
             </div>
             <button type="submit" class="ficha-btn ficha-btn--gold" id="fg_equip_criar_salvar">Salvar e adicionar</button>
+        </form>
+    </div>
+</div>
+
+<div id="fg_comp_modal" class="ficha-equip-modal" hidden>
+    <div class="ficha-equip-modal-card ficha-comp-modal-card" role="dialog" aria-modal="true" aria-labelledby="fg_comp_modal_titulo">
+        <div class="ficha-equip-modal-header">
+            <div>
+                <h2 id="fg_comp_modal_titulo">Adicionar</h2>
+                <p id="fg_comp_modal_lead">Busque no catálogo ou crie do zero.</p>
+            </div>
+            <button type="button" class="ficha-btn ficha-btn--icon ficha-btn--ghost" id="fg_comp_modal_fechar" aria-label="Fechar">✕</button>
+        </div>
+        <div class="ficha-equip-modal-abas" role="tablist">
+            <button type="button" class="ficha-equip-modal-aba is-ativa" id="fg_comp_aba_catalogo" role="tab" aria-selected="true">Catálogo</button>
+            <button type="button" class="ficha-equip-modal-aba" id="fg_comp_aba_criar" role="tab" aria-selected="false">Criar</button>
+        </div>
+        <div id="fg_comp_painel_catalogo">
+            <label class="ficha-equip-modal-busca" for="fg_comp_modal_busca">Buscar
+                <input id="fg_comp_modal_busca" type="search" placeholder="Nome..." autocomplete="off" />
+            </label>
+            <div id="fg_comp_modal_lista" class="ficha-equip-modal-lista"></div>
+        </div>
+        <form id="fg_comp_form_criar" class="ficha-equip-criar" hidden>
+            <p class="ficha-hint" id="fg_comp_criar_hint">Só o nome é obrigatório.</p>
+            <div class="ficha-equip-criar-grid" id="fg_comp_form_montaria">
+                <label class="ficha-equip-criar-span">Nome
+                    <input id="fg_mon_nome" type="text" maxlength="80" placeholder="Ex.: Corcel da mesa" />
+                </label>
+                <label>Tipo
+                    <select id="fg_mon_tipo">
+                        <option value="montaria">Montaria</option>
+                        <option value="familiar">Familiar</option>
+                        <option value="estimacao">Estimação</option>
+                        <option value="carga">Carga</option>
+                    </select>
+                </label>
+                <label>Espécie
+                    <input id="fg_mon_especie" type="text" maxlength="60" placeholder="Cavalo, gato..." />
+                </label>
+                <label>ST<input id="fg_mon_st" type="number" min="0" step="1" value="10" /></label>
+                <label>DX<input id="fg_mon_dx" type="number" min="0" step="1" value="10" /></label>
+                <label>IQ<input id="fg_mon_iq" type="number" min="0" step="1" value="4" /></label>
+                <label>HT<input id="fg_mon_ht" type="number" min="0" step="1" value="10" /></label>
+                <label>PV<input id="fg_mon_pv" type="number" min="0" step="1" /></label>
+                <label>PF<input id="fg_mon_pf" type="number" min="0" step="1" /></label>
+                <label>Vontade<input id="fg_mon_vontade" type="number" min="0" step="1" /></label>
+                <label>Percepção<input id="fg_mon_per" type="number" min="0" step="1" /></label>
+                <label>Velocidade<input id="fg_mon_vel" type="number" min="0" step="0.25" /></label>
+                <label>Esquiva<input id="fg_mon_esquiva" type="number" min="0" step="1" /></label>
+                <label>Deslocamento<input id="fg_mon_desl" type="number" min="0" step="1" /></label>
+                <label>MT<input id="fg_mon_mt" type="number" step="1" value="0" /></label>
+                <label>Peso kg<input id="fg_mon_peso" type="number" min="0" step="0.1" /></label>
+                <label>RD<input id="fg_mon_rd" type="number" min="0" step="1" value="0" /></label>
+                <label>GDP<input id="fg_mon_gdp" type="text" maxlength="16" placeholder="1d-2" /></label>
+                <label>BAL<input id="fg_mon_bal" type="text" maxlength="16" placeholder="1d" /></label>
+                <label>Custo $<input id="fg_mon_custo" type="number" min="0" step="1" /></label>
+                <label class="ficha-equip-criar-span">Perícias
+                    <input id="fg_mon_pericias" type="text" maxlength="120" placeholder="Briga 12; Montaria 11" />
+                </label>
+                <label class="ficha-equip-criar-span">Características
+                    <input id="fg_mon_carac" type="text" maxlength="200" placeholder="Animal Doméstico; Quadrúpede" />
+                </label>
+                <label data-familiar>Pontos da criatura<input id="fg_mon_pts" type="number" min="0" step="1" /></label>
+                <label data-familiar>Pontos iniciais do PJ<input id="fg_mon_pts_pj" type="number" min="1" step="1" placeholder="150" /></label>
+                <label data-familiar>% dos pontos<input id="fg_mon_pct" type="number" min="0" step="1" /></label>
+                <label data-familiar>Frequência
+                    <select id="fg_mon_freq">
+                        <option value="frequente">Com frequência ×1</option>
+                        <option value="bastante">Bastante frequência ×2</option>
+                        <option value="quase">Quase o tempo todo ×3</option>
+                        <option value="constantemente">Constantemente ×4</option>
+                        <option value="esporadico">Esporadicamente ×1/2</option>
+                    </select>
+                </label>
+                <label data-familiar>Modificador %<input id="fg_mon_mod" type="number" step="1" value="0" /></label>
+                <label data-familiar>Custo em pontos<input id="fg_mon_custo_pts" type="number" min="0" step="1" /></label>
+                <label class="ficha-equip-criar-span">Observações
+                    <input id="fg_mon_obs" type="text" maxlength="160" />
+                </label>
+            </div>
+            <div class="ficha-equip-criar-grid" id="fg_comp_form_veiculo" hidden>
+                <label class="ficha-equip-criar-span">Nome
+                    <input id="fg_vei_nome" type="text" maxlength="80" placeholder="Ex.: Jipe da mesa" />
+                </label>
+                <label>NT<input id="fg_vei_nt" type="text" maxlength="8" placeholder="6" /></label>
+                <label>Categoria
+                    <select id="fg_vei_cat">
+                        <option value="terrestre">Terrestre</option>
+                        <option value="aquatico">Aquático</option>
+                        <option value="aereo">Aéreo</option>
+                        <option value="espacial">Espacial</option>
+                    </select>
+                </label>
+                <label class="ficha-equip-criar-span">Perícia
+                    <input id="fg_vei_pericia" type="text" maxlength="60" placeholder="Condução/NT (Automóvel)" />
+                </label>
+                <label>ST/PV<input id="fg_vei_pv" type="number" min="0" step="1" /></label>
+                <label>Sem força motriz
+                    <select id="fg_vei_sem_motor">
+                        <option value="0">Não</option>
+                        <option value="1">Sim (†)</option>
+                    </select>
+                </label>
+                <label>Mnb<input id="fg_vei_mnb" type="number" step="1" value="0" /></label>
+                <label>IE<input id="fg_vei_ie" type="number" min="0" step="1" value="3" /></label>
+                <label>HT<input id="fg_vei_ht" type="text" maxlength="8" placeholder="10i" /></label>
+                <label>Aceleração<input id="fg_vei_acel" type="text" maxlength="12" placeholder="3" /></label>
+                <label>Vel. máxima<input id="fg_vei_vel" type="text" maxlength="16" placeholder="30" /></label>
+                <label>PcC t<input id="fg_vei_pcc" type="number" min="0" step="0.01" /></label>
+                <label>Carga t<input id="fg_vei_carga" type="number" min="0" step="0.01" /></label>
+                <label>MT<input id="fg_vei_mt" type="number" step="1" /></label>
+                <label>Ocupantes<input id="fg_vei_ocp" type="text" maxlength="16" placeholder="1+3" /></label>
+                <label>RD<input id="fg_vei_rd" type="text" maxlength="16" placeholder="4 ou 50/35" /></label>
+                <label>Distância<input id="fg_vei_dist" type="text" maxlength="16" placeholder="540 ou F" /></label>
+                <label>Custo $<input id="fg_vei_custo" type="number" min="0" step="1" /></label>
+                <label>Pontos de impacto<input id="fg_vei_pontos" type="text" maxlength="40" placeholder="J 4Rd" /></label>
+                <label>Calado<input id="fg_vei_calado" type="text" maxlength="12" /></label>
+                <label>Estol<input id="fg_vei_estol" type="text" maxlength="12" /></label>
+                <label class="ficha-equip-criar-span">Observações
+                    <input id="fg_vei_obs" type="text" maxlength="160" />
+                </label>
+            </div>
+            <button type="submit" class="ficha-btn ficha-btn--gold" id="fg_comp_criar_salvar">Salvar e adicionar</button>
         </form>
     </div>
 </div>

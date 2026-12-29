@@ -111,6 +111,8 @@ Nesta branch (`feature/gurps-ficha-aprimorada-ops`): ficha com os campos acima e
 
 O PR #150 já está em `feature/salva`. A ficha lista armaduras, escudos, armas e outros itens. O catálogo mostra peso, custo, perícia, ST e tipo de dano e permanece aberto ao adicionar. Cada lista também tem **Criar item**, com os campos das tabelas 4E (RD, BD, dano, perícia, ST, peso e custo). A carga Lite soma o peso (CB = ST²/10 kg). Aparar e Bloqueio saem do item em uso. Fichas antigas com um único item continuam abrindo.
 
+A ficha também tem as caixas **Montaria / Familiar** e **Condução**. Montaria usa as estatísticas abreviadas de animais (ST, DX, IQ, HT, PV, PF, deslocamento, RD, dano e custo). Familiar entra como Aliado, com percentual, frequência e custo em pontos. Condução usa as colunas das tabelas de veículos (ST/PV, Mnb/IE, HT, deslocamento, carga, RD, ocupantes e perícia). Cada caixa tem catálogo e criação do zero.
+
 ### Cruzamento com a “Ficha Aprimorada” (PDF no repo)
 
 Fonte: `livros/GURPS 4E - Ficha de Personagem (Aprimorada 1).pdf` (3 páginas). Sem copiar o layout do PDF.

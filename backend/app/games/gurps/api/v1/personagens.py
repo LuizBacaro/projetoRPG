@@ -16,7 +16,9 @@ from app.games.gurps.catalogs.equipamentos_lite import (
 from app.games.gurps.catalogs.fantasy_catalog import carregar_catalogo_fantasy
 from app.games.gurps.catalogs.lite_catalog import carregar_catalogo_lite_ficha
 from app.games.gurps.catalogs.magias_catalog import carregar_catalogo_magias
+from app.games.gurps.catalogs.montarias_catalog import carregar_catalogo_montarias
 from app.games.gurps.catalogs.supers_catalog import carregar_catalogo_supers
+from app.games.gurps.catalogs.veiculos_catalog import carregar_catalogo_veiculos
 from app.games.gurps.schemas.personagem import (
     GurpsBestiarioImportRequest,
     GurpsFantasyImportRequest,
@@ -111,6 +113,26 @@ def catalogo_equipamentos(
     """Armas, armaduras e escudos do GURPS Lite para a ficha e a arena."""
     _cache_catalogo(response)
     return carregar_catalogo_equipamentos_lite()
+
+
+@router.get("/catalogo/montarias")
+def catalogo_montarias(
+    response: Response,
+    _: Usuario = Depends(get_usuario_atual),
+):
+    """Montarias, animais de carga e familiares típicos para a ficha."""
+    _cache_catalogo(response)
+    return carregar_catalogo_montarias()
+
+
+@router.get("/catalogo/veiculos")
+def catalogo_veiculos(
+    response: Response,
+    _: Usuario = Depends(get_usuario_atual),
+):
+    """Veículos comuns das tabelas 4E para a caixa de Condução."""
+    _cache_catalogo(response)
+    return carregar_catalogo_veiculos()
 
 
 @router.get("/catalogo/fantasy")
