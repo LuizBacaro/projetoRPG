@@ -11,6 +11,7 @@
 
     /** Retrato pendente (ficha ainda sem id) ou pré-visualização após escolher arquivo. */
     let pendingPortrait = null;
+    let equipModalTipo = 'armas';
 
     function resolvePortraitUrl(url) {
         if (!url) return '';
@@ -297,6 +298,8 @@
         aplicarCustosXpBasicSet();
         sincronizarPontosAtributosResumo();
         atualizarResumoPontosListas();
+        atualizarCargaFicha();
+        atualizarDefesasEquipamento();
     }
 
     function tipoFromCatalogSkill(s) {
@@ -982,7 +985,9 @@
         row.querySelector('.fg-per-nh')?.addEventListener('input', () => {
             recalcularCustoLinhaPericia(row);
             atualizarResumoPontosListas();
+            atualizarDefesasEquipamento();
         });
+        nome.addEventListener('change', atualizarDefesasEquipamento);
     }
 
     function rewireAllCatalogRows() {
@@ -1068,9 +1073,16 @@
             const p = inp.getAttribute('data-part');
             if (p) hit[p] = inp.value;
         });
-        const armadura = itemCatalogoEquip('armaduras', str('#fg_armadura_slug'));
-        const escudoItem = itemCatalogoEquip('escudos', str('#fg_escudo_slug'));
-        const armaItem = itemCatalogoEquip('armas', str('#fg_arma_slug'));
+        const armaduras = coletarArmaduras();
+        const escudos = coletarEscudos();
+        const armas = coletarArmas();
+        const outros = coletarOutros();
+        const armadura = itemEmUso(armaduras);
+        const escudoItem = itemEmUso(escudos);
+        const armaLinha = itemEmUso(armas);
+        const armaItem = armaLinha
+            ? itemCatalogoEquip('armas', armaLinha.slug) || armaLinha
+            : null;
         const rdArmadura = armadura ? Number(armadura.rd || 0) : 0;
         const rdRaca = rdRacialAtual();
         const rdNatural = Number(window.__gurpsRdNatural || 0) || 0;
@@ -1080,8 +1092,9 @@
             aparencia_long: el('#fg_aparencia_long')?.value || '',
             status: str('#fg_status'),
             reputacao: str('#fg_reputacao'),
-            equipamento: el('#fg_equipamento')?.value || '',
-            escudo: escudoItem ? `+${escudoItem.bd}` : str('#fg_escudo'),
+            equipamento: textoEquipamentoLegado(outros),
+            outros_itens: outros,
+            escudo: escudoItem && escudoItem.bd != null ? `+${escudoItem.bd}` : str('#fg_escudo'),
             ambientacao: str('#fg_ambientacao') || 'generico',
             modulos: window.GurpsFichaModulos ? window.GurpsFichaModulos.listar() : [],
             raca: str('#fg_raca') || 'humano',
@@ -1099,6 +1112,9 @@
             ataques: Array.isArray(window.__gurpsBestiarioAtaques)
                 ? window.__gurpsBestiarioAtaques
                 : [],
+            armaduras,
+            escudos,
+            armas,
             armadura: armadura
                 ? { slug: armadura.slug, nome: armadura.nome, rd: armadura.rd }
                 : null,
@@ -1115,15 +1131,17 @@
             },
             enc,
             hit,
-            arma: {
-                golp: str('#fg_arma_golp'),
-                bal: str('#fg_arma_bal'),
-                nh: str('#fg_arma_nh'),
-                prec: str('#fg_arma_prec'),
-                alcance: str('#fg_arma_alcance'),
-                cdt: str('#fg_arma_cdt'),
-                tiros: str('#fg_arma_tiros'),
-            },
+            arma: armaLinha
+                ? {
+                    golp: armaLinha.golp || '',
+                    bal: armaLinha.bal || '',
+                    nh: armaLinha.nh || '',
+                    prec: armaLinha.prec || '',
+                    alcance: armaLinha.alcance || '',
+                    cdt: armaLinha.cdt || '',
+                    tiros: armaLinha.tiros || '',
+                }
+                : null,
             mt: str('#fg_mt'),
             nt: str('#fg_nt'),
             sequencia: str('#fg_sequencia'),
@@ -1173,9 +1191,8 @@
                   ? Number(o.rd || 0)
                   : 0;
         window.__gurpsRdNatural = Number.isFinite(rdNat) ? Math.max(0, rdNat) : 0;
-        if (o.armadura && o.armadura.slug) setVal('#fg_armadura_slug', o.armadura.slug);
-        if (o.escudo_item && o.escudo_item.slug) setVal('#fg_escudo_slug', o.escudo_item.slug);
-        if (o.arma_item && o.arma_item.slug) setVal('#fg_arma_slug', o.arma_item.slug);
+        preencherEquipamentos(o);
+        preencherOutros(o);
         if (Array.isArray(o.magias)) preencherMagias(o.magias);
         if (o.supers && typeof o.supers === 'object') {
             setVal('#fg_supers_origem', o.supers.origem || '');
@@ -1184,15 +1201,6 @@
         window.__gurpsFichaExtrasCarregados = o;
         atualizarHintRaca();
         atualizarRdTotal();
-        if (o.arma) {
-            setVal('#fg_arma_golp', o.arma.golp);
-            setVal('#fg_arma_bal', o.arma.bal);
-            setVal('#fg_arma_nh', o.arma.nh);
-            setVal('#fg_arma_prec', o.arma.prec);
-            setVal('#fg_arma_alcance', o.arma.alcance);
-            setVal('#fg_arma_cdt', o.arma.cdt);
-            setVal('#fg_arma_tiros', o.arma.tiros);
-        }
         setVal('#fg_mt', o.mt);
         setVal('#fg_nt', o.nt);
         setVal('#fg_sequencia', o.sequencia);
@@ -1245,6 +1253,9 @@
         if (t(ex.equipamento)) return false;
         if (t(ex.escudo)) return false;
         if (ex.arma && (t(ex.arma.golp) || t(ex.arma.bal) || t(ex.arma.nh))) return false;
+        if (Array.isArray(ex.armas) && ex.armas.length) return false;
+        if (Array.isArray(ex.armaduras) && ex.armaduras.length) return false;
+        if (Array.isArray(ex.escudos) && ex.escudos.length) return false;
         if (ex.enc && typeof ex.enc === 'object') {
             const encTem = Object.keys(ex.enc).some((k) => {
                 const row = ex.enc[k];
@@ -1418,6 +1429,7 @@
         tr.querySelector('button').addEventListener('click', () => {
             tr.remove();
             atualizarResumoPontosListas();
+            atualizarDefesasEquipamento();
         });
         tb.appendChild(tr);
         wireCatalogRowPer(tr);
@@ -1769,17 +1781,24 @@
             salvarLocal();
         });
         el('#fg_raca_aplicar')?.addEventListener('click', aplicarModsRaca);
-        el('#fg_armadura_slug')?.addEventListener('change', () => {
-            atualizarRdTotal();
-            salvarLocal();
-        });
         el('#fg_template')?.addEventListener('change', aplicarTemplateFantasy);
-        el('#fg_escudo_slug')?.addEventListener('change', () => {
-            const item = itemCatalogoEquip('escudos', str('#fg_escudo_slug'));
-            if (item) setVal('#fg_escudo', `+${item.bd}`);
+        el('#fg_armadura_add')?.addEventListener('click', () => abrirModalEquipamento('armaduras'));
+        el('#fg_escudo_add')?.addEventListener('click', () => abrirModalEquipamento('escudos'));
+        el('#fg_arma_add')?.addEventListener('click', () => abrirModalEquipamento('armas'));
+        el('#fg_outro_add')?.addEventListener('click', () => {
+            addItemOutro({ nome: '', qtd: 1, peso_kg: 0 });
+            el('#fg_outros_lista .fg-outro-nome')?.focus();
             salvarLocal();
+            atualizarCargaFicha();
         });
-        el('#fg_arma_slug')?.addEventListener('change', aplicarArmaCatalogo);
+        el('#fg_equip_modal_fechar')?.addEventListener('click', fecharModalEquipamento);
+        el('#fg_equip_modal')?.addEventListener('click', (ev) => {
+            if (ev.target === el('#fg_equip_modal')) fecharModalEquipamento();
+        });
+        el('#fg_equip_modal_busca')?.addEventListener('input', renderizarCatalogoEquipamento);
+        document.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Escape') fecharModalEquipamento();
+        });
         el('#fg_mag_add')?.addEventListener('click', () => addRowMagia());
         el('#fg_supers_add')?.addEventListener('click', () => addRowSupers({ tipo: 'vantagem' }));
         el('#fg_supers_poder_add')?.addEventListener('click', () => addRowSupers({ tipo: 'poder', nivel: 1 }));
@@ -1790,6 +1809,503 @@
         const cat = window.__gurpsEquipCatalogo;
         if (!cat || !slug) return null;
         return (cat[chave] || []).find((x) => x.slug === slug) || null;
+    }
+
+    function armaTemConteudo(arma) {
+        if (!arma || typeof arma !== 'object') return false;
+        const texto = (v) => String(v == null ? '' : v).trim();
+        return Boolean(
+            texto(arma.slug) ||
+            texto(arma.nome) ||
+            texto(arma.golp) ||
+            texto(arma.bal) ||
+            texto(arma.nh) ||
+            texto(arma.prec)
+        );
+    }
+
+    function itemEmUso(lista) {
+        const itens = Array.isArray(lista) ? lista : [];
+        return itens.find((item) => item && item.em_uso) || itens[0] || null;
+    }
+
+    function listaEquipDoWrap(sel) {
+        return Array.from(document.querySelectorAll(`${sel} .ficha-equip-item`));
+    }
+
+    function garantirUsoUnico(sel) {
+        const rows = listaEquipDoWrap(sel);
+        if (!rows.length) return;
+        const marcados = rows.filter((row) => row.querySelector('.fg-equip-uso')?.checked);
+        if (!marcados.length) {
+            const radio = rows[0].querySelector('.fg-equip-uso');
+            if (radio) radio.checked = true;
+        } else {
+            marcados.slice(1).forEach((row) => {
+                const radio = row.querySelector('.fg-equip-uso');
+                if (radio) radio.checked = false;
+            });
+        }
+        rows.forEach((row) => {
+            row.classList.toggle('is-uso', Boolean(row.querySelector('.fg-equip-uso')?.checked));
+        });
+    }
+
+    function coletarArmaduras() {
+        return listaEquipDoWrap('#fg_armaduras_lista').map((row) => ({
+            slug: row.dataset.slug || '',
+            nome: row.dataset.nome || '',
+            rd: Number(row.dataset.rd || 0) || 0,
+            peso_kg: Number(row.dataset.peso || 0) || 0,
+            em_uso: Boolean(row.querySelector('.fg-equip-uso')?.checked),
+        })).filter((item) => item.slug || item.nome);
+    }
+
+    function coletarEscudos() {
+        return listaEquipDoWrap('#fg_escudos_lista').map((row) => ({
+            slug: row.dataset.slug || '',
+            nome: row.dataset.nome || '',
+            bd: Number(row.dataset.bd || 0) || 0,
+            peso_kg: Number(row.dataset.peso || 0) || 0,
+            em_uso: Boolean(row.querySelector('.fg-equip-uso')?.checked),
+        })).filter((item) => item.slug || item.nome);
+    }
+
+    function coletarArmas() {
+        return listaEquipDoWrap('#fg_armas_lista').map((row) => ({
+            slug: row.dataset.slug || '',
+            nome: row.dataset.nome || '',
+            dano: row.dataset.dano || '',
+            alcance_tipo: row.dataset.alcanceTipo || '',
+            pericia: row.dataset.pericia || '',
+            tipo_dano: row.dataset.tipoDano || '',
+            st_min: row.dataset.stMin === '' ? null : Number(row.dataset.stMin),
+            peso_kg: Number(row.dataset.peso || 0) || 0,
+            golp: String(row.querySelector('.fg-arma-golp')?.value || '').trim(),
+            bal: String(row.querySelector('.fg-arma-bal')?.value || '').trim(),
+            nh: String(row.querySelector('.fg-arma-nh')?.value || '').trim(),
+            prec: String(row.querySelector('.fg-arma-prec')?.value || '').trim(),
+            alcance: String(row.querySelector('.fg-arma-alcance')?.value || '').trim(),
+            cdt: String(row.querySelector('.fg-arma-cdt')?.value || '').trim(),
+            tiros: String(row.querySelector('.fg-arma-tiros')?.value || '').trim(),
+            em_uso: Boolean(row.querySelector('.fg-equip-uso')?.checked),
+        })).filter((item) => item.slug || item.nome);
+    }
+
+    function formatarKg(valor) {
+        const n = Number(valor);
+        if (!Number.isFinite(n)) return '';
+        return `${String(n).replace('.', ',')} kg`;
+    }
+
+    function formatarCusto(valor) {
+        const n = Number(valor);
+        if (!Number.isFinite(n)) return '';
+        return `$ ${String(n).replace('.', ',')}`;
+    }
+
+    function metaEquipamento(tipo, item) {
+        const partes = [];
+        if (tipo === 'armaduras') partes.push(`RD ${item.rd ?? 0}`);
+        if (tipo === 'escudos') partes.push(`BD +${item.bd ?? 0}`);
+        if (tipo === 'armas') {
+            if (item.dano) partes.push(item.dano);
+            if (item.tipo_dano) partes.push(item.tipo_dano);
+            if (item.pericia) partes.push(item.pericia);
+            if (item.st_min != null && item.st_min !== '') partes.push(`ST ${item.st_min}`);
+            if (item.prec != null && item.prec !== '') partes.push(`Prec ${item.prec}`);
+        }
+        const peso = formatarKg(item.peso_kg);
+        const custo = formatarCusto(item.custo);
+        if (peso) partes.push(peso);
+        if (custo) partes.push(custo);
+        return partes.filter(Boolean).join(' · ');
+    }
+
+    function addItemArmadura(dados) {
+        addItemEquipSimples('#fg_armaduras_lista', 'armaduras', dados, 'fg_armadura_uso');
+    }
+
+    function addItemEscudo(dados) {
+        addItemEquipSimples('#fg_escudos_lista', 'escudos', dados, 'fg_escudo_uso');
+    }
+
+    function addItemEquipSimples(sel, tipo, dados, radioName) {
+        const wrap = el(sel);
+        if (!wrap || !dados) return;
+        const cat = itemCatalogoEquip(tipo, dados.slug) || dados;
+        const row = document.createElement('article');
+        row.className = 'ficha-equip-item';
+        row.dataset.slug = cat.slug || dados.slug || '';
+        row.dataset.nome = cat.nome || dados.nome || '';
+        if (tipo === 'armaduras') row.dataset.rd = String(cat.rd ?? dados.rd ?? 0);
+        if (tipo === 'escudos') row.dataset.bd = String(cat.bd ?? dados.bd ?? 0);
+        row.dataset.peso = String(cat.peso_kg ?? dados.peso_kg ?? 0);
+        row.dataset.custo = String(cat.custo ?? dados.custo ?? '');
+        const emUso = dados.em_uso || !listaEquipDoWrap(sel).length;
+        row.innerHTML =
+            '<div class="ficha-equip-item-topo">' +
+            `<div><span class="ficha-equip-item-nome">${escapeHtmlEquip(row.dataset.nome || 'Item')}</span>` +
+            `<span class="ficha-equip-item-meta">${escapeHtmlEquip(metaEquipamento(tipo, cat))}</span></div>` +
+            '<div class="ficha-equip-item-acoes">' +
+            `<label class="ficha-equip-uso"><input class="fg-equip-uso" type="radio" name="${radioName}" ${emUso ? 'checked' : ''} /> Em uso</label>` +
+            '<button type="button" class="ficha-btn ficha-btn--icon ficha-btn--ghost" aria-label="Remover">✕</button>' +
+            '</div></div>';
+        const aposMudanca = () => {
+            garantirUsoUnico(sel);
+            if (tipo === 'armaduras') atualizarRdTotal();
+            if (tipo === 'escudos') aplicarEscudoEmUso();
+            atualizarCargaFicha();
+            atualizarDefesasEquipamento();
+            salvarLocal();
+        };
+        row.querySelector('.fg-equip-uso')?.addEventListener('change', aposMudanca);
+        row.querySelector('button')?.addEventListener('click', () => {
+            row.remove();
+            aposMudanca();
+        });
+        wrap.appendChild(row);
+        garantirUsoUnico(sel);
+        if (tipo === 'armaduras') atualizarRdTotal();
+        if (tipo === 'escudos') aplicarEscudoEmUso();
+        atualizarCargaFicha();
+        atualizarDefesasEquipamento();
+    }
+
+    function addItemArma(dados) {
+        const wrap = el('#fg_armas_lista');
+        if (!wrap || !dados) return;
+        const cat = itemCatalogoEquip('armas', dados.slug) || dados;
+        const stats = {
+            ...statsArmaDoCatalogo(cat),
+            golp: dados.golp || '',
+            bal: dados.bal || '',
+            nh: dados.nh || '',
+            prec: dados.prec || '',
+            alcance: alcanceTextoArma(dados, cat),
+            cdt: dados.cdt || '',
+            tiros: dados.tiros || '',
+        };
+        if (!stats.golp && !stats.bal && !stats.nh) {
+            Object.assign(stats, statsArmaDoCatalogo(cat));
+        } else {
+            const base = statsArmaDoCatalogo(cat);
+            stats.golp = stats.golp || base.golp;
+            stats.bal = stats.bal || base.bal;
+            stats.nh = stats.nh || base.nh;
+            stats.prec = stats.prec || base.prec;
+            stats.alcance = stats.alcance || base.alcance;
+            stats.cdt = stats.cdt || base.cdt;
+            stats.tiros = stats.tiros || base.tiros;
+        }
+        const ranged = String(cat.alcance || dados.alcance_tipo || '') === 'distancia' || Boolean(stats.prec);
+        const emUso = dados.em_uso || !listaEquipDoWrap('#fg_armas_lista').length;
+        const row = document.createElement('article');
+        row.className = 'ficha-equip-item';
+        row.dataset.slug = cat.slug || dados.slug || '';
+        row.dataset.nome = cat.nome || dados.nome || '';
+        row.dataset.dano = cat.dano || dados.dano || '';
+        row.dataset.alcanceTipo = cat.alcance || dados.alcance_tipo || '';
+        row.dataset.pericia = cat.pericia || dados.pericia || '';
+        row.dataset.tipoDano = cat.tipo_dano || dados.tipo_dano || '';
+        row.dataset.stMin = cat.st_min == null ? '' : String(cat.st_min);
+        row.dataset.peso = String(cat.peso_kg ?? dados.peso_kg ?? 0);
+        row.innerHTML =
+            '<div class="ficha-equip-item-topo">' +
+            `<div><span class="ficha-equip-item-nome">${escapeHtmlEquip(row.dataset.nome || 'Arma')}</span>` +
+            `<span class="ficha-equip-item-meta">${escapeHtmlEquip(metaEquipamento('armas', { ...cat, prec: stats.prec }))}</span></div>` +
+            '<div class="ficha-equip-item-acoes">' +
+            `<label class="ficha-equip-uso"><input class="fg-equip-uso" type="radio" name="fg_arma_uso" ${emUso ? 'checked' : ''} /> Em uso</label>` +
+            '<button type="button" class="ficha-btn ficha-btn--icon ficha-btn--ghost" aria-label="Remover">✕</button>' +
+            '</div></div>' +
+            '<div class="ficha-weapons-row">' +
+            `<div><label>Golpe</label><input type="text" class="ficha-local-arma fg-arma-golp" value="${escapeAttrEquip(stats.golp)}" /></div>` +
+            `<div><label>Balanço</label><input type="text" class="ficha-local-arma fg-arma-bal" value="${escapeAttrEquip(stats.bal)}" /></div>` +
+            `<div><label>NH</label><input type="text" class="ficha-local-arma fg-arma-nh" value="${escapeAttrEquip(stats.nh)}" /></div>` +
+            '</div>' +
+            `<div class="ficha-weapons-row ficha-weapons-row--ranged"${ranged ? '' : ' hidden'}>` +
+            `<div><label>Prec</label><input type="text" class="ficha-local-arma fg-arma-prec" value="${escapeAttrEquip(stats.prec)}" /></div>` +
+            `<div><label>Alcance</label><input type="text" class="ficha-local-arma fg-arma-alcance" value="${escapeAttrEquip(stats.alcance)}" /></div>` +
+            `<div><label>CdT</label><input type="text" class="ficha-local-arma fg-arma-cdt" value="${escapeAttrEquip(stats.cdt)}" /></div>` +
+            `<div><label>Tiros</label><input type="text" class="ficha-local-arma fg-arma-tiros" value="${escapeAttrEquip(stats.tiros)}" /></div>` +
+            '</div>';
+        const aposMudanca = () => {
+            garantirUsoUnico('#fg_armas_lista');
+            atualizarCargaFicha();
+            atualizarDefesasEquipamento();
+            salvarLocal();
+        };
+        row.querySelector('.fg-equip-uso')?.addEventListener('change', aposMudanca);
+        row.querySelector('button')?.addEventListener('click', () => {
+            row.remove();
+            aposMudanca();
+        });
+        row.querySelectorAll('input.ficha-local-arma').forEach((inp) => {
+            inp.addEventListener('change', aposMudanca);
+        });
+        wrap.appendChild(row);
+        garantirUsoUnico('#fg_armas_lista');
+        atualizarCargaFicha();
+        atualizarDefesasEquipamento();
+    }
+
+    function escapeHtmlEquip(valor) {
+        return String(valor || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttrEquip(valor) {
+        return escapeHtmlEquip(valor).replace(/'/g, '&#39;');
+    }
+
+    function aplicarEscudoEmUso() {
+        const escudo = itemEmUso(coletarEscudos());
+        if (escudo && escudo.bd != null) setVal('#fg_escudo', `+${escudo.bd}`);
+        else if (!coletarEscudos().length) setVal('#fg_escudo', '');
+    }
+
+    function coletarOutros() {
+        return listaEquipDoWrap('#fg_outros_lista').map((row) => ({
+            nome: String(row.querySelector('.fg-outro-nome')?.value || '').trim(),
+            qtd: Math.max(1, Math.trunc(Number(row.querySelector('.fg-outro-qtd')?.value || 1) || 1)),
+            peso_kg: Number(row.querySelector('.fg-outro-peso')?.value || 0) || 0,
+        })).filter((item) => item.nome);
+    }
+
+    function textoEquipamentoLegado(outros) {
+        const lista = Array.isArray(outros) ? outros : coletarOutros();
+        return lista
+            .map((item) => `${item.nome}${item.qtd > 1 ? ` ×${item.qtd}` : ''}`)
+            .join(', ');
+    }
+
+    function addItemOutro(dados) {
+        const wrap = el('#fg_outros_lista');
+        if (!wrap) return;
+        const row = document.createElement('article');
+        row.className = 'ficha-equip-item';
+        const nome = dados?.nome || '';
+        const qtd = Math.max(1, Math.trunc(Number(dados?.qtd || 1) || 1));
+        const peso = Number(dados?.peso_kg || 0) || 0;
+        row.innerHTML =
+            '<div class="ficha-equip-outro-grid">' +
+            `<label>Nome<input class="fg-outro-nome" type="text" value="${escapeAttrEquip(nome)}" placeholder="Mochila" /></label>` +
+            `<label>Qtd<input class="fg-outro-qtd" type="number" min="1" value="${qtd}" /></label>` +
+            `<label>Peso kg<input class="fg-outro-peso" type="number" min="0" step="0.01" value="${peso}" /></label>` +
+            '<button type="button" class="ficha-btn ficha-btn--icon ficha-btn--ghost" aria-label="Remover">✕</button>' +
+            '</div>';
+        const apos = () => {
+            atualizarCargaFicha();
+            salvarLocal();
+        };
+        row.querySelectorAll('input').forEach((inp) => inp.addEventListener('change', apos));
+        row.querySelector('button')?.addEventListener('click', () => {
+            row.remove();
+            apos();
+        });
+        wrap.appendChild(row);
+    }
+
+    function preencherOutros(o) {
+        const wrap = el('#fg_outros_lista');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        const extras = o && typeof o === 'object' ? o : {};
+        const lista = Array.isArray(extras.outros_itens) ? extras.outros_itens.filter(Boolean) : [];
+        if (!lista.length && String(extras.equipamento || '').trim()) {
+            lista.push({ nome: String(extras.equipamento).trim(), qtd: 1, peso_kg: 0 });
+        }
+        lista.forEach((item) => addItemOutro(item));
+        atualizarCargaFicha();
+    }
+
+    function cargaBasicaKg(st) {
+        const valor = (Number(st) * Number(st)) / 10;
+        if (!Number.isFinite(valor) || valor <= 0) return 0;
+        if (valor > 5) return Math.round(valor);
+        return valor;
+    }
+
+    function nivelCargaLite(peso, cb) {
+        if (!(cb > 0)) return 0;
+        if (peso <= cb) return 0;
+        if (peso <= cb * 2) return 1;
+        if (peso <= cb * 3) return 2;
+        if (peso <= cb * 6) return 3;
+        return 4;
+    }
+
+    function pesoTotalEquipamento() {
+        const somar = (lista) => (lista || []).reduce((acc, item) => acc + (Number(item.peso_kg) || 0), 0);
+        const outros = coletarOutros().reduce((acc, item) => acc + (Number(item.peso_kg) || 0) * (item.qtd || 1), 0);
+        return somar(coletarArmaduras()) + somar(coletarEscudos()) + somar(coletarArmas()) + outros;
+    }
+
+    function atualizarCargaFicha() {
+        const st = Math.trunc(num('#fg_st_valor', 10));
+        const cb = cargaBasicaKg(st);
+        const peso = pesoTotalEquipamento();
+        const nivel = nivelCargaLite(peso, cb);
+        const nomes = ['Nenhuma', 'Leve', 'Média', 'Pesada', 'Muito pesada'];
+        const fatores = [1, 0.8, 0.6, 0.4, 0.2];
+        const bm = Math.max(1, Math.trunc(num('#fg_mov_valor', 1)));
+        document.querySelectorAll('.ficha-enc-table tbody tr').forEach((tr, idx) => {
+            tr.classList.toggle('is-carga-atual', idx === nivel);
+            const desl = tr.querySelector('.ficha-local-enc-d');
+            if (desl) desl.value = String(Math.max(1, Math.floor(bm * fatores[idx])));
+        });
+        const texto = `Peso ${formatarKg(peso) || '0 kg'} · CB ${formatarKg(cb)} · carga ${nivel} ${nomes[nivel]}.`;
+        const extra = peso > cb * 10 ? ' Acima de 10 × CB.' : '';
+        const resumo = el('#fg_carga_resumo');
+        const hint = el('#fg_carga_hint');
+        if (resumo) resumo.textContent = texto + extra;
+        if (hint) hint.textContent = `${texto} Deslocamento e Esquiva caem com o nível.${extra}`;
+        if (!ehFichaBestiario()) {
+            const vb = Number(el('#fg_vel_valor')?.value || 0);
+            const base = Math.floor(Number.isFinite(vb) ? vb : bm) + 3;
+            const esq = el('#fg_esquiva');
+            if (esq) esq.value = String(Math.max(1, base - nivel));
+        }
+    }
+
+    function metadeArredondada(nh) {
+        const n = Number(nh);
+        if (!Number.isFinite(n) || n <= 0) return null;
+        return Math.floor(n / 2);
+    }
+
+    function nhPericiaOuDefault(nome, atributo, redutorDefault) {
+        const daFicha = nhDaPericia(nome);
+        if (daFicha) return daFicha;
+        const base = Math.trunc(num(atributo, 10));
+        return Math.max(0, base - redutorDefault);
+    }
+
+    function bonusApararArma(slug) {
+        if (slug === 'cajado') return 2;
+        if (slug === 'facao') return -1;
+        return 0;
+    }
+
+    function atualizarDefesasEquipamento() {
+        const arma = itemEmUso(coletarArmas());
+        const escudo = itemEmUso(coletarEscudos());
+        const apararInp = el('#fg_aparar');
+        const bloqueioInp = el('#fg_bloqueio');
+        if (apararInp) {
+            let nh = null;
+            let bonus = 0;
+            if (arma && arma.alcance_tipo !== 'distancia') {
+                nh = Number(arma.nh) || nhPericiaOuDefault(arma.pericia, '#fg_dx_valor', 5);
+                bonus = bonusApararArma(arma.slug);
+            } else {
+                const briga = nhDaPericia('Briga');
+                const carate = nhDaPericia('Caratê') || nhDaPericia('Carate');
+                const dx = Math.trunc(num('#fg_dx_valor', 10));
+                nh = Math.max(dx, briga || 0, carate || 0);
+            }
+            const metade = metadeArredondada(nh);
+            if (metade != null) apararInp.value = String(Math.max(0, 3 + metade + bonus));
+        }
+        if (bloqueioInp) {
+            if (!escudo) {
+                bloqueioInp.value = '';
+            } else {
+                const nh = nhPericiaOuDefault('Escudo', '#fg_dx_valor', 4);
+                const metade = metadeArredondada(nh);
+                bloqueioInp.value = metade == null ? '' : String(Math.max(0, 3 + metade));
+            }
+        }
+    }
+
+    function listasEquipamentoDeExtras(o) {
+        const extras = o && typeof o === 'object' ? o : {};
+        const armaduras = Array.isArray(extras.armaduras) ? extras.armaduras.filter(Boolean) : [];
+        const escudos = Array.isArray(extras.escudos) ? extras.escudos.filter(Boolean) : [];
+        const armas = Array.isArray(extras.armas) ? extras.armas.filter(Boolean) : [];
+        if (!armaduras.length && extras.armadura && (extras.armadura.slug || extras.armadura.nome)) {
+            armaduras.push({ ...extras.armadura, em_uso: true });
+        }
+        if (!escudos.length && extras.escudo_item && (extras.escudo_item.slug || extras.escudo_item.nome)) {
+            escudos.push({ ...extras.escudo_item, em_uso: true });
+        }
+        const armaLegada = {
+            ...(extras.arma_item || {}),
+            ...(extras.arma || {}),
+        };
+        if (!armas.length && armaTemConteudo(armaLegada)) {
+            armas.push({ ...armaLegada, em_uso: true });
+        }
+        return { armaduras, escudos, armas };
+    }
+
+    function preencherEquipamentos(o) {
+        const listas = listasEquipamentoDeExtras(o);
+        const limpar = (sel) => {
+            const wrap = el(sel);
+            if (wrap) wrap.innerHTML = '';
+        };
+        limpar('#fg_armaduras_lista');
+        limpar('#fg_escudos_lista');
+        limpar('#fg_armas_lista');
+        listas.armaduras.forEach((item) => addItemArmadura(item));
+        listas.escudos.forEach((item) => addItemEscudo(item));
+        listas.armas.forEach((item) => addItemArma(item));
+        aplicarEscudoEmUso();
+        atualizarRdTotal();
+        atualizarCargaFicha();
+        atualizarDefesasEquipamento();
+    }
+
+    function abrirModalEquipamento(tipo) {
+        equipModalTipo = tipo;
+        const modal = el('#fg_equip_modal');
+        const titulo = el('#fg_equip_modal_titulo');
+        const busca = el('#fg_equip_modal_busca');
+        if (!modal) return;
+        const nomes = { armaduras: 'Adicionar armadura', escudos: 'Adicionar escudo', armas: 'Adicionar arma' };
+        if (titulo) titulo.textContent = nomes[tipo] || 'Adicionar equipamento';
+        if (busca) busca.value = '';
+        modal.hidden = false;
+        renderizarCatalogoEquipamento();
+        busca?.focus();
+    }
+
+    function fecharModalEquipamento() {
+        const modal = el('#fg_equip_modal');
+        if (modal) modal.hidden = true;
+    }
+
+    function renderizarCatalogoEquipamento() {
+        const lista = el('#fg_equip_modal_lista');
+        if (!lista) return;
+        const cat = window.__gurpsEquipCatalogo || {};
+        const itens = Array.isArray(cat[equipModalTipo]) ? cat[equipModalTipo] : [];
+        const termo = String(el('#fg_equip_modal_busca')?.value || '').trim().toLowerCase();
+        const filtrados = itens.filter((item) => !termo || String(item.nome || '').toLowerCase().includes(termo));
+        if (!filtrados.length) {
+            lista.innerHTML = '<p class="ficha-hint">Nenhum item encontrado no catálogo.</p>';
+            return;
+        }
+        lista.innerHTML = filtrados.map((item) => (
+            `<div class="ficha-equip-catalogo-linha">` +
+            `<div><strong>${escapeHtmlEquip(item.nome)}</strong><span>${escapeHtmlEquip(metaEquipamento(equipModalTipo, item))}</span></div>` +
+            `<button type="button" class="ficha-btn ficha-btn--ghost" data-slug="${escapeAttrEquip(item.slug)}">+ Adicionar</button>` +
+            '</div>'
+        )).join('');
+        lista.querySelectorAll('button[data-slug]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const item = itemCatalogoEquip(equipModalTipo, btn.dataset.slug);
+                if (!item) return;
+                if (equipModalTipo === 'armaduras') addItemArmadura({ ...item, em_uso: false });
+                if (equipModalTipo === 'escudos') addItemEscudo({ ...item, em_uso: false });
+                if (equipModalTipo === 'armas') addItemArma({ ...item, em_uso: false });
+                salvarLocal();
+            });
+        });
     }
 
     function racaAtual() {
@@ -1928,7 +2444,7 @@
     function atualizarRdTotal() {
         const box = el('#fg_rd_total');
         if (!box) return;
-        const armadura = itemCatalogoEquip('armaduras', str('#fg_armadura_slug'));
+        const armadura = itemEmUso(coletarArmaduras());
         const rdNatural = Number(window.__gurpsRdNatural || 0) || 0;
         const rd = rdNatural + (armadura ? Number(armadura.rd || 0) : 0) + rdRacialAtual();
         box.textContent = String(rd);
@@ -1993,27 +2509,30 @@
         return null;
     }
 
-    function aplicarArmaCatalogo() {
-        const item = itemCatalogoEquip('armas', str('#fg_arma_slug'));
-        const blocoRanged = el('#fg_arma_ranged');
-        if (!item) {
-            if (blocoRanged) blocoRanged.hidden = false;
-            salvarLocal();
-            return;
-        }
-        const dano = String(item.dano || '');
-        if (dano.startsWith('gdp')) setVal('#fg_arma_golp', dano.replace('gdp', 'GDP'));
-        if (dano.startsWith('bal')) setVal('#fg_arma_bal', dano.replace('bal', 'BAL'));
-        if (/^\d+d/.test(dano)) setVal('#fg_arma_golp', dano);
-        const nh = nhDaPericia(item.pericia) || Number(el('#fg_dx_valor')?.value || 10);
-        if (nh) setVal('#fg_arma_nh', String(nh));
-        const ranged = String(item.alcance || '') === 'distancia';
-        if (blocoRanged) blocoRanged.hidden = !ranged && item.prec == null;
-        if (item.prec != null) setVal('#fg_arma_prec', String(item.prec));
-        if (item.alcance_txt) setVal('#fg_arma_alcance', String(item.alcance_txt));
-        if (item.cdt != null) setVal('#fg_arma_cdt', String(item.cdt));
-        if (item.tiros != null) setVal('#fg_arma_tiros', String(item.tiros));
-        salvarLocal();
+    function alcanceTextoArma(dados, cat) {
+        if (dados?.alcance_txt) return String(dados.alcance_txt);
+        const raw = String(dados?.alcance || '').trim();
+        if (raw && raw !== 'distancia' && raw !== 'corpo_a_corpo') return raw;
+        return cat?.alcance_txt ? String(cat.alcance_txt) : '';
+    }
+
+    function statsArmaDoCatalogo(item) {
+        const dano = String(item?.dano || '');
+        const stats = {
+            golp: '',
+            bal: '',
+            nh: '',
+            prec: item?.prec != null ? String(item.prec) : '',
+            alcance: item?.alcance_txt ? String(item.alcance_txt) : '',
+            cdt: item?.cdt != null ? String(item.cdt) : '',
+            tiros: item?.tiros != null ? String(item.tiros) : '',
+        };
+        if (dano.startsWith('gdp')) stats.golp = dano.replace('gdp', 'GDP');
+        if (dano.startsWith('bal')) stats.bal = dano.replace('bal', 'BAL');
+        if (/^\d+d/.test(dano)) stats.golp = dano;
+        const nh = nhDaPericia(item?.pericia) || Number(el('#fg_dx_valor')?.value || 10);
+        if (nh) stats.nh = String(nh);
+        return stats;
     }
 
     const TABELA_VELOCIDADE_DISTANCIA = [
@@ -2218,25 +2737,8 @@
         try {
             const eq = await svc.catalogoEquipamentos();
             window.__gurpsEquipCatalogo = eq;
-            const fill = (sel, itens, vazio) => {
-                const n = el(sel);
-                if (!n) return;
-                n.innerHTML = `<option value="">${vazio}</option>`;
-                (itens || []).forEach((item) => {
-                    const o = document.createElement('option');
-                    o.value = item.slug;
-                    o.textContent = item.rd != null
-                        ? `${item.nome} (RD ${item.rd})`
-                        : item.bd != null
-                            ? `${item.nome} (BD +${item.bd})`
-                            : `${item.nome} (${item.dano || ''})`;
-                    n.appendChild(o);
-                });
-            };
-            fill('#fg_armadura_slug', eq.armaduras, 'Nenhuma');
-            fill('#fg_escudo_slug', eq.escudos, 'Nenhum');
-            fill('#fg_arma_slug', eq.armas, 'Nenhuma');
             atualizarRdTotal();
+            atualizarCargaFicha();
         } catch (e) {
             console.warn('Catálogo de equipamentos', e);
         }

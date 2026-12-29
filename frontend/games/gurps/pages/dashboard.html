@@ -407,6 +407,10 @@
                 <span>NH (ajuste se precisar)</span>
                 <input id="arenaActionNh" class="gurps-arena-action-control" type="number" min="1" max="30" value="12" />
             </label>
+            <label id="arenaFieldArmaPick" class="gurps-arena-action-label" hidden>
+                <span>Arma da ficha</span>
+                <select id="arenaActionArmaPick" class="gurps-arena-action-control"></select>
+            </label>
             <label id="arenaFieldTipoAtaque" class="gurps-arena-action-label">
                 <span>Tipo de ataque</span>
                 <select id="arenaActionTipoAtaque" class="gurps-arena-action-control">
@@ -483,6 +487,7 @@
     let sessaoEmEdicaoIdGurps = null;
     let arenaStatusCache = null;
     let arenaActionHistory = [];
+    let arenaAtivoAtual = null;
 
     function ativarGmGurpsNaUi() {
         aplicarRestricoesPerfilGurps();
@@ -803,6 +808,9 @@
         setHidden('arenaFieldTipoDefesa', !isAtaque);
         setHidden('arenaFieldExpr', !isAtaque);
         setHidden('arenaFieldCura', isAtaque);
+        const tipoAtaque = document.getElementById('arenaActionTipoAtaque')?.value || 'arma';
+        const temArmas = armasDoAtivo(arenaAtivoAtual).length > 0;
+        setHidden('arenaFieldArmaPick', !isAtaque || tipoAtaque !== 'arma' || !temArmas);
     }
 
     function setResultadoModalArena(texto, sucesso = false) {
@@ -846,6 +854,11 @@
     }
 
     document.getElementById('arenaActionType')?.addEventListener('change', syncCamposModalArena);
+    document.getElementById('arenaActionTipoAtaque')?.addEventListener('change', () => {
+        syncCamposModalArena();
+        aplicarArmaSelecionadaArena();
+    });
+    document.getElementById('arenaActionArmaPick')?.addEventListener('change', aplicarArmaSelecionadaArena);
     document.getElementById('arenaActionCancel')?.addEventListener('click', () => {
         document.getElementById('arenaActionModal')?.close();
     });
@@ -864,6 +877,8 @@
             return;
         }
         const ativo = (st.personagens || []).find((p) => p.id === st.personagem_ativo_id);
+        arenaAtivoAtual = ativo;
+        preencherArmasModalArena(ativo);
         preencherNhModalArena(ativo);
         const danoPadrao = danoPadraoDoAtivo(ativo);
         const exprInput = document.getElementById('arenaActionExpr');
@@ -965,10 +980,55 @@
         return somarModDano(base, m[2] || '+0');
     }
 
+    function armasDoAtivo(ativo) {
+        const extras = (ativo && ativo.extras) || {};
+        if (Array.isArray(extras.armas) && extras.armas.length) {
+            return extras.armas.filter((item) => item && (item.nome || item.slug));
+        }
+        if (extras.arma || extras.arma_item) {
+            return [{
+                ...(extras.arma_item || {}),
+                ...(extras.arma || {}),
+                nome: (extras.arma_item && extras.arma_item.nome) || 'Arma da ficha',
+                em_uso: true,
+            }];
+        }
+        return [];
+    }
+
+    function armaSelecionadaDoAtivo(ativo) {
+        const armas = armasDoAtivo(ativo);
+        if (!armas.length) return (ativo && ativo.extras && ativo.extras.arma) || {};
+        const pick = document.getElementById('arenaActionArmaPick');
+        const idx = Number(pick?.value);
+        if (Number.isInteger(idx) && armas[idx]) return armas[idx];
+        return armas.find((item) => item.em_uso) || armas[0];
+    }
+
+    function preencherArmasModalArena(ativo) {
+        const pick = document.getElementById('arenaActionArmaPick');
+        if (!pick) return;
+        const armas = armasDoAtivo(ativo);
+        pick.innerHTML = armas.map((arma, idx) => {
+            const nome = arma.nome || arma.slug || `Arma ${idx + 1}`;
+            const uso = arma.em_uso ? ' · em uso' : '';
+            return `<option value="${idx}">${escapeHtml(nome)}${uso}</option>`;
+        }).join('');
+        const usoIdx = armas.findIndex((arma) => arma.em_uso);
+        pick.value = String(usoIdx >= 0 ? usoIdx : 0);
+    }
+
+    function aplicarArmaSelecionadaArena() {
+        if (!arenaAtivoAtual) return;
+        const exprInput = document.getElementById('arenaActionExpr');
+        if (exprInput) exprInput.value = danoPadraoDoAtivo(arenaAtivoAtual);
+        preencherNhModalArena(arenaAtivoAtual);
+        syncCamposModalArena();
+    }
+
     function danoPadraoDoAtivo(ativo) {
         if (!ativo) return '';
-        const extras = ativo.extras || {};
-        const arma = extras.arma || {};
+        const arma = armaSelecionadaDoAtivo(ativo);
         if (arma.golp) return resolverExpressaoDano(arma.golp, ativo);
         if (arma.bal) return resolverExpressaoDano(arma.bal, ativo);
         return ativo.dano_impacto ? String(ativo.dano_impacto).trim() : '';
@@ -992,8 +1052,9 @@
         if (!pick || !nhInput) return;
         const opcoes = [];
         if (ativo && ativo.dx_valor) opcoes.push({ label: `DX ${ativo.dx_valor}`, nh: Number(ativo.dx_valor) });
-        const armaNh = ativo && ativo.extras && ativo.extras.arma && ativo.extras.arma.nh;
-        if (armaNh) opcoes.push({ label: `Arma da ficha NH ${armaNh}`, nh: Number(armaNh) });
+        const armaSel = armaSelecionadaDoAtivo(ativo);
+        const armaNh = armaSel && armaSel.nh;
+        if (armaNh) opcoes.push({ label: `${armaSel.nome || 'Arma da ficha'} NH ${armaNh}`, nh: Number(armaNh) });
         (ativo && ativo.pericias ? ativo.pericias : []).forEach((per) => {
             if (per && per.nome && per.nh != null) {
                 opcoes.push({ label: `${per.nome} NH ${per.nh}`, nh: Number(per.nh) });

@@ -730,6 +730,53 @@ def test_rd_reduz_dano_no_fluxo_de_ataque(gurps_personagens_com_campanha_db):
     assert body["pvs_alvo_depois"] == (body["pvs_alvo_antes"] - 3)
 
 
+def test_rd_usa_armadura_em_uso_da_lista(gurps_personagens_com_campanha_db):
+    SessionLocal, u1, _ = gurps_personagens_com_campanha_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    a = _criar(SessionLocal, client, "Atacante", 0, velocidade_valor=7.0)
+    b = _criar(
+        SessionLocal,
+        client,
+        "Defensor",
+        0,
+        velocidade_valor=6.0,
+        extras={
+            "armaduras": [
+                {"slug": "roupa", "nome": "Roupa", "rd": 0, "em_uso": False},
+                {
+                    "slug": "cota_malha",
+                    "nome": "Cota de Malha",
+                    "rd": 4,
+                    "em_uso": True,
+                },
+            ]
+        },
+    )
+    assert (
+        client.post(
+            "/api/v1/gurps/combate/iniciar",
+            json={"personagem_ids": [a, b]},
+        ).status_code
+        == 200
+    )
+
+    r = client.post(
+        "/api/v1/gurps/combate/ataque",
+        json={
+            "alvo_id": b,
+            "nh_ataque": 16,
+            "expressao_dano": "1d+2",
+            "dados_ataque": [3, 3, 3],
+            "dados_defesa": [6, 6, 6],
+            "dados_dano": [4],
+        },
+    )
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["dano"]["rd_aplicada"] == 4
+
+
 def test_esforco_consume_fadiga_do_personagem_ativo(gurps_personagens_com_campanha_db):
     SessionLocal, u1, _ = gurps_personagens_com_campanha_db
     client = _build_client(SessionLocal, _usuario(u1))
