@@ -129,6 +129,29 @@ def test_criar_personagem_persiste_lista_de_armas(gurps_personagens_db):
     assert extras["arma"]["golp"] == "sw+1"
 
 
+def test_criar_personagem_persiste_outros_itens(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    r = client.post(
+        "/api/v1/gurps/personagens",
+        json=_payload_criar(
+            extras={
+                "v": 1,
+                "outros_itens": [
+                    {"nome": "Mochila", "qtd": 1, "peso_kg": 1.5},
+                    {"nome": "Flechas", "qtd": 20, "peso_kg": 0.05},
+                ],
+            }
+        ),
+    )
+    assert r.status_code == 201, r.text
+    itens = r.json()["extras"]["outros_itens"]
+    assert len(itens) == 2
+    assert itens[1]["nome"] == "Flechas"
+    assert itens[1]["qtd"] == 20
+
+
 def test_patch_extras_substitui_objeto(gurps_personagens_db):
     SessionLocal, u1, _ = gurps_personagens_db
     client = _build_client(SessionLocal, _usuario(u1))
@@ -623,6 +646,11 @@ def test_catalogo_equipamentos_lite_traz_armadura_e_arma(gurps_personagens_db):
     assert arco.get("prec") == 3
     assert arco.get("cdt") == "1"
     assert arco.get("tiros") == "1(2)"
+    assert arco.get("peso_kg") == 1.5
+    assert arco.get("pericia") == "Arco"
+    cota = next(a for a in body["armaduras"] if a.get("slug") == "cota_malha")
+    assert cota.get("custo") == 645
+    assert cota.get("peso_kg") == 29
 
 
 def test_catalogo_fantasy_traz_racas_de_yrth(gurps_personagens_db):

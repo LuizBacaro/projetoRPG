@@ -1972,3 +1972,37 @@ ol.ficha-passos {
     font-size: 0.72rem;
     color: #4d5346;
 }
+
+.ficha-equip-outro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) 4.2rem 5.2rem auto;
+    gap: 0.35rem;
+    align-items: end;
+}
+
+.ficha-equip-outro-grid label {
+    display: grid;
+    gap: 0.12rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ficha-text-label);
+}
+
+.ficha-equip-outro-grid input {
+    font: inherit;
+    width: 100%;
+    padding: 0.28rem 0.35rem;
+    border: 1px solid #c9c1a8;
+    border-radius: 6px;
+    background: #fffef8;
+}
+
+.ficha-enc-table tr.is-carga-atual td {
+    background: #efe6c4;
+    font-weight: 700;
+}
+
+#fg_carga_resumo,
+#fg_carga_hint {
+    margin: 0.35rem 0 0.55rem;
+}

@@ -8,8 +8,8 @@
     <link rel="stylesheet" href="/games/dnd35/css/layout.css" />
     <link rel="stylesheet" href="/games/dnd35/css/dashboard.css?v=22" />
     <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20260724m" />
-    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261229g28" />
-    <link rel="stylesheet" href="../css/ficha-gurps-parity.css?v=20261229g28" />
+    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261229g29" />
+    <link rel="stylesheet" href="../css/ficha-gurps-parity.css?v=20261229g29" />
 </head>
 <body class="ficha-gurps-body ficha-gurps-parity">
 
@@ -389,8 +389,15 @@
                             </div>
                             <div id="fg_armas_lista" class="ficha-equip-lista" data-empty="Nenhuma arma ainda."></div>
                         </div>
-                        <label class="ficha-equip-outros" for="fg_equipamento">Outros itens</label>
-                        <textarea id="fg_equipamento" class="ficha-equip-area" placeholder="Mochila, dinheiro, itens diversos."></textarea>
+                        <div class="ficha-equip-secao">
+                            <div class="ficha-equip-secao-header">
+                                <h3>Outros itens</h3>
+                                <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_outro_add">+ Adicionar</button>
+                            </div>
+                            <div id="fg_outros_lista" class="ficha-equip-lista" data-empty="Nenhum item diverso ainda."></div>
+                        </div>
+                        <p class="ficha-hint" id="fg_carga_resumo">Peso e carga entram sozinhos a partir das listas.</p>
+                        <textarea id="fg_equipamento" class="ficha-equip-area" hidden></textarea>
                     </div>
                 </section>
             </aside>
@@ -443,6 +450,7 @@
                 <section class="ficha-block ficha-card">
                     <h2 class="ficha-block-title">Nível de carga</h2>
                     <div class="ficha-block-body">
+                        <p class="ficha-hint" id="fg_carga_hint">A carga usa a ST, o peso das listas e a tabela Lite.</p>
                         <table class="ficha-enc-table">
                             <thead>
                                 <tr><th>Nível</th><th>FP</th><th>Desl.</th></tr>
@@ -507,7 +515,7 @@
 <script src="../js/gurps-ficha-campanha-solicitacao.js?v=20260707solic"></script>
 <script src="../js/services/GurpsPersonagemService.js?v=20261229g20"></script>
 <script src="../js/gurps-ficha-modulos.js?v=20261229g20"></script>
-<script src="../js/pages/ficha-gurps.js?v=20261229g28"></script>
+<script src="../js/pages/ficha-gurps.js?v=20261229g29"></script>
 <div id="fg_equip_modal" class="ficha-equip-modal" hidden>
     <div class="ficha-equip-modal-card" role="dialog" aria-modal="true" aria-labelledby="fg_equip_modal_titulo">
         <div class="ficha-equip-modal-header">

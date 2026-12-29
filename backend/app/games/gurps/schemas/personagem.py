@@ -39,6 +39,7 @@ _GURPS_EXTRAS_OPENAPI_EXAMPLE: Dict[str, Any] = {
             "em_uso": True,
         }
     ],
+    "outros_itens": [{"nome": "Mochila", "qtd": 1, "peso_kg": 1.5}],
     "mt": "0",
     "nt": "3",
     "sequencia": "1",
