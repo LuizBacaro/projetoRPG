@@ -1,5 +1,5 @@
 /**
- * Ficha GURPS — planilha oficial + extras locais (localStorage).
+ * Ficha GURPS — layout da Arena + extras locais (localStorage).
  */
 (function () {
     const svc = new GurpsPersonagemService();
@@ -991,6 +991,30 @@
         const v = el('#fg_pt_total')?.value ?? '0';
         const m = el('#fg_xp_top_mirror');
         if (m) m.textContent = v;
+        atualizarChipsFicha();
+    }
+
+    function rotuloTipoFicha(tipo) {
+        const mapa = { jogador: 'Jogador', monstro: 'Monstro', npc: 'NPC' };
+        return mapa[String(tipo || '').toLowerCase()] || 'Jogador';
+    }
+
+    function atualizarChipsFicha() {
+        const tipo = el('#fg_chip_tipo');
+        const conceito = el('#fg_chip_conceito');
+        const campanha = el('#fg_chip_campanha');
+        const modulos = el('#fg_chip_modulos');
+        const pontos = el('#fg_chip_pontos');
+        if (tipo) tipo.textContent = rotuloTipoFicha(str('#fg_tipo'));
+        if (conceito) conceito.textContent = str('#fg_conceito') || '—';
+        if (campanha) {
+            const sel = el('#fg_campanha');
+            const opt = sel?.selectedOptions?.[0];
+            const texto = String(opt?.textContent || '').trim();
+            campanha.textContent = sel?.value && texto ? texto : '—';
+        }
+        if (modulos) modulos.textContent = el('#fg_modulos_ativos')?.textContent || 'Só a ficha básica';
+        if (pontos) pontos.textContent = el('#fg_pt_total')?.value ?? '0';
     }
 
     function atualizarResumoPontosListas() {
@@ -1519,6 +1543,7 @@
                 salvarLocal();
             }
             aplicarDerivadosGurpsLiteFicha();
+            atualizarChipsFicha();
         } catch (e) {
             Toast.error(e.message || 'Erro ao carregar');
         }
@@ -1572,8 +1597,16 @@
         await popularCatalogosExtras();
         await carregar();
         aplicarAmbientacaoInicial();
+        atualizarChipsFicha();
         el('#btnSalvarFicha')?.addEventListener('click', salvar);
-        el('#fg_nome')?.addEventListener('input', () => atualizarTituloPersonagem(str('#fg_nome')));
+        el('#fg_nome')?.addEventListener('input', () => {
+            atualizarTituloPersonagem(str('#fg_nome'));
+            atualizarChipsFicha();
+        });
+        ['#fg_tipo', '#fg_conceito', '#fg_campanha'].forEach((sel) => {
+            el(sel)?.addEventListener('input', atualizarChipsFicha);
+            el(sel)?.addEventListener('change', atualizarChipsFicha);
+        });
         el('#fg_vant_add')?.addEventListener('click', addRowVant);
         el('#fg_desv_add')?.addEventListener('click', addRowDesv);
         el('#fg_per_add')?.addEventListener('click', addRowPer);
@@ -1696,6 +1729,7 @@
         document.addEventListener('gurps-ficha-modulos-change', () => {
             atualizarVisibilidadeRaca();
             atualizarResumoPontosListas();
+            atualizarChipsFicha();
             salvarLocal();
         });
         el('#fg_raca')?.addEventListener('change', () => {
@@ -1822,6 +1856,7 @@
         if (badge) badge.textContent = marca.badge;
         document.title = marca.documento;
         configurarVoltarFicha();
+        atualizarChipsFicha();
     }
 
     function aplicarAmbientacaoInicial() {
@@ -1864,7 +1899,7 @@
         const armadura = itemCatalogoEquip('armaduras', str('#fg_armadura_slug'));
         const rdNatural = Number(window.__gurpsRdNatural || 0) || 0;
         const rd = rdNatural + (armadura ? Number(armadura.rd || 0) : 0) + rdRacialAtual();
-        box.textContent = `RD total: ${rd}`;
+        box.textContent = String(rd);
     }
 
     function aplicarModsRaca() {

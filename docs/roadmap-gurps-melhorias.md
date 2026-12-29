@@ -90,6 +90,7 @@
 - Pré-requisitos extras: Hierarquia Religiosa, Hierarquia Policial, Regeneração.
 - Raças Fantasy 4E do Deluxe na mesma lista das raças de Yrth.
 - Módulo Supers na ficha GURPS (`/catalogo/supers`).
+- Ficha GURPS no padrão visual da Arena: cabeçalho com nome e chips, três colunas, retrato no centro, caixas de combate e cartões, na paleta oliva/papel/ouro. IDs, módulos e Salvar permanecem.
 - Proximo recomendado: commit/PR desta branch quando pedido; depois smoke de produção dos itens 3–6.
 
 ### Cruzamento com a “Ficha Aprimorada” (PDF no repo)
