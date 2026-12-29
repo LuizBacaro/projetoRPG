@@ -218,11 +218,16 @@
         lista.innerHTML = '<p class="t20-hint">Carregando armas…</p>';
         try {
             const svc = new TormentaRegrasService();
-            const data = await svc.listarEquipamentosCatalogo({
+            const params = {
                 q: q || '',
                 skip: 0,
                 limit: 200,
-            });
+            };
+            if (typeof global.t20GetSuplementoFichaAtivo === 'function') {
+                const sup = global.t20GetSuplementoFichaAtivo();
+                if (sup) params.suplemento = sup;
+            }
+            const data = await svc.listarEquipamentosCatalogo(params);
             _armasCatalogo = (data.itens || []).filter(isArmaCatalogo);
             renderCatalogoLista(_armasCatalogo);
         } catch (err) {

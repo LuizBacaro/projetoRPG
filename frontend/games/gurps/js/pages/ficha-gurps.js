@@ -399,6 +399,21 @@
         } catch (e) {
             console.warn('Grimório', e);
         }
+        try {
+            const supers = await svc.catalogoSupers();
+            window.__gurpsSupers = supers;
+            const dl = el('#dlGurpsSupers');
+            if (dl) {
+                dl.innerHTML = '';
+                (supers.vantagens || []).forEach((item) => {
+                    const o = document.createElement('option');
+                    o.value = item.nome;
+                    dl.appendChild(o);
+                });
+            }
+        } catch (e) {
+            console.warn('Supers', e);
+        }
     }
 
     function itemGrimorio(nome) {
@@ -976,6 +991,8 @@
         const desv = soma('.fg-desv-custo');
         const magiaLigada = !window.GurpsFichaModulos || window.GurpsFichaModulos.estaAtivo('magia');
         const mag = magiaLigada ? soma('.fg-mag-custo') : 0;
+        const supersLigada = window.GurpsFichaModulos && window.GurpsFichaModulos.estaAtivo('supers');
+        const supers = supersLigada ? soma('.fg-supers-custo') : 0;
         const raca = moduloFantasyAtivo() ? Number(window.__gurpsRacaCusto || 0) || 0 : 0;
         const setValNum = (sel, value) => {
             const inp = el(sel);
@@ -988,7 +1005,7 @@
         const totalInp = el('#fg_pt_total');
         if (totalInp) {
             const attr = Number(el('#fg_pt_attr')?.value || 0) || 0;
-            totalInp.value = String(Math.trunc(attr + per + vant + desv + mag + raca));
+            totalInp.value = String(Math.trunc(attr + per + vant + desv + mag + raca + supers));
         }
         syncXpMirror();
     }
@@ -1051,6 +1068,10 @@
                 ? { slug: armaItem.slug, nome: armaItem.nome, dano: armaItem.dano }
                 : null,
             magias: coletarMagias(),
+            supers: {
+                origem: str('#fg_supers_origem'),
+                vantagens: coletarSupers(),
+            },
             enc,
             hit,
             arma: {
@@ -1104,6 +1125,10 @@
         if (o.escudo_item && o.escudo_item.slug) setVal('#fg_escudo_slug', o.escudo_item.slug);
         if (o.arma_item && o.arma_item.slug) setVal('#fg_arma_slug', o.arma_item.slug);
         if (Array.isArray(o.magias)) preencherMagias(o.magias);
+        if (o.supers && typeof o.supers === 'object') {
+            setVal('#fg_supers_origem', o.supers.origem || '');
+            preencherSupers(o.supers.vantagens || []);
+        }
         window.__gurpsFichaExtrasCarregados = o;
         atualizarHintRaca();
         atualizarRdTotal();
@@ -1677,6 +1702,8 @@
         });
         el('#fg_arma_slug')?.addEventListener('change', aplicarArmaCatalogo);
         el('#fg_mag_add')?.addEventListener('click', () => addRowMagia());
+        el('#fg_supers_add')?.addEventListener('click', () => addRowSupers());
+        el('#fg_supers_origem')?.addEventListener('input', salvarLocal);
     });
 
     function itemCatalogoEquip(chave, slug) {
@@ -1790,11 +1817,17 @@
             extras.ambientacao === 'fantasy' ||
             str('#fg_ambientacao') === 'fantasy';
         const temMagias = Array.isArray(extras.magias) && extras.magias.length > 0;
+        const supers = Boolean(
+            extras.supers &&
+                (extras.supers.origem ||
+                    (Array.isArray(extras.supers.vantagens) && extras.supers.vantagens.length))
+        );
         if (window.GurpsFichaModulos) {
             window.GurpsFichaModulos.definir(
                 window.GurpsFichaModulos.padrao({
                     fantasy,
                     temMagias,
+                    supers,
                     salvos: extras.modulos,
                 }),
                 { silencioso: true }
@@ -1845,7 +1878,20 @@
         bump('#fg_ht_valor', mods.ht);
         bump('#fg_hp_valor', mods.pv);
         bump('#fg_fp_valor', mods.fadiga);
+        bump('#fg_will_valor', mods.vontade);
+        bump('#fg_per_valor', mods.per);
         if (raca.deslocamento) bump('#fg_mov_valor', raca.deslocamento);
+        aplicarCustosXpBasicSet();
+        const iqRacial = Math.trunc(num('#fg_iq_valor', 10));
+        if (mods.vontade) {
+            const w = el('#fg_will_valor');
+            if (w) w.value = String(iqRacial + Number(mods.vontade));
+        }
+        if (mods.per) {
+            const p = el('#fg_per_valor');
+            if (p) p.value = String(iqRacial + Number(mods.per));
+        }
+        aplicarCustosXpBasicSet();
         window.__gurpsRacaAplicada = raca.slug;
         atualizarHintRaca();
         salvarLocal();
@@ -1894,6 +1940,48 @@
         const conceito = el('#fg_conceito');
         if (conceito && !String(conceito.value || '').trim()) conceito.value = item.nome;
         salvarLocal();
+    }
+
+    function coletarSupers() {
+        return Array.from(document.querySelectorAll('.fg-row-supers')).map((row) => {
+            const nome = row.querySelector('.fg-supers-nome')?.value?.trim();
+            if (!nome) return null;
+            return {
+                nome,
+                custo: Number(row.querySelector('.fg-supers-custo')?.value || 0) || 0,
+            };
+        }).filter(Boolean);
+    }
+
+    function addRowSupers(dados) {
+        const tb = el('#fg_supers_wrap');
+        if (!tb) return;
+        const tr = document.createElement('tr');
+        tr.className = 'fg-row-supers';
+        tr.innerHTML =
+            '<td><input class="fg-supers-nome" type="text" placeholder="Super-vantagem" list="dlGurpsSupers" autocomplete="off" /></td>' +
+            '<td><input class="fg-supers-custo" type="number" value="0" /></td>' +
+            '<td><button type="button" class="ficha-btn ficha-btn--icon ficha-btn--ghost" aria-label="Remover">✕</button></td>';
+        const aplicarCatalogo = () => {
+            const nome = tr.querySelector('.fg-supers-nome').value.trim();
+            const item = (window.__gurpsSupers?.vantagens || []).find((x) => x.nome === nome);
+            if (item && item.custo != null) {
+                tr.querySelector('.fg-supers-custo').value = String(item.custo);
+            }
+            atualizarResumoPontosListas();
+        };
+        tr.querySelector('.fg-supers-nome').addEventListener('change', aplicarCatalogo);
+        tr.querySelector('.fg-supers-custo').addEventListener('input', atualizarResumoPontosListas);
+        tr.querySelector('button').addEventListener('click', () => {
+            tr.remove();
+            atualizarResumoPontosListas();
+        });
+        if (dados) {
+            tr.querySelector('.fg-supers-nome').value = dados.nome || '';
+            tr.querySelector('.fg-supers-custo').value = dados.custo != null ? dados.custo : 0;
+        }
+        tb.appendChild(tr);
+        atualizarResumoPontosListas();
     }
 
     function coletarMagias() {
@@ -1947,6 +2035,13 @@
         if (!tb) return;
         tb.innerHTML = '';
         (lista || []).forEach((m) => addRowMagia(m));
+    }
+
+    function preencherSupers(lista) {
+        const tb = el('#fg_supers_wrap');
+        if (!tb) return;
+        tb.innerHTML = '';
+        (lista || []).forEach((m) => addRowSupers(m));
     }
 
     async function popularCatalogosExtras() {

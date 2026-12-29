@@ -103,6 +103,9 @@ Recorte atual:
 - Títere: Possessão e (Aliados ou Dependentes)
 - Noção do Tempo Ampliado: incompatível com Reflexos em Combate
 - Deslocamento Ampliado (Água/Ar/Espaço): Anfíbio ou Aquático / Voo / Voo
+- Hierarquia Religiosa: Clericato
+- Hierarquia Policial: Poderes Legais
+- Regeneração: HT 10+ (inclui Recuperação Acelerada); incompatível com Recuperação Lenta
 
 O catálogo da ficha também recupera **Possessão** e **Voo**, omitidos na extração
 da tabela rápida (nomes ilegíveis no PDF).
@@ -121,7 +124,7 @@ da tabela rápida (nomes ilegíveis no PDF).
 ## Fora do escopo (fase 2)
 
 - Modificadores percentuais (ampliações/limitações) das vantagens.
-- Ampliar a tabela de pré-requisitos além do recorte já validado (HT, Títere, Deslocamento Ampliado, Noção do Tempo Ampliado).
+- Ampliar a tabela de pré-requisitos além do recorte já validado (HT, Títere, Deslocamento Ampliado, Noção do Tempo Ampliado, Hierarquia Religiosa, Hierarquia Policial, Regeneração).
 - Seletor de valor de autocontrole (`×0,5` / `×1` / `×1,5` / `×2`).
 - Limite `-75` / `-50` do RF genérico anterior (superseded pelo sumário
   do Módulo Personagens; deve ser reintroduzido só quando validado no

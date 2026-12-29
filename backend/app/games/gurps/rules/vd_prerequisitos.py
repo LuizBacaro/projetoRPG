@@ -180,6 +180,11 @@ def validar_pre_requisitos_vd(
         incompat = regra.get("incompativel_com_vantagens") or []
         if incompat and _tem_nome(nomes_v, incompat):
             erros.append(f"{nome} já inclui {', '.join(incompat)}; não compre as duas")
+        incompat_d = regra.get("incompativel_com_desvantagens") or []
+        if incompat_d and _tem_nome(nomes_d, incompat_d):
+            erros.append(
+                f"{nome} é incompatível com {', '.join(incompat_d)}; não compre as duas"
+            )
         subtipo = _subtipo_deslocamento(nome)
         if subtipo:
             sub = (regra.get("subtipos") or {}).get(subtipo) or {}

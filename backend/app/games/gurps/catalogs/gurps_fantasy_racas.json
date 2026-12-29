@@ -1,15 +1,19 @@
 {
   "meta": {
-    "fonte": "GURPS Fantasy 3e (Devir), capítulo Personagens, raças não-humanas.",
+    "fonte": "GURPS 4E Deluxe, modelos raciais (p. 260–262); raças de Yrth 3e permanecem para fichas já salvas.",
     "ambientacao": "Yrth",
     "nota_legal": "Somente custo, página e modificadores mecânicos; sem texto do livro.",
-    "edicao_origem": "3e",
+    "edicao_origem": "4e+3e",
     "uso_na_arena": "Catálogo de ambientação Fantasy sobre a ficha GURPS 4e já existente."
   },
   "racas": [
-    {"slug": "humano", "nome": "Humano", "custo": 0, "pagina": 111, "mods": {}, "rd": 0, "tracos": []},
-    {"slug": "centauro", "nome": "Centauro", "custo": 65, "pagina": 119, "mods": {"st": 3, "ht": 2, "iq": -1}, "rd": 1, "tracos": ["Prontidão +1"]},
-    {"slug": "anao", "nome": "Anão", "custo": 30, "pagina": 120, "mods": {"st": 2, "fadiga": 2}, "rd": 1, "deslocamento": -1, "tracos": ["Longevidade"]},
+    {"slug": "humano", "nome": "Humano", "custo": 0, "pagina": 261, "mods": {}, "rd": 0, "tracos": [], "edicao": "4e"},
+    {"slug": "anao_4e", "nome": "Anão (4E)", "custo": 35, "pagina": 261, "mods": {"ht": 1, "vontade": 1}, "rd": 0, "tracos": ["Artífice 1", "Detecção de Ouro", "Expectativa de Vida Ampliada 1", "Visão Noturna 5"], "edicao": "4e"},
+    {"slug": "dragao_4e", "nome": "Dragão (4E)", "custo": 260, "pagina": 261, "mods": {"st": 15, "vontade": 3, "per": 3}, "rd": 6, "tracos": ["Aptidão Mágica 0", "Ataque Adicional", "Voo Alado", "Visão Noturna 8"], "edicao": "4e"},
+    {"slug": "felinoide_4e", "nome": "Felinoide (4E)", "custo": 35, "pagina": 261, "mods": {"st": -1, "dx": 1}, "rd": 1, "tracos": ["Audição Aguçada 2", "Queda de Gato", "Reflexos em Combate", "Impulsividade"], "edicao": "4e"},
+    {"slug": "vampiro_4e", "nome": "Vampiro (4E)", "custo": 150, "pagina": 262, "mods": {"st": 6, "pv": 4, "per": 3}, "rd": 0, "tracos": ["Dominação", "Forma Alternativa", "Impossível de Matar 2", "Não Respira"], "edicao": "4e"},
+    {"slug": "centauro", "nome": "Centauro (Yrth 3E)", "custo": 65, "pagina": 119, "mods": {"st": 3, "ht": 2, "iq": -1}, "rd": 1, "tracos": ["Prontidão +1"], "edicao": "3e"},
+    {"slug": "anao", "nome": "Anão (Yrth 3E)", "custo": 30, "pagina": 120, "mods": {"st": 2, "fadiga": 2}, "rd": 1, "deslocamento": -1, "tracos": ["Longevidade"], "edicao": "3e"},
     {"slug": "elfo", "nome": "Elfo", "custo": 40, "pagina": 120, "mods": {"iq": 1, "dx": 1, "st": -1}, "rd": 0, "tracos": ["Carisma", "Aptidão Mágica +1", "Reflexos em Combate"]},
     {"slug": "elfo_negro", "nome": "Elfo Negro", "custo": 30, "pagina": 120, "mods": {"iq": 1, "dx": 1, "st": -1}, "rd": 0, "tracos": ["Intolerância"]},
     {"slug": "meio_elfo", "nome": "Meio-Elfo", "custo": 30, "pagina": 120, "mods": {"iq": 1}, "rd": 0, "tracos": ["Aptidão Mágica", "Longevidade"]},

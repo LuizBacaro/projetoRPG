@@ -28,6 +28,22 @@
       "resumo": "Já inclui Reflexos em Combate; as duas não se acumulam",
       "paginas": [73]
     },
+    "Hierarquia Religiosa": {
+      "exige_vantagens": ["Clericato"],
+      "resumo": "Clericato",
+      "paginas": [29]
+    },
+    "Hierarquia Policial": {
+      "exige_vantagens": ["Poderes Legais"],
+      "resumo": "Poderes Legais",
+      "paginas": [30]
+    },
+    "Regeneração": {
+      "atributos_minimos": { "ht": 10 },
+      "incompativel_com_desvantagens": ["Recuperação Lenta"],
+      "resumo": "HT 10+; incompatível com Recuperação Lenta",
+      "paginas": [82]
+    },
     "Deslocamento Ampliado": {
       "subtipos": {
         "agua": {

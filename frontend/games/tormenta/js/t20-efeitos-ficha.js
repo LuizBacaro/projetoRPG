@@ -113,6 +113,10 @@
         if (pmBd && tot.pm_max) {
             pmBd.textContent = `${pmBd.textContent.split('•')[0].trim()} • origem/item ${fmtSigned(tot.pm_max)} PM`;
         }
+        const tDesl = q('t20TagDesl');
+        if (tDesl && tot.deslocamento_m) {
+            tDesl.textContent = `Desl.: ${tot.deslocamento_m} m`;
+        }
     }
 
     async function atualizar(contexto) {

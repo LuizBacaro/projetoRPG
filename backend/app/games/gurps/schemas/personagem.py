@@ -177,6 +177,11 @@ class GurpsPersonagemCreate(GurpsPersonagemBase):
 class GurpsBestiarioImportRequest(BaseModel):
     slug: str = Field(..., min_length=1, max_length=80)
     nome: Optional[str] = Field(None, max_length=120)
+    base_slug: Optional[str] = Field(
+        None,
+        max_length=80,
+        description="Ficha base para modelos (vampiro, lich, zumbi, esqueleto).",
+    )
 
 
 class GurpsFantasyImportRequest(BaseModel):

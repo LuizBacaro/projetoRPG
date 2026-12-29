@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/games/dnd35/css/layout.css" />
     <link rel="stylesheet" href="/games/dnd35/css/dashboard.css?v=22" />
     <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20260724m" />
-    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261228g18" />
+    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261229g20" />
 </head>
 <body class="ficha-gurps-body">
 
@@ -269,6 +269,24 @@
                     </div>
                 </section>
 
+                <section class="ficha-block" data-modulo="supers" hidden>
+                    <h2 class="ficha-block-title">Supers</h2>
+                    <div class="ficha-block-body ficha-block-body--scroll-x">
+                        <p class="ficha-hint">Origem e super-vantagens. O custo entra no total da ficha.</p>
+                        <label class="ficha-label" for="fg_supers_origem">Origem</label>
+                        <input id="fg_supers_origem" type="text" maxlength="120" placeholder="ex.: acidente, alienígena, mutação" />
+                        <table class="ficha-skills-table">
+                            <thead>
+                                <tr><th>Super-vantagem</th><th>Custo</th><th></th></tr>
+                            </thead>
+                            <tbody id="fg_supers_wrap"></tbody>
+                        </table>
+                        <div class="ficha-lines-toolbar">
+                            <button type="button" class="ficha-btn ficha-btn--ghost" id="fg_supers_add">+ Super-vantagem</button>
+                        </div>
+                    </div>
+                </section>
+
                 <section class="ficha-block">
                     <h2 class="ficha-block-title"><span class="ficha-num">5</span> Equipamento</h2>
                     <div class="ficha-block-body">
@@ -372,6 +390,7 @@
 <datalist id="dlGurpsLiteVantagens"></datalist>
 <datalist id="dlGurpsLiteDesvantagens"></datalist>
 <datalist id="dlGurpsMagias"></datalist>
+<datalist id="dlGurpsSupers"></datalist>
 
 <script src="/js/shared/render-api-origin-boot.js?v=2"></script>
 <script src="/games/dnd35/js/config/api-url-global.js?v=2"></script>
@@ -382,8 +401,8 @@
 </script>
 <script src="../js/services/GurpsCampanhaService.js?v=20260707solic"></script>
 <script src="../js/gurps-ficha-campanha-solicitacao.js?v=20260707solic"></script>
-<script src="../js/services/GurpsPersonagemService.js?v=20261228g18"></script>
-<script src="../js/gurps-ficha-modulos.js?v=20261228g16"></script>
-<script src="../js/pages/ficha-gurps.js?v=20261228g18"></script>
+<script src="../js/services/GurpsPersonagemService.js?v=20261229g20"></script>
+<script src="../js/gurps-ficha-modulos.js?v=20261229g20"></script>
+<script src="../js/pages/ficha-gurps.js?v=20261229g20"></script>
 </body>
 </html>

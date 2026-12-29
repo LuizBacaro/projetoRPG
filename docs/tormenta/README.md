@@ -22,24 +22,21 @@ Documentação para **implementação confiável** da ficha e regras do jogo Tor
 - Prompt: [.github/prompts/levantamento-requisitos-rpg.prompt.md](../../.github/prompts/levantamento-requisitos-rpg.prompt.md)
 - Skill: [.github/skills/rpg-requirements-analysis/SKILL.md](../../.github/skills/rpg-requirements-analysis/SKILL.md)
 
-## Pausa (28 dez 2026)
+## HA-6 (29 dez 2026)
 
-Trabalho em Tormenta pausado para retomar GURPS. Estado desta janela:
+Arsenal de Heróis de Arton na ficha, com `suplemento=herois_arton`:
 
-- Branch local: `feature/tormenta-mesa-p1` (ainda sem commit). Base: descanso/0 PV + PR 140 (`033dae7`).
-- Produção (`feature/salva`): descanso/0 PV via PR 139 (`ab8c106`). O PR 140 **não** está em `feature/salva`.
-- Feito nesta branch, sem commit: RF-T12d/e conferidos na arena; backlog T12 alinhado; HA-5d (poderes de distinção no catálogo de classe, só Cavaleiro do Corvo).
-- HA-6 começou só no levantamento: PDF HA tem Tabela 3-1 (armas) e Armadura de Pedra; código ainda não mescla `armas_herois_arton.json` nem divide deslocamento por 2.
+- Armas, armaduras e escudos HA no catálogo (`equipamentos_herois_arton.json`), incluindo Adaga oposta, Escudo de vime, Brigantina e Armadura de pedra.
+- Armadura de pedra reduz o deslocamento à metade; armadura pesada comum reduz 3 m. Anão/golem com `desloc_nao_reduz_armadura_carga` não sofrem essa redução.
+- A ficha mostra o deslocamento efetivo na tag do cabeçalho, sem gravar o valor reduzido em `f_desl`.
+- Conferido na ficha local com HA ligado, sem salvar.
 
-### Próximos passos ao retomar Tormenta
+### Próximos passos de Tormenta
 
-1. Commit/PR da branch `feature/tormenta-mesa-p1` quando pedido; depois levar o que falta para `feature/salva`.
-2. HA-6a: catálogo de armas HA (Tabela 3-1) no modal de ataques, com `suplemento=herois_arton`.
-3. HA-6b: escudo de vime ainda falta no JSON; broquel/torre já existem.
-4. HA-6c: Armadura de Pedra — RD 2 já no catálogo; falta deslocamento ÷ 2.
-5. HA-5b: árvores de poderes das outras 35 distinções (só com o PDF).
-6. HA-5f: admissão só pelo mestre (P3).
-7. HA-6d/e, HA-7 e HA-8 ficam depois do arsenal.
+1. Commit/PR desta entrega quando pedido; produção continua em `feature/salva`.
+2. HA-5b: árvores de poderes das outras 35 distinções (só com o PDF).
+3. HA-5f: admissão só pelo mestre (P3).
+4. HA-6d/e, HA-7 e HA-8 ficam depois do arsenal.
 
 ## Estado atual no código
 

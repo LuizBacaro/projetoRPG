@@ -14,7 +14,7 @@ O backend GURPS segue **Lite primeiro**:
 
 | Prefixo | Descrição |
 |--------|-----------|
-| `/gurps/personagens` | CRUD da ficha (atributos, vantagens, desvantagens, perícias, totais de pontos). Catálogos: `/catalogo/lite-ficha`, `/catalogo/equipamentos`, `/catalogo/fantasy`, `/catalogo/bestiario`. Importação: `POST /importar-bestiario`, `POST /importar-fantasy-criatura`, `POST /importar-fantasy-template`. |
+| `/gurps/personagens` | CRUD da ficha (atributos, vantagens, desvantagens, perícias, totais de pontos). Catálogos: `/catalogo/lite-ficha`, `/catalogo/equipamentos`, `/catalogo/fantasy`, `/catalogo/bestiario`, `/catalogo/magias`, `/catalogo/supers`. Importação: `POST /importar-bestiario`, `POST /importar-fantasy-criatura`, `POST /importar-fantasy-template`. |
 | `/gurps/campanhas` | Campanhas (mestre/admin). Campo `mana_nivel` (Fantasy: nenhum/baixo/normal/alto/muito_alto). |
 | `/gurps/combate` | Arena: iniciar / status / avançar turno / finalizar (lista de IDs separada do combate D&D 3.5). |
 
@@ -52,7 +52,8 @@ Páginas em `frontend/games/gurps/pages/` (`dashboard.html`, `ficha-personagem.h
 - `rd` / `armadura_rd`: RD simplificada usada no fluxo de dano quando presente.
 - `armadura` / `escudo_item` / `arma_item`: itens escolhidos no catálogo Lite.
 - `ambientacao` / `raca` / `raca_custo`: GURPS genérico ou Fantasy (Yrth).
-- `modulos`: lista dos suplementos ligados na ficha (`magia`, `fantasy`; outros livros entram pelo mesmo campo).
+- `modulos`: lista dos suplementos ligados na ficha (`magia`, `fantasy`, `supers`; outros livros entram pelo mesmo campo).
+- `supers`: origem e super-vantagens do módulo Supers (`{origem, vantagens: [{nome, custo}]}`).
 - `magias`: lista `{nome, nh, custo}` da ficha.
 - `raca_aplicada`: slug da raça cujos modificadores já foram somados nos atributos.
 - `rd_raca`: RD racial somada à RD da armadura em `rd`.

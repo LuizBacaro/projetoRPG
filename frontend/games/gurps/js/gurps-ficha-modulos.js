@@ -160,9 +160,15 @@
         padrao: (ctx) => Boolean(ctx.fantasy || ctx.temMagias),
     });
     registrar({
+        id: 'supers',
+        nome: 'Supers',
+        descricao: 'Super-vantagens e origem do meta-humano.',
+        padrao: (ctx) => Boolean(ctx.supers),
+    });
+    registrar({
         id: 'fantasy',
         nome: 'Fantasy (Yrth)',
-        descricao: 'Raças e modelos de personagem de Yrth.',
+        descricao: 'Modelos raciais 4E e raças de Yrth.',
         padrao: (ctx) => Boolean(ctx.fantasy),
         marca: {
             icone: '🏰',
