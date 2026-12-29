@@ -36,7 +36,7 @@ Com `suplemento=herois_arton`:
 
 ### Produção (29 dez 2026)
 
-HA-5 a HA-8 estão em `feature/salva` (`46db436`, PR #147). Smoke só leitura: dashboard, ficha, grimório MB, regras opcionais da campanha e painel de Domínios. Ainda não havia domínio cadastrado em produção.
+HA-5 a HA-8 estão em `feature/salva` (`46db436`, PR #147). O PR #148 só registrou a pausa. Smoke só leitura: dashboard, ficha, grimório MB, regras opcionais da campanha e painel de Domínios. Ainda não havia domínio cadastrado em produção.
 
 ### Próximos passos de Tormenta
 

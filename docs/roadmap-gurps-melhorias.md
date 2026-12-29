@@ -94,9 +94,9 @@
 
 #### Produção (29 dez 2026, após o PR #147)
 
-- `feature/salva` está em `46db436` (merge do PR #147). CI/CD `52540681855` passou, inclusive o deploy de produção.
+- `feature/salva` recebeu o produto do PR #147 (`46db436`) e, em seguida, as notas de pausa do PR #148 (`53acae8`). CI/CD `52540681855` passou, inclusive o deploy de produção.
 - Smoke só leitura: hub com um único GURPS; ficha de Edmund Greeley no layout novo; bestiário com 152 criaturas; Tormenta HA com ficha, grimório, regras opcionais e painel de Domínios.
-- O commit de pausa `cda6463` ficou só em `feature/gurps-tormenta-restante`. Esta retomada parte de `feature/salva`.
+- Esta retomada parte de `feature/salva` já com o produto HA/GURPS publicado.
 
 #### Próximos passos desta retomada
 
