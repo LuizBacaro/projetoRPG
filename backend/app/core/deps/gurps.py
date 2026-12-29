@@ -101,5 +101,6 @@ def get_gurps_combate_service(
     personagem_repo: GurpsPersonagemRepository = Depends(
         get_gurps_personagem_repository
     ),
+    campanha_repo: GurpsCampanhaRepository = Depends(get_gurps_campanha_repository),
 ) -> GurpsCombateService:
-    return GurpsCombateService(combate_repo, personagem_repo)
+    return GurpsCombateService(combate_repo, personagem_repo, campanha_repo)

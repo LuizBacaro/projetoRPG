@@ -18,6 +18,7 @@ from app.games.gurps.models.personagem import (
     GurpsPersonagemVantagem,
 )
 from app.games.gurps.ports import GurpsPersonagemRepositoryProtocol
+from app.games.gurps.rules.magia import validar_pre_requisitos_magias
 from app.games.gurps.rules.vd_prerequisitos import validar_pre_requisitos_vd
 from app.games.gurps.schemas.personagem import (
     GurpsPersonagemCreate,
@@ -98,6 +99,24 @@ class GurpsPersonagemService:
             dx_valor=dx,
             iq_valor=iq,
             ht_valor=ht,
+        )
+        if erros:
+            raise DadosInvalidos("; ".join(erros))
+
+    def _validar_pre_requisitos_magias(
+        self,
+        *,
+        extras: dict | None,
+        vantagens: List[dict],
+        iq: int,
+    ) -> None:
+        extras_dict = extras if isinstance(extras, dict) else {}
+        magias = extras_dict.get("magias")
+        erros = validar_pre_requisitos_magias(
+            magias=magias if isinstance(magias, list) else [],
+            vantagens=vantagens,
+            extras=extras_dict,
+            iq=iq,
         )
         if erros:
             raise DadosInvalidos("; ".join(erros))
@@ -254,6 +273,11 @@ class GurpsPersonagemService:
             dx=payload.dx_valor,
             iq=payload.iq_valor,
             ht=payload.ht_valor,
+        )
+        self._validar_pre_requisitos_magias(
+            extras=payload.extras if isinstance(payload.extras, dict) else {},
+            vantagens=[v.model_dump() for v in (payload.vantagens or [])],
+            iq=payload.iq_valor,
         )
 
         ent = GurpsPersonagem(
@@ -473,6 +497,16 @@ class GurpsPersonagemService:
             dx=ent.dx_valor or 0,
             iq=ent.iq_valor or 0,
             ht=ent.ht_valor or 0,
+        )
+        extras_atuais = (
+            extras
+            if extras is not None
+            else (ent.extras_json if isinstance(ent.extras_json, dict) else {})
+        )
+        self._validar_pre_requisitos_magias(
+            extras=extras_atuais if isinstance(extras_atuais, dict) else {},
+            vantagens=vantagens_atuais,
+            iq=ent.iq_valor or 0,
         )
 
         commit_with_rollback(self.repo.db)

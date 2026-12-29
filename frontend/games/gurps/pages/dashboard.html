@@ -250,6 +250,7 @@
                                                 <option value="fazer_nada">Fazer Nada</option>
                                                 <option value="ataque">Ataque</option>
                                                 <option value="defesa_total">Defesa Total</option>
+                                                <option value="concentrar">Concentrar</option>
                                             </select>
                                         </div>
                                     </div>
@@ -265,6 +266,15 @@
                                     </div>
                                     <div class="gurps-arena-postura-control">
                                         <button type="button" class="gurps-arena-qa" id="arenaBtnEsforco">Gastar 1 PF (esforço)</button>
+                                    </div>
+                                    <div class="gurps-arena-postura-control">
+                                        <label for="arenaMagiaSelect" class="gurps-arena-postura-label">Grimório</label>
+                                        <div class="gurps-arena-postura-row">
+                                            <select id="arenaMagiaSelect" class="gurps-arena-postura-select">
+                                                <option value="">Magia da ficha</option>
+                                            </select>
+                                            <button type="button" class="gurps-arena-qa" id="arenaBtnConjurar">Conjurar</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -440,12 +450,12 @@
 </script>
 <script src="/games/dnd35/js/ui/ModalConfirm.js"></script>
 <script src="/js/shared/personagem-rotulo.js?v=1"></script>
-<script src="../js/services/GurpsPersonagemService.js?v=20261228g4"></script>
+<script src="../js/services/GurpsPersonagemService.js?v=20261228g18"></script>
 <script src="../js/gurps-bestiario-import.js?v=20261228g5"></script>
 <script src="../js/gurps-fantasy-yrth-import.js?v=20261228g4"></script>
 <script src="../js/services/GurpsCampanhaService.js?v=20260707solic"></script>
 <script src="../js/gurps-dashboard-solicitacoes-campanha.js?v=20260708pedidos"></script>
-<script src="../js/services/GurpsCombateService.js"></script>
+<script src="../js/services/GurpsCombateService.js?v=20261228g18"></script>
 <script>
 (function () {
     const perfil = AuthService.getPerfil();
@@ -676,6 +686,7 @@
             manobraSelect.value = p.manobra_atual;
             manobraSelect.dataset.syncing = '0';
         }
+        preencherGrimorioArena(p);
         const condBox = document.getElementById('arenaCondicaoAtual');
         if (condBox) {
             const cond = p.condicao_atual || 'normal';
@@ -956,6 +967,18 @@
         return ativo.dano_impacto ? String(ativo.dano_impacto).trim() : '';
     }
 
+    function preencherGrimorioArena(ativo) {
+        const sel = document.getElementById('arenaMagiaSelect');
+        if (!sel) return;
+        const magias = ativo && ativo.extras && Array.isArray(ativo.extras.magias) ? ativo.extras.magias : [];
+        const atual = sel.value;
+        sel.innerHTML = '<option value="">Magia da ficha</option>' + magias
+            .filter((mag) => mag && mag.nome)
+            .map((mag) => `<option value="${escapeHtml(mag.nome)}">${escapeHtml(mag.nome)} · NH ${mag.nh ?? '—'} · ${mag.custo ?? 0} PF</option>`)
+            .join('');
+        if (atual && Array.from(sel.options).some((o) => o.value === atual)) sel.value = atual;
+    }
+
     function preencherNhModalArena(ativo) {
         const pick = document.getElementById('arenaActionNhPick');
         const nhInput = document.getElementById('arenaActionNh');
@@ -992,6 +1015,24 @@
             await refreshArena();
         } catch (e) {
             Toast.error(e.message || 'Falha ao definir manobra.');
+        }
+    });
+
+    document.getElementById('arenaBtnConjurar')?.addEventListener('click', async () => {
+        const nome = String(document.getElementById('arenaMagiaSelect')?.value || '').trim();
+        if (!nome) {
+            Toast.error('Escolha uma magia do grimório.');
+            return;
+        }
+        try {
+            const out = await kb.conjurar({ nome_magia: nome });
+            const teste = out.teste || {};
+            const resultado = teste.sucesso ? 'sucesso' : 'fracasso';
+            const msg = `${out.nome_magia}: ${resultado} (${teste.total} vs NH ${out.nh_efetivo}). PF ${out.fadiga_antes} → ${out.fadiga_depois}.`;
+            Toast[teste.sucesso ? 'success' : 'info'](msg);
+            await refreshArena();
+        } catch (e) {
+            Toast.error(e.message || 'Falha ao conjurar.');
         }
     });
 

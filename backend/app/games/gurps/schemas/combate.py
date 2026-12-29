@@ -10,7 +10,7 @@ class GurpsIniciarCombateRequest(BaseModel):
 
 
 class GurpsDefinirManobraRequest(BaseModel):
-    manobra: Literal["fazer_nada", "ataque", "defesa_total"] = Field(
+    manobra: Literal["fazer_nada", "ataque", "defesa_total", "concentrar"] = Field(
         ...,
         description="Manobra do personagem ativo no turno atual.",
     )
@@ -60,6 +60,19 @@ class GurpsAjustePvRequest(BaseModel):
     delta_pv: int = Field(
         ...,
         description="Ajuste de PV no alvo. Positivo cura, negativo causa dano direto.",
+    )
+
+
+class GurpsConjurarRequest(BaseModel):
+    nome_magia: str = Field(..., min_length=1, max_length=120)
+    custo_pf: int | None = Field(
+        None,
+        ge=0,
+        le=40,
+        description="Custo em PF desta conjuração. Se omitido, usa o custo da ficha ou do grimório.",
+    )
+    dados: List[int] | None = Field(
+        None, description="Opcional para debug/teste determinístico (3 dados 1..6)."
     )
 
 

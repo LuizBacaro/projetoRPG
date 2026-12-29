@@ -68,7 +68,7 @@
 
 #### O que ainda falta (pos-Lite)
 
-1. **Magia completa:** a ficha lista magias (nome/NH/custo). Falta grimório do livro de magia e conjuração na arena.
+1. **Magia completa:** grimório mecânico (93 magias), validação de Aptidão Mágica/pré-requisitos e conjuração na arena (Concentrar, 3d6, PF, mana).
 2. Pré-requisitos de V/D: recorte inicial validado (HT, Títere, Deslocamento Ampliado, Noção do Tempo Ampliado).
 3. Requisitos `.cursor/requisitos/gurps/*.md` reescritos para GURPS 4E (3d6).
 4. Smoke da ficha e da arena GURPS no ambiente local/produção.
@@ -88,7 +88,8 @@
 - Pré-requisitos de vantagens/desvantagens (recorte Personagens) na API e na ficha.
 - Requisitos GURPS reescritos para 4E (sem d20).
 
-- Proximo recomendado: grimório de magia e conjuração na arena.
+- Grimório e conjuração na arena (catálogo, ficha, Concentrar + 3d6 + PF + mana).
+- Proximo recomendado: smoke local/produção da ficha, arena e catálogo lite-ficha.
 
 ### Cruzamento com a “Ficha Aprimorada” (PDF no repo)
 

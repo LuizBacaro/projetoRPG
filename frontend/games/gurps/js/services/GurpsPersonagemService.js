@@ -90,6 +90,11 @@ class GurpsPersonagemService {
         return this._handleResponse(res, 'Erro ao carregar catálogo Lite');
     }
 
+    async catalogoMagias() {
+        const res = await fetch(this._url('/catalogo/magias'), { headers: this._headers(false) });
+        return this._handleResponse(res, 'Erro ao carregar grimório');
+    }
+
     async catalogoEquipamentos() {
         const res = await fetch(this._url('/catalogo/equipamentos'), { headers: this._headers(false) });
         return this._handleResponse(res, 'Erro ao carregar equipamentos');
