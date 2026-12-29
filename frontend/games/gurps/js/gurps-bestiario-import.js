@@ -25,6 +25,35 @@
     let detalheAtual = null;
     let debounceTimer = null;
     let total = 0;
+    let basesCache = null;
+
+    async function popularBases() {
+        const sel = q('gurpsBestiarioBase');
+        if (!sel || !service) return;
+        if (!basesCache) {
+            try {
+                const data = await service.catalogoBestiario({ limit: 300 });
+                basesCache = (data.itens || []).filter(
+                    (item) => item.importavel && !item.modelo && item.classe !== 'Modelo'
+                );
+            } catch (_e) {
+                basesCache = [];
+            }
+        }
+        const atual = sel.value;
+        sel.innerHTML = '';
+        const humano = document.createElement('option');
+        humano.value = 'humano_padrao';
+        humano.textContent = 'Humano padrão (10 em tudo)';
+        sel.appendChild(humano);
+        basesCache.forEach((item) => {
+            const opt = document.createElement('option');
+            opt.value = item.slug;
+            opt.textContent = item.nome;
+            sel.appendChild(opt);
+        });
+        if (atual) sel.value = atual;
+    }
 
     function preencherClasses() {
         const sel = q('gurpsBestiarioClasse');
@@ -88,20 +117,34 @@
                   )
                   .join('')}</tbody></table>`
             : '<p class="gurps-bestiario-hint">Sem ataques catalogados.</p>';
-        const modelo = det.importavel === false;
+        const modelo = Boolean(det.modelo) || det.classe === 'Modelo';
+        const baseWrap = q('gurpsBestiarioBaseWrap');
+        const baseSel = q('gurpsBestiarioBase');
+        if (baseWrap) baseWrap.hidden = !modelo;
+        if (baseSel && modelo) {
+            void popularBases().then(() => {
+                baseSel.value = det.base_padrao || 'humano_padrao';
+            });
+        }
+        const mods = det.mods && typeof det.mods === 'object' ? det.mods : {};
+        const modsTxt = Object.keys(mods)
+            .map((k) => `${k.toUpperCase()} ${mods[k] > 0 ? '+' : ''}${mods[k]}`)
+            .join(', ');
         host.innerHTML = `
             <h4 class="gurps-bestiario-prev-nome">${esc(det.nome)}</h4>
             <p class="gurps-bestiario-prev-meta">${esc(det.classe || '')}${det.pagina ? ` · p. ${esc(det.pagina)}` : ''}${det.pontos != null ? ` · ${esc(det.pontos)} pts` : ''}</p>
             ${
                 modelo
-                    ? '<p class="gurps-bestiario-aviso">Modelo do livro: use como referência e monte a ficha base na mesa.</p>'
+                    ? `<p class="gurps-bestiario-aviso">Modelo: aplica os modificadores sobre a ficha base escolhida.</p>
+            ${modsTxt ? `<p class="gurps-bestiario-prev-linha">${esc(modsTxt)}</p>` : ''}
+            ${det.rd ? `<p class="gurps-bestiario-prev-linha">RD extra ${esc(det.rd)}</p>` : ''}`
                     : `<p class="gurps-bestiario-prev-linha">ST ${esc(det.st)} · DX ${esc(det.dx)} · IQ ${esc(det.iq)} · HT ${esc(det.ht)}</p>
             <p class="gurps-bestiario-prev-linha">PV ${esc(det.pv)} · PF ${esc(det.pf)} · VB ${esc(det.vb)} · Esq ${esc(det.esquiva)} · RD ${esc(det.rd ?? 0)}</p>
             ${atqHtml}`
             }
             ${det.nota ? `<p class="gurps-bestiario-hint">${esc(det.nota)}</p>` : ''}
         `;
-        if (btn) btn.disabled = modelo;
+        if (btn) btn.disabled = modelo ? det.importavel === false : det.importavel === false;
     }
 
     async function buscar() {
@@ -148,7 +191,13 @@
         if (btn) btn.disabled = true;
         try {
             const nome = q('gurpsBestiarioNome')?.value?.trim() || '';
-            const criado = await service.importarBestiario(detalheAtual.slug, nome || undefined);
+            const modelo = Boolean(detalheAtual.modelo) || detalheAtual.classe === 'Modelo';
+            const base = modelo ? q('gurpsBestiarioBase')?.value || detalheAtual.base_padrao : undefined;
+            const criado = await service.importarBestiario(
+                detalheAtual.slug,
+                nome || undefined,
+                base
+            );
             if (typeof Toast !== 'undefined' && Toast.success) {
                 Toast.success(`${criado.nome} entrou na mesa como monstro.`);
             }
@@ -157,7 +206,7 @@
         } catch (e) {
             if (typeof Toast !== 'undefined' && Toast.error) Toast.error(e.message || 'Falha ao importar');
         } finally {
-            if (btn) btn.disabled = detalheAtual?.importavel === false;
+            if (btn) btn.disabled = !detalheAtual || detalheAtual.importavel === false;
         }
     }
 

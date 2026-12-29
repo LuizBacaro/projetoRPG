@@ -340,13 +340,14 @@ class TormentaRegrasService {
 
     /**
      * Catálogo de armaduras / proteção (paginação + busca).
-     * @param {{ q?: string, skip?: number, limit?: number }} params
+     * @param {{ q?: string, skip?: number, limit?: number, suplemento?: string }} params
      */
     async listarArmadurasProtecaoCatalogo(params = {}) {
         const sp = new URLSearchParams();
         if (params.q) sp.set('q', params.q);
         if (params.skip != null) sp.set('skip', String(params.skip));
         if (params.limit != null) sp.set('limit', String(params.limit));
+        if (params.suplemento) sp.set('suplemento', String(params.suplemento).trim());
         const qs = sp.toString();
         const res = await fetch(this._urlArmadurasProtecao() + (qs ? `?${qs}` : ''), { headers: this._headers() });
         return this._handleJson(res, 'Erro ao carregar catálogo de armaduras');

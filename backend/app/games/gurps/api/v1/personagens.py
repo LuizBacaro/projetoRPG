@@ -16,6 +16,7 @@ from app.games.gurps.catalogs.equipamentos_lite import (
 from app.games.gurps.catalogs.fantasy_catalog import carregar_catalogo_fantasy
 from app.games.gurps.catalogs.lite_catalog import carregar_catalogo_lite_ficha
 from app.games.gurps.catalogs.magias_catalog import carregar_catalogo_magias
+from app.games.gurps.catalogs.supers_catalog import carregar_catalogo_supers
 from app.games.gurps.schemas.personagem import (
     GurpsBestiarioImportRequest,
     GurpsFantasyImportRequest,
@@ -110,6 +111,14 @@ def catalogo_fantasy(
     return carregar_catalogo_fantasy()
 
 
+@router.get("/catalogo/supers")
+def catalogo_supers(
+    _: Usuario = Depends(get_usuario_atual),
+):
+    """Super-vantagens mecânicas do módulo Supers (3E)."""
+    return carregar_catalogo_supers()
+
+
 @router.get("/catalogo/bestiario")
 def catalogo_bestiario(
     q: Optional[str] = None,
@@ -152,7 +161,9 @@ def importar_bestiario(
     usuario_atual: Usuario = Depends(get_usuario_atual),
 ):
     try:
-        return service.importar_do_bestiario(usuario_atual, payload.slug, payload.nome)
+        return service.importar_do_bestiario(
+            usuario_atual, payload.slug, payload.nome, payload.base_slug
+        )
     except (ArenaBaseException, DadosInvalidos) as e:
         code = getattr(e, "status_code", 422)
         raise HTTPException(status_code=code, detail=getattr(e, "message", str(e)))

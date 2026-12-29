@@ -105,6 +105,11 @@ class GurpsPersonagemService {
         return this._handleResponse(res, 'Erro ao carregar catálogo Fantasy');
     }
 
+    async catalogoSupers() {
+        const res = await fetch(this._url('/catalogo/supers'), { headers: this._headers(false) });
+        return this._handleResponse(res, 'Erro ao carregar catálogo Supers');
+    }
+
     async catalogoBestiario(params = {}) {
         const q = new URLSearchParams();
         if (params.q) q.set('q', params.q);
@@ -128,9 +133,10 @@ class GurpsPersonagemService {
         return this._handleResponse(res, 'Criatura não encontrada no bestiário');
     }
 
-    async importarBestiario(slug, nome) {
+    async importarBestiario(slug, nome, baseSlug) {
         const body = { slug: String(slug || '').trim() };
         if (nome) body.nome = String(nome).trim();
+        if (baseSlug) body.base_slug = String(baseSlug).trim();
         const res = await fetch(this._url('/importar-bestiario'), {
             method: 'POST',
             headers: this._headers(true),

@@ -68,13 +68,10 @@
 
 #### O que ainda falta (pos-Lite)
 
-1. **Magia completa:** grimório mecânico (93 magias), validação de Aptidão Mágica/pré-requisitos e conjuração na arena (Concentrar, 3d6, PF, mana).
-2. Pré-requisitos de V/D: recorte inicial validado (HT, Títere, Deslocamento Ampliado, Noção do Tempo Ampliado).
-3. Requisitos `.cursor/requisitos/gurps/*.md` reescritos para GURPS 4E (3d6).
-4. Smoke da ficha e da arena GURPS no ambiente local/produção.
-5. Checklist operacional §8.1 (catálogo `lite-ficha` em produção) continua aberta.
-6. Fantasy: mana na campanha e importação de criatura/template como NPC — feito nesta sequência.
-7. Bestiário 1 já importa monstros na mesa. Modelos (vampiro, lich, zumbi, esqueleto) ainda pedem ficha base.
+1. Checklist operacional §8.1 (catálogo `lite-ficha` em produção) continua aberta: o smoke de 29 dez 2026 conferiu a UI autenticada; o campo `meta` da API autenticada ainda não foi lido.
+2. Ampliar pré-requisitos de V/D além do recorte atual (HT, Títere, Deslocamento Ampliado, Noção do Tempo Ampliado, Hierarquia Religiosa, Hierarquia Policial, Regeneração).
+3. Fantasy 4E: Deluxe + Personagens só trazem os modelos raciais Anão, Dragão, Felinoide e Vampiro; as raças de Yrth 3E permanecem no catálogo.
+4. Supers: catálogo mecânico (nome/custo) na mesma ficha; ampliações, limitações e poderes 3E ainda não entram.
 
 #### Feito nesta retomada (28 dez 2026)
 
@@ -88,8 +85,12 @@
 - Pré-requisitos de vantagens/desvantagens (recorte Personagens) na API e na ficha.
 - Requisitos GURPS reescritos para 4E (sem d20).
 
-- Grimório e conjuração na arena (catálogo, ficha, Concentrar + 3d6 + PF + mana).
-- Proximo recomendado: smoke local/produção da ficha, arena e catálogo lite-ficha.
+- Grimório e conjuração na arena (catálogo, ficha, Concentrar + 3d6 + PF + mana). Publicado em `feature/salva` (PR #145) e conferido em produção em 29 dez 2026, só leitura.
+- Modelos do Bestiário 1 (morto-vivo, lacedon, lívido, lich, vampiro, esqueleto, zumbi) aplicam modificadores sobre uma ficha base.
+- Pré-requisitos extras: Hierarquia Religiosa, Hierarquia Policial, Regeneração.
+- Raças Fantasy 4E do Deluxe na mesma lista das raças de Yrth.
+- Módulo Supers na ficha GURPS (`/catalogo/supers`).
+- Proximo recomendado: commit/PR desta branch quando pedido; depois smoke de produção dos itens 3–6.
 
 ### Cruzamento com a “Ficha Aprimorada” (PDF no repo)
 

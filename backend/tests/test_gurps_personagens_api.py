@@ -591,7 +591,7 @@ def test_catalogo_fantasy_traz_racas_de_yrth(gurps_personagens_db):
     assert r.status_code == 200, r.text
     body = r.json()
     slugs = {item["slug"] for item in body["racas"]}
-    assert {"humano", "elfo", "anao", "orc", "halfling"} <= slugs
+    assert {"humano", "elfo", "anao", "orc", "halfling", "anao_4e"} <= slugs
     elfo = next(item for item in body["racas"] if item["slug"] == "elfo")
     assert elfo["custo"] == 40
     assert elfo["mods"]["dx"] == 1
@@ -729,15 +729,33 @@ def test_mestre_importa_lobo_atroz(gurps_mestre_e_jogadores_db):
     assert body["extras"]["bestiario_slug"] == "lobo_atroz"
 
 
-def test_mestre_nao_importa_modelo_vampiro(gurps_mestre_e_jogadores_db):
+def test_mestre_importa_modelo_vampiro_sobre_humano(gurps_mestre_e_jogadores_db):
     SessionLocal, mestre, _, _ = gurps_mestre_e_jogadores_db
     client = _build_client(SessionLocal, _usuario(mestre))
     r = client.post(
         "/api/v1/gurps/personagens/importar-bestiario",
-        json={"slug": "vampiro"},
+        json={"slug": "vampiro", "base_slug": "humano_padrao"},
     )
-    assert r.status_code == 400
-    assert "modelo" in str(r.json().get("detail", "")).lower()
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["tipo"] == "monstro"
+    assert body["st_valor"] == 16
+    assert body["dx_valor"] == 12
+    assert body["extras"]["bestiario_modelo"] is True
+    assert body["extras"]["bestiario_base"] == "humano_padrao"
+
+
+def test_mestre_importa_lacedon_sobre_carnical(gurps_mestre_e_jogadores_db):
+    SessionLocal, mestre, _, _ = gurps_mestre_e_jogadores_db
+    client = _build_client(SessionLocal, _usuario(mestre))
+    r = client.post(
+        "/api/v1/gurps/personagens/importar-bestiario",
+        json={"slug": "lacedon"},
+    )
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["st_valor"] == 13
+    assert body["extras"]["bestiario_base"] == "carnical"
 
 
 def test_jogador_nao_importa_fantasy_criatura(gurps_personagens_db):

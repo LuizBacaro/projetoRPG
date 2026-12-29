@@ -397,6 +397,38 @@ def agregar_efeitos_ficha(
         if nome:
             _processar(efeitos_de_item_catalogo(nome))
 
+    from app.games.tormenta.rules.deslocamento_armadura_t20 import (
+        deslocamento_com_armadura,
+    )
+
+    base_desl = fj.get("deslocamento_m")
+    if base_desl is None:
+        bruto = str(fj.get("deslocamento") or "")
+        digitos = "".join(c for c in bruto if c.isdigit())
+        base_desl = int(digitos) if digitos else 0
+    protecao = list(fj.get("armaduras_protecao") or [])
+    ignora_armadura = bool(fj.get("desloc_nao_reduz_armadura_carga"))
+    efetivo = (
+        int(base_desl or 0)
+        if ignora_armadura
+        else deslocamento_com_armadura(int(base_desl or 0), protecao)
+    )
+    if int(base_desl or 0):
+        bonus = int(totais.get("deslocamento_m") or 0)
+        totais["deslocamento_m"] = efetivo + bonus
+        if efetivo != int(base_desl or 0):
+            fontes.append(
+                {
+                    "id": "deslocamento_armadura",
+                    "rotulo": (
+                        "Armadura de pedra — deslocamento à metade"
+                        if efetivo == int(base_desl or 0) // 2
+                        else "Armadura pesada — deslocamento −3 m"
+                    ),
+                    "desvantagem": True,
+                }
+            )
+
     return {
         "fontes": fontes,
         "totais": totais,

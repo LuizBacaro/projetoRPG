@@ -1881,7 +1881,7 @@
 <script src="/games/tormenta/js/t20-atributos-geracao.js?v=20260707v13attr"></script>
 <script src="/games/tormenta/js/t20-atributos-ui.js?v=20260707v13attr"></script>
 <script src="/games/tormenta/js/t20-atributos-resumo.js?v=20260707v13attr"></script>
-<script src="/games/tormenta/js/services/TormentaRegrasService.js?v=20261228ha5d"></script>
+<script src="/games/tormenta/js/services/TormentaRegrasService.js?v=20261229ha6"></script>
 <script src="/games/tormenta/js/services/TormentaGrimorioService.js?v=20260614grimorioPolish"></script>
 <script src="/games/tormenta/js/t20-ficha-mb-extras.js?v=20260515"></script>
 <script src="/games/tormenta/js/t20-tracos-raciais.js?v=20260726defesa"></script>
@@ -1898,7 +1898,7 @@
 <script src="/games/tormenta/js/t20-percepcao-passiva.js?v=20260710c"></script>
 <script src="/games/tormenta/js/t20-breakdown-ficha.js?v=20260728itensPer"></script>
 <script src="/games/tormenta/js/t20-habilidades-origem.js?v=20260729habilidadesOrigem"></script>
-<script src="/games/tormenta/js/t20-efeitos-ficha.js?v=20260729habilidadesOrigem"></script>
+<script src="/games/tormenta/js/t20-efeitos-ficha.js?v=20261229ha6"></script>
 <script src="/games/tormenta/js/t20-reliquias-ficha.js?v=20260729ha"></script>
 <script src="/games/tormenta/js/t20-compendium-dnd.js?v=20260710f"></script>
 <script src="/games/tormenta/js/t20-progressao-pv.js?v=20261228pvmax"></script>
@@ -1906,7 +1906,7 @@
 <script src="/games/tormenta/js/t20-multiclasse-v13.js?v=20260704ha3"></script>
 <script src="/games/tormenta/js/t20-dinheiro-tabela-v13.js?v=20260629mc"></script>
 <script src="/games/tormenta/js/t20-subir-nivel.js?v=20260725wizard"></script>
-<script src="/games/tormenta/js/t20-ataques-modal.js?v=20260725ataques3"></script>
+<script src="/games/tormenta/js/t20-ataques-modal.js?v=20261229ha6"></script>
 <script src="/games/tormenta/js/t20-pericias-orcamento.js?v=20260707v13attr"></script>
 <script src="/games/tormenta/js/t20-pericias-classe.js?v=20260629"></script>
 <script src="/games/tormenta/js/t20-poderes-v13.js?v=20261228ha5d"></script>
@@ -4713,7 +4713,12 @@
         if (!window.T20ProficienciaArma || !window.T20RegraVersao?.isV13(getRegraVersaoAtiva())) return;
         try {
             const svc = new TormentaRegrasService();
-            const data = await svc.listarEquipamentosCatalogo({ limit: 200 });
+            const params = { limit: 200 };
+            if (typeof t20GetSuplementoFichaAtivo === 'function') {
+                const sup = t20GetSuplementoFichaAtivo();
+                if (sup) params.suplemento = sup;
+            }
+            const data = await svc.listarEquipamentosCatalogo(params);
             window.T20ProficienciaArma.registrarMapaProfArmas(data.itens || []);
         } catch (_e) {
             /* mapa estático do overlay permanece */
@@ -4961,11 +4966,16 @@
         const svc = new TormentaRegrasService();
         const busca = (q('t20ArmadurasProtecaoBusca') && q('t20ArmadurasProtecaoBusca').value.trim()) || '';
         if (reset) t20CatalogoArmadurasSkip = 0;
-        const data = await svc.listarArmadurasProtecaoCatalogo({
+        const paramsArm = {
             q: busca,
             skip: t20CatalogoArmadurasSkip,
             limit: 30,
-        });
+        };
+        if (typeof t20GetSuplementoFichaAtivo === 'function') {
+            const sup = t20GetSuplementoFichaAtivo();
+            if (sup) paramsArm.suplemento = sup;
+        }
+        const data = await svc.listarArmadurasProtecaoCatalogo(paramsArm);
         const itens = data.itens || [];
         t20CatalogoArmadurasTotal = typeof data.total === 'number' ? data.total : itens.length;
         if (reset) t20CatalogoArmadurasCache = itens;
@@ -5831,11 +5841,16 @@
         if (ld) ld.style.display = '';
         const svcRegras = new TormentaRegrasService();
         try {
-            const data = await svcRegras.listarEquipamentosCatalogo({
+            const paramsEquip = {
                 q: query,
                 skip: _equipCatalogSkip,
                 limit: _equipCatalogLimit,
-            });
+            };
+            if (typeof t20GetSuplementoFichaAtivo === 'function') {
+                const sup = t20GetSuplementoFichaAtivo();
+                if (sup) paramsEquip.suplemento = sup;
+            }
+            const data = await svcRegras.listarEquipamentosCatalogo(paramsEquip);
             const itens = data.itens || [];
             _equipCatalogTotal = typeof data.total === 'number' ? data.total : itens.length;
             let pag = lista.querySelector('.talentos-paginacao--lista');
@@ -8392,7 +8407,15 @@
         };
     }
     // Contrato mínimo para módulos externos de regras; evita expor o payload HTTP completo.
-    window.t20MontarFichaJsonEfeitos = () => extrairFichaJson();
+    window.t20MontarFichaJsonEfeitos = () => {
+        const fj = extrairFichaJson() || {};
+        fj.deslocamento = (q('f_desl') && q('f_desl').value) || fj.deslocamento || '';
+        const cache = window.__t20TracosRaciaisCadCache;
+        if (cache && cache.desloc_nao_reduz_armadura_carga) {
+            fj.desloc_nao_reduz_armadura_carga = true;
+        }
+        return fj;
+    };
 
     function preencherForm(p) {
         _t20RdLegado = p.rd != null && p.rd !== undefined ? String(p.rd) : '';

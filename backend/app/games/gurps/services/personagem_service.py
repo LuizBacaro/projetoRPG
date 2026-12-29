@@ -353,10 +353,13 @@ class GurpsPersonagemService:
         usuario: Usuario,
         slug: str,
         nome_override: Optional[str] = None,
+        base_slug: Optional[str] = None,
     ) -> GurpsPersonagemResponse:
         from app.games.gurps.rules.bestiario_import import mapear_bestiario_para_create
 
-        payload = mapear_bestiario_para_create(slug, nome_override=nome_override)
+        payload = mapear_bestiario_para_create(
+            slug, nome_override=nome_override, base_slug=base_slug
+        )
         return self.criar(usuario, payload)
 
     def importar_fantasy_criatura(
