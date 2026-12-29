@@ -1,6 +1,7 @@
 {
   "_meta": {
-    "fonte": "T20-Herois-de-Arton-v1-1.pdf Cap.3 p.256–277"
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf Cap.3 p.256–277",
+    "nota": "Relíquias com efeitos mecânicos e nomes dos itens específicos. Texto integral permanece no livro."
   },
   "itens": [
     {
@@ -62,6 +63,360 @@
           "pagina": 262
         }
       ]
+    },
+    {
+      "slug": "clava_de_lava",
+      "nome": "Clava de Lava",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 259,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "adaga_da_bruma",
+      "nome": "Adaga da Bruma",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 259,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "arco_das_sombras",
+      "nome": "Arco das Sombras",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 259,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "espada_da_tempestade",
+      "nome": "Espada da Tempestade",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 259,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "arco_do_crepusculo",
+      "nome": "Arco do Crepúsculo",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 259,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "espada_do_guardiao",
+      "nome": "Espada do Guardião",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 259,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "azagaia_fantasma",
+      "nome": "Azagaia Fantasma",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 259,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "espada_solar",
+      "nome": "Espada Solar",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 259,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "besta_estelar",
+      "nome": "Besta Estelar",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 259,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "machado_da_natureza",
+      "nome": "Machado da Natureza",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 260,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "machado_do_abismo",
+      "nome": "Machado do Abismo",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 260,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "machado_do_vulcao",
+      "nome": "Machado do Vulcão",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 260,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "martelo_da_terra",
+      "nome": "Martelo da Terra",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 260,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "martelo_do_tita",
+      "nome": "Martelo do Titã",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 260,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "punhal_das_profundezas",
+      "nome": "Punhal das Profundezas",
+      "categoria": "arma",
+      "custo": "—",
+      "pagina": 260,
+      "descricao_resumo": "Item mágico HA (arma).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "armadura_do_inverno_perene",
+      "nome": "Armadura do Inverno Perene",
+      "categoria": "armadura",
+      "custo": "—",
+      "pagina": 261,
+      "descricao_resumo": "Item mágico HA (armadura).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "cota_da_serpente_marinha",
+      "nome": "Cota da Serpente Marinha",
+      "categoria": "armadura",
+      "custo": "—",
+      "pagina": 261,
+      "descricao_resumo": "Item mágico HA (armadura).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "couraca_do_guardiao_celeste",
+      "nome": "Couraça do Guardião Celeste",
+      "categoria": "armadura",
+      "custo": "—",
+      "pagina": 261,
+      "descricao_resumo": "Item mágico HA (armadura).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "escudo_da_luz_estelar",
+      "nome": "Escudo da Luz Estelar",
+      "categoria": "escudo",
+      "custo": "—",
+      "pagina": 262,
+      "descricao_resumo": "Item mágico HA (escudo).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "escudo_da_ira_vulcanica",
+      "nome": "Escudo da Ira Vulcânica",
+      "categoria": "escudo",
+      "custo": "—",
+      "pagina": 262,
+      "descricao_resumo": "Item mágico HA (escudo).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "escudo_da_natureza_viva",
+      "nome": "Escudo da Natureza Viva",
+      "categoria": "escudo",
+      "custo": "—",
+      "pagina": 262,
+      "descricao_resumo": "Item mágico HA (escudo).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "escudo_do_grifo",
+      "nome": "Escudo do Grifo",
+      "categoria": "escudo",
+      "custo": "—",
+      "pagina": 262,
+      "descricao_resumo": "Item mágico HA (escudo).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "escudo_do_trovao",
+      "nome": "Escudo do Trovão",
+      "categoria": "escudo",
+      "custo": "—",
+      "pagina": 262,
+      "descricao_resumo": "Item mágico HA (escudo).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "cajado_das_mares",
+      "nome": "Cajado das Marés",
+      "categoria": "esoterico",
+      "custo": "—",
+      "pagina": 264,
+      "descricao_resumo": "Item mágico HA (esoterico).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "calice_sagrado",
+      "nome": "Cálice Sagrado",
+      "categoria": "esoterico",
+      "custo": "—",
+      "pagina": 264,
+      "descricao_resumo": "Item mágico HA (esoterico).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "relogio_do_arcanista",
+      "nome": "Relógio do Arcanista",
+      "categoria": "esoterico",
+      "custo": "—",
+      "pagina": 264,
+      "descricao_resumo": "Item mágico HA (esoterico).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "varinha_milenar",
+      "nome": "Varinha Milenar",
+      "categoria": "esoterico",
+      "custo": "—",
+      "pagina": 264,
+      "descricao_resumo": "Item mágico HA (esoterico).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "anel_da_chama_dancante",
+      "nome": "Anel da Chama Dançante",
+      "categoria": "acessorio",
+      "custo": "—",
+      "pagina": 265,
+      "descricao_resumo": "Item mágico HA (acessorio).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "anel_da_protecao_mental",
+      "nome": "Anel da Proteção Mental",
+      "categoria": "acessorio",
+      "custo": "—",
+      "pagina": 265,
+      "descricao_resumo": "Item mágico HA (acessorio).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "amuleto_da_visao_eterea",
+      "nome": "Amuleto da Visão Etérea",
+      "categoria": "acessorio",
+      "custo": "—",
+      "pagina": 265,
+      "descricao_resumo": "Item mágico HA (acessorio).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "amuleto_do_amparo",
+      "nome": "Amuleto do Amparo",
+      "categoria": "acessorio",
+      "custo": "—",
+      "pagina": 265,
+      "descricao_resumo": "Item mágico HA (acessorio).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "sandalias_de_valkaria",
+      "nome": "Sandálias de Valkaria",
+      "categoria": "acessorio",
+      "custo": "—",
+      "pagina": 270,
+      "descricao_resumo": "Item mágico HA (acessorio).",
+      "fonte_catalogo": "herois_arton"
+    },
+    {
+      "slug": "armadura_de_cranio_negro",
+      "nome": "Armadura de Crânio Negro",
+      "categoria": "artefato",
+      "custo": "—",
+      "pagina": 276,
+      "descricao_resumo": "Item mágico HA (artefato).",
+      "fonte_catalogo": "herois_arton",
+      "artefato": true,
+      "fabricavel": false
+    },
+    {
+      "slug": "escudo_impervio",
+      "nome": "Escudo Impérvio",
+      "categoria": "artefato",
+      "custo": "—",
+      "pagina": 276,
+      "descricao_resumo": "Item mágico HA (artefato).",
+      "fonte_catalogo": "herois_arton",
+      "artefato": true,
+      "fabricavel": false
+    },
+    {
+      "slug": "kailash",
+      "nome": "Kailash",
+      "categoria": "artefato",
+      "custo": "—",
+      "pagina": 277,
+      "descricao_resumo": "Item mágico HA (artefato).",
+      "fonte_catalogo": "herois_arton",
+      "artefato": true,
+      "fabricavel": false
+    },
+    {
+      "slug": "lorde_enxame",
+      "nome": "Lorde Enxame",
+      "categoria": "artefato",
+      "custo": "—",
+      "pagina": 277,
+      "descricao_resumo": "Item mágico HA (artefato).",
+      "fonte_catalogo": "herois_arton",
+      "artefato": true,
+      "fabricavel": false
+    },
+    {
+      "slug": "monoculo_da_verdade",
+      "nome": "Monóculo da Verdade",
+      "categoria": "artefato",
+      "custo": "—",
+      "pagina": 278,
+      "descricao_resumo": "Item mágico HA (artefato).",
+      "fonte_catalogo": "herois_arton",
+      "artefato": true,
+      "fabricavel": false
+    },
+    {
+      "slug": "vinganca_de_khinlanas",
+      "nome": "Vingança de Khinlanas",
+      "categoria": "artefato",
+      "custo": "—",
+      "pagina": 279,
+      "descricao_resumo": "Item mágico HA (artefato).",
+      "fonte_catalogo": "herois_arton",
+      "artefato": true,
+      "fabricavel": false
     }
   ]
 }

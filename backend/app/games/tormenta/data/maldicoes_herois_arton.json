@@ -1,0 +1,170 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf Cap.3 p.271–273",
+    "nota": "Nomes e efeito mecânico curto. Máximo de três maldições por item."
+  },
+  "armas": [
+    {
+      "slug": "acalentadora",
+      "nome": "Acalentadora",
+      "resumo": "Acertar inimigo com condição remove essa condição"
+    },
+    {
+      "slug": "avarenta",
+      "nome": "Avarenta",
+      "resumo": "Dano cai para o múltiplo de 10 inferior"
+    },
+    {
+      "slug": "bailarina",
+      "nome": "Bailarina",
+      "resumo": "Mover em combate exige Atuação CD 10 + nível"
+    },
+    {
+      "slug": "carente",
+      "nome": "Carente",
+      "resumo": "A arma reaparece na mão 1d4 rodadas depois de solta"
+    },
+    {
+      "slug": "frustrante",
+      "nome": "Frustrante",
+      "resumo": "Errar ataque deixa frustrado; se já frustrado, esmorecido"
+    },
+    {
+      "slug": "hesitante",
+      "nome": "Hesitante",
+      "resumo": "Crítico precisa ser confirmado com novo ataque"
+    },
+    {
+      "slug": "indecisa",
+      "nome": "Indecisa",
+      "resumo": "Com vários inimigos, o alvo do ataque é aleatório"
+    },
+    {
+      "slug": "isenta",
+      "nome": "Isenta",
+      "resumo": "Condição imposta ao inimigo também afeta o usuário"
+    },
+    {
+      "slug": "mendicante",
+      "nome": "Mendicante",
+      "resumo": "Cada ataque custa T$ 1"
+    },
+    {
+      "slug": "preguicosa",
+      "nome": "Preguiçosa",
+      "resumo": "Só ataca em rodadas alternadas"
+    },
+    {
+      "slug": "pro_criatura",
+      "nome": "Pró-Criatura",
+      "resumo": "Dano contra o tipo escolhido cura o alvo"
+    },
+    {
+      "slug": "pueril_idosa",
+      "nome": "Pueril/Idosa",
+      "resumo": "A cada combate, rejuvenesce ou envelhece 1 ano"
+    },
+    {
+      "slug": "temeraria",
+      "nome": "Temerária",
+      "resumo": "−2 na Defesa"
+    },
+    {
+      "slug": "tragica",
+      "nome": "Trágica",
+      "resumo": "Falha crítica rola duas vezes; fica o pior"
+    },
+    {
+      "slug": "vaidosa",
+      "nome": "Vaidosa",
+      "resumo": "1 hora diária de bajulação ou não ataca"
+    }
+  ],
+  "equipamentos": [
+    {
+      "slug": "amargo",
+      "nome": "Amargo",
+      "resumo": "Vontade CD 20 para ingerir itens ou se alimentar"
+    },
+    {
+      "slug": "antipatico",
+      "nome": "Antipático",
+      "resumo": "NPCs interpretam o usuário da pior forma"
+    },
+    {
+      "slug": "carente",
+      "nome": "Carente",
+      "resumo": "Como a maldição de arma"
+    },
+    {
+      "slug": "cetico",
+      "nome": "Cético",
+      "resumo": "Lançar magia exige Misticismo ou Religião contra a CD"
+    },
+    {
+      "slug": "conspurcador",
+      "nome": "Conspurcador",
+      "resumo": "Consumíveis divinos tocados perdem o efeito"
+    },
+    {
+      "slug": "desastrado",
+      "nome": "Desastrado",
+      "resumo": "Mover em combate exige Acrobacia CD 10 + nível"
+    },
+    {
+      "slug": "desengoncado",
+      "nome": "Desengonçado",
+      "resumo": "Ocupa +2 espaços"
+    },
+    {
+      "slug": "desleixado",
+      "nome": "Desleixado",
+      "resumo": "−5 em perícias de Carisma"
+    },
+    {
+      "slug": "do_contra",
+      "nome": "Do Contra",
+      "resumo": "Magia aliada exige Vontade contra a CD da magia"
+    },
+    {
+      "slug": "esfomeado",
+      "nome": "Esfomeado",
+      "resumo": "Consome o dobro de comida por dia"
+    },
+    {
+      "slug": "exaustivo",
+      "nome": "Exaustivo",
+      "resumo": "Custo de PM das habilidades +1"
+    },
+    {
+      "slug": "fotofobico",
+      "nome": "Fotofóbico",
+      "resumo": "Ofuscado em iluminação normal"
+    },
+    {
+      "slug": "ignorante",
+      "nome": "Ignorante",
+      "resumo": "Antes de qualquer teste, Inteligência CD 10 + nível"
+    },
+    {
+      "slug": "maroto",
+      "nome": "Maroto",
+      "resumo": "Sacar item escolhe um item aleatório"
+    },
+    {
+      "slug": "modesto",
+      "nome": "Modesto",
+      "resumo": "Rola dois dados e fica o pior na melhor perícia"
+    },
+    {
+      "slug": "perdulario",
+      "nome": "Perdulário",
+      "resumo": "Perde 10% do dinheiro por semana"
+    },
+    {
+      "slug": "surrupiado",
+      "nome": "Surrupiado",
+      "resumo": "Parece pertencer a alguém importante"
+    }
+  ]
+}

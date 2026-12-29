@@ -22,21 +22,22 @@ Documentação para **implementação confiável** da ficha e regras do jogo Tor
 - Prompt: [.github/prompts/levantamento-requisitos-rpg.prompt.md](../../.github/prompts/levantamento-requisitos-rpg.prompt.md)
 - Skill: [.github/skills/rpg-requirements-analysis/SKILL.md](../../.github/skills/rpg-requirements-analysis/SKILL.md)
 
-## HA-6 (29 dez 2026)
+## HA restante (29 dez 2026)
 
-Arsenal de Heróis de Arton na ficha, com `suplemento=herois_arton`:
+Com `suplemento=herois_arton`:
 
-- Armas, armaduras e escudos HA no catálogo (`equipamentos_herois_arton.json`), incluindo Adaga oposta, Escudo de vime, Brigantina e Armadura de pedra.
-- Armadura de pedra reduz o deslocamento à metade; armadura pesada comum reduz 3 m. Anão/golem com `desloc_nao_reduz_armadura_carga` não sofrem essa redução.
-- A ficha mostra o deslocamento efetivo na tag do cabeçalho, sem gravar o valor reduzido em `f_desl`.
-- Conferido na ficha local com HA ligado, sem salvar.
+- HA-5b: as 36 distinções têm árvore de poderes (nomes mecânicos; texto do livro fora do repositório).
+- HA-5f: só mestre ou administrador altera `admissao_concluida`.
+- HA-6d/e: catálogos de capangas e veículos na ficha.
+- HA-7: magias HA no grimório (`GET /tormenta/regras/magias?suplemento=herois_arton`) e itens mágicos específicos no catálogo de relíquias.
+- HA-8: complicações, faixa etária, papel no grupo, objetivo heroico e prato especial na ficha. A campanha grava `regras_opcionais_ativas`. Efeitos críticos têm consulta por tipo, local e severidade.
+- HA-7c/d/e/f: a ficha grava a base com tipo, porte e cômodos (uma mobília cada; sala de estar até três). Tabelas de item inteligente, maldições e artefatos não fabricáveis.
+- HA-8h: Domínios persistem em `tormenta_dominios`, com catálogo de terrenos, cortes, popularidade e construções.
 
 ### Próximos passos de Tormenta
 
 1. Commit/PR desta entrega quando pedido; produção continua em `feature/salva`.
-2. HA-5b: árvores de poderes das outras 35 distinções (só com o PDF).
-3. HA-5f: admissão só pelo mestre (P3).
-4. HA-6d/e, HA-7 e HA-8 ficam depois do arsenal.
+2. Ampliar o turno de domínio com as ações da mesa (construir, recrutar, governar), se o grupo for jogar essa regra com frequência.
 
 ## Estado atual no código
 

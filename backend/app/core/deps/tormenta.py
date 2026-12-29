@@ -10,6 +10,7 @@ from app.games.tormenta.repositories.campanha_solicitacao_repository import (
     TormentaCampanhaSolicitacaoRepository,
 )
 from app.games.tormenta.repositories.combate_repository import TormentaCombateRepository
+from app.games.tormenta.repositories.dominio_repository import TormentaDominioRepository
 from app.games.tormenta.repositories.handout_repository import TormentaHandoutRepository
 from app.games.tormenta.repositories.personagem_repository import (
     TormentaPersonagemRepository,
@@ -22,6 +23,7 @@ from app.games.tormenta.services.campanha_solicitacao_service import (
     TormentaCampanhaSolicitacaoService,
 )
 from app.games.tormenta.services.combate_service import TormentaCombateService
+from app.games.tormenta.services.dominio_service import TormentaDominioService
 from app.games.tormenta.services.handout_service import TormentaHandoutService
 from app.games.tormenta.services.personagem_consumiveis_service import (
     TormentaPersonagemConsumiveisService,
@@ -172,6 +174,18 @@ def get_tormenta_sessao_campanha_service(
     ),
 ) -> TormentaSessaoCampanhaService:
     return TormentaSessaoCampanhaService(sessao_repository, campanha_repository)
+
+
+def get_tormenta_dominio_repository(
+    db: Session = Depends(get_db),
+) -> TormentaDominioRepository:
+    return TormentaDominioRepository(db)
+
+
+def get_tormenta_dominio_service(
+    repo: TormentaDominioRepository = Depends(get_tormenta_dominio_repository),
+) -> TormentaDominioService:
+    return TormentaDominioService(repo)
 
 
 def get_tormenta_handout_service(

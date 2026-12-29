@@ -12,6 +12,9 @@ from app.games.tormenta.repositories.campanha_repository import (
 from app.games.tormenta.repositories.personagem_repository import (
     TormentaPersonagemRepository,
 )
+from app.games.tormenta.rules.herois_arton_catalogos_t20 import (
+    normalizar_regras_opcionais_ativas,
+)
 from app.games.tormenta.schemas.campanha_convite import (
     TormentaCampanhaConviteStatusResponse,
 )
@@ -67,6 +70,7 @@ class TormentaCampanhaService:
         nome: str,
         descricao: str = "",
         personagem_ids: List[int] | None = None,
+        regras_opcionais_ativas: List[str] | None = None,
     ) -> TormentaCampanha:
         nome_limpo = str(nome or "").strip()
         if not nome_limpo:
@@ -76,6 +80,9 @@ class TormentaCampanhaService:
             mestre_id=mestre_id,
             nome=nome_limpo,
             descricao=str(descricao or "").strip(),
+            regras_opcionais_ativas=normalizar_regras_opcionais_ativas(
+                regras_opcionais_ativas
+            ),
         )
         criada = self.campanha_repository.create(entidade)
         if personagem_ids:
@@ -101,6 +108,7 @@ class TormentaCampanhaService:
         nome: str | None = None,
         descricao: str | None = None,
         personagem_ids: List[int] | None = None,
+        regras_opcionais_ativas: List[str] | None = None,
     ) -> TormentaCampanha:
         campanha = self._campanha_gestao(campanha_id, usuario_id, perfil)
         if nome is not None:
@@ -110,6 +118,10 @@ class TormentaCampanhaService:
             campanha.nome = nome_limpo
         if descricao is not None:
             campanha.descricao = str(descricao).strip()
+        if regras_opcionais_ativas is not None:
+            campanha.regras_opcionais_ativas = normalizar_regras_opcionais_ativas(
+                regras_opcionais_ativas
+            )
 
         if personagem_ids is not None:
             self._substituir_personagens(

@@ -68,7 +68,16 @@ def test_poderes_cavaleiro_do_corvo() -> None:
     poderes = poderes_de_distincao("cavaleiro_do_corvo")
     slugs = {p["slug"] for p in poderes}
     assert "lingua_dos_corvos" in slugs
+    assert "nao_tenho_nome" in slugs
+    assert "reconhecimento_e_infiltracao" in slugs
     assert obter_distincao("cavaleiro_do_corvo")["campo_extra_ficha"] == "nome_anterior"
+
+
+def test_todas_distincoes_tem_arvore_de_poderes() -> None:
+    for dist in listar_distincoes():
+        poderes = poderes_de_distincao(dist["slug"])
+        assert poderes, dist["slug"]
+        assert any(p["slug"] for p in poderes)
 
 
 def test_api_distincoes(client_regras_tormenta: TestClient) -> None:
@@ -106,11 +115,13 @@ def _ficha_corvo(*, admissao: bool) -> dict:
     }
 
 
-def test_catalogo_poderes_distincao_so_arvores_nomeadas() -> None:
+def test_catalogo_poderes_distincao_inclui_arvores() -> None:
     rows = listar_poderes_distincao_catalogo()
     slugs = {r["slug"] for r in rows}
-    assert slugs == {"lingua_dos_corvos", "assassinato_silencioso"}
-    assert all(r["distincao_slug"] == "cavaleiro_do_corvo" for r in rows)
+    assert "lingua_dos_corvos" in slugs
+    assert "assassinato_silencioso" in slugs
+    assert "combate_aereo" in slugs
+    assert len(rows) >= 36
 
 
 def test_poderes_distincao_disponiveis_exigem_admissao() -> None:
@@ -163,7 +174,8 @@ def test_api_poderes_categoria_distincao(client_regras_tormenta: TestClient) -> 
     assert r.status_code == 200, r.text
     itens = r.json()["itens"]
     slugs = {it.get("slug") for it in itens}
-    assert slugs == {"lingua_dos_corvos", "assassinato_silencioso"}
+    assert "lingua_dos_corvos" in slugs
+    assert "assassinato_silencioso" in slugs
     assert all(it.get("distincao_slug") == "cavaleiro_do_corvo" for it in itens)
     r2 = client_regras_tormenta.get(
         "/api/v1/tormenta/regras/poderes",

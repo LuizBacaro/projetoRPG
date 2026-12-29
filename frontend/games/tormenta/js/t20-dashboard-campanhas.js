@@ -32,6 +32,41 @@
         let sessaoEdicaoId = null;
         let filtroTipoCamp = 'todos';
         let buscaCamp = '';
+        let modulosRegrasOpcionais = [];
+
+        function regrasOpcionaisSelecionadas() {
+            return Array.from(
+                document.querySelectorAll('#t20campRegrasOpcionais input[type="checkbox"]:checked')
+            ).map((el) => el.value);
+        }
+
+        function renderRegrasOpcionais(ativas) {
+            const host = document.getElementById('t20campRegrasOpcionais');
+            if (!host) return;
+            const marcadas = new Set((ativas || []).map((s) => String(s)));
+            if (!modulosRegrasOpcionais.length) {
+                host.innerHTML = '<p class="tormenta-cell-muted">Catálogo de regras opcionais indisponível.</p>';
+                return;
+            }
+            host.innerHTML = modulosRegrasOpcionais
+                .map((m) => {
+                    const slug = String(m.slug || '');
+                    const checked = marcadas.has(slug) ? ' checked' : '';
+                    return `<label class="t20-camp-check"><input type="checkbox" value="${esc(slug)}"${checked} /> ${esc(m.nome || slug)}</label>`;
+                })
+                .join('');
+        }
+
+        async function carregarModulosRegrasOpcionais() {
+            if (typeof global.TormentaRegrasService !== 'function') return;
+            try {
+                const data = await new global.TormentaRegrasService().obterRegrasOpcionaisHa();
+                modulosRegrasOpcionais = Array.isArray(data.modulos) ? data.modulos : [];
+            } catch (e) {
+                modulosRegrasOpcionais = [];
+            }
+            renderRegrasOpcionais(regrasOpcionaisSelecionadas());
+        }
 
         function personagensFiltrados() {
             const lista = getLista() || [];
@@ -191,6 +226,7 @@
             if (desc) desc.value = '';
             if (busca) busca.value = '';
             if (salvar) salvar.textContent = 'Criar campanha';
+            renderRegrasOpcionais([]);
             buscaCamp = '';
             filtroTipoCamp = 'todos';
             document.querySelectorAll('#t20campTipoFiltros [data-t20camp-tipo]').forEach((b) => {
@@ -220,6 +256,7 @@
             if (btnC) btnC.style.display = '';
             if (nome) nome.value = c.nome || '';
             if (desc) desc.value = c.descricao || '';
+            renderRegrasOpcionais(c.regras_opcionais_ativas || []);
             if (salvar) salvar.textContent = 'Salvar alterações';
             const sub = document.getElementById('t20campSubabaCadastro');
             const paneS = document.getElementById('t20campSubabaSessoes');
@@ -317,10 +354,12 @@
             const c = document.getElementById('t20campSubabaCadastro');
             const s = document.getElementById('t20campSubabaSessoes');
             const h = document.getElementById('t20campSubabaHandouts');
+            const d = document.getElementById('t20campSubabaDominios');
             const ws = document.getElementById('t20campSubabaWorkspace');
             if (c) c.classList.toggle('t20-camp-subaba-pane--active', which === 'cadastro');
             if (s) s.classList.toggle('t20-camp-subaba-pane--active', which === 'sessoes');
             if (h) h.classList.toggle('t20-camp-subaba-pane--active', which === 'handouts');
+            if (d) d.classList.toggle('t20-camp-subaba-pane--active', which === 'dominios');
             if (ws) ws.classList.toggle('t20-camp-subaba-pane--active', isMesa);
             if (isMesa) {
                 const id = Number(w.replace('mesa-', ''));
@@ -329,6 +368,9 @@
                 if (onSairCampanha) onSairCampanha();
                 if (which === 'handouts' && global.__t20DashHandouts && global.__t20DashHandouts.carregarHandouts) {
                     void global.__t20DashHandouts.carregarHandouts();
+                }
+                if (which === 'dominios' && global.__t20DashDominios && global.__t20DashDominios.carregar) {
+                    void global.__t20DashDominios.carregar();
                 }
             }
         }
@@ -361,6 +403,7 @@
             const nome = (document.getElementById('t20campNome')?.value || '').trim();
             const descricao = (document.getElementById('t20campDescricao')?.value || '').trim();
             const ids = idsSelecionadosChecklist();
+            const regras_opcionais_ativas = regrasOpcionaisSelecionadas();
             if (nome.length < 2) {
                 Toast.error('Nome da campanha deve ter ao menos 2 caracteres.');
                 return;
@@ -368,10 +411,20 @@
             try {
                 let criada = null;
                 if (campanhaEdicaoId) {
-                    await svc.atualizar(campanhaEdicaoId, { nome, descricao, personagem_ids: ids });
+                    await svc.atualizar(campanhaEdicaoId, {
+                        nome,
+                        descricao,
+                        personagem_ids: ids,
+                        regras_opcionais_ativas,
+                    });
                     Toast.success('Campanha atualizada.');
                 } else {
-                    criada = await svc.criar({ nome, descricao, personagem_ids: ids });
+                    criada = await svc.criar({
+                        nome,
+                        descricao,
+                        personagem_ids: ids,
+                        regras_opcionais_ativas,
+                    });
                     Toast.success('Campanha criada. Você é o mestre desta mesa.');
                     if (onCampanhaCriada) onCampanhaCriada(criada);
                 }
@@ -442,5 +495,6 @@
 
         resetFormCampanha();
         resetFormSessao();
+        void carregarModulosRegrasOpcionais();
     };
 })(typeof window !== 'undefined' ? window : this);

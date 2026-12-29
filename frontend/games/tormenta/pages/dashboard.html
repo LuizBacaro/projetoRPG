@@ -94,6 +94,7 @@
                 <button type="button" class="t20-camp-subaba-btn t20-camp-subaba-btn--active" data-t20camp-sub="cadastro">Cadastro de campanhas</button>
                 <button type="button" class="t20-camp-subaba-btn" data-t20camp-sub="sessoes">Registro de sessões</button>
                 <button type="button" class="t20-camp-subaba-btn" data-t20camp-sub="handouts">Handouts</button>
+                <button type="button" class="t20-camp-subaba-btn" data-t20camp-sub="dominios">Domínios</button>
                 <span id="t20campSubAbasCampanhas" class="t20-camp-subabas-campanhas" role="presentation"></span>
             </div>
             <div id="t20campSubabaCadastro" class="t20-camp-subaba-pane t20-camp-subaba-pane--active t20-camp-painel-narrow">
@@ -107,6 +108,11 @@
                     <div class="t20-dash-field">
                         <label for="t20campDescricao">Descrição</label>
                         <textarea id="t20campDescricao" rows="2" maxlength="500" placeholder="Resumo da campanha (opcional)"></textarea>
+                    </div>
+                    <div class="t20-dash-field">
+                        <label>Regras opcionais de Heróis de Arton</label>
+                        <p class="t20-dash-hint" style="margin:0 0 0.4rem">Marque só os módulos que esta mesa vai usar. A ficha HA já tem os campos; a mesa decide o que vale.</p>
+                        <div id="t20campRegrasOpcionais" class="t20-camp-checklist" aria-label="Regras opcionais da campanha"></div>
                     </div>
                     <div id="t20campConviteWrap" class="t20-camp-convite-wrap" hidden>
                         <h4 class="t20-camp-convite-titulo">Convite de jogadores</h4>
@@ -207,6 +213,65 @@
                 </form>
                 <h3 class="t20-camp-lista-titulo">Handouts da campanha</h3>
                 <div id="t20campListaHandouts" class="t20-camp-lista">
+                    <p class="tormenta-cell-muted">Abra esta aba para carregar.</p>
+                </div>
+            </div>
+            <div id="t20campSubabaDominios" class="t20-camp-subaba-pane t20-camp-painel-narrow">
+                <form id="t20domForm" class="t20-camp-form" autocomplete="off">
+                    <input type="hidden" id="t20domId" value="" />
+                    <div class="t20-dash-field">
+                        <label for="t20domNome">Nome do domínio *</label>
+                        <input id="t20domNome" type="text" maxlength="120" required placeholder="Ex.: Vale das Águias" />
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domRegente">Regente</label>
+                        <input id="t20domRegente" type="text" maxlength="120" placeholder="Nome do regente" />
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domTerreno">Terreno *</label>
+                        <select id="t20domTerreno" required></select>
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domCorte">Corte</label>
+                        <select id="t20domCorte"></select>
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domPopularidade">Popularidade</label>
+                        <select id="t20domPopularidade"></select>
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domNivel">Nível</label>
+                        <input id="t20domNivel" type="number" min="1" max="7" value="1" />
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domTesouro">Tesouro (LO)</label>
+                        <input id="t20domTesouro" type="number" min="0" value="0" />
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domFortificacao">Fortificação</label>
+                        <input id="t20domFortificacao" type="number" min="0" value="0" />
+                    </div>
+                    <div class="t20-dash-field">
+                        <label><input type="checkbox" id="t20domMistico" /> Domínio místico</label>
+                        <label><input type="checkbox" id="t20domRio" /> Rio ou mar (+1 nível máximo)</label>
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domConstrucao">Construção</label>
+                        <select id="t20domConstrucao"></select>
+                        <button type="button" class="tormenta-btn" id="t20domAddConstrucao">Adicionar construção</button>
+                        <div id="t20domConstrucoes" class="t20-camp-checklist"></div>
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domTurno">Registrar turno</label>
+                        <input id="t20domTurno" type="text" maxlength="500" placeholder="Ações e nota do turno" />
+                    </div>
+                    <div class="t20-camp-form-acoes">
+                        <button type="button" class="tormenta-btn" id="t20domCancelar" style="display:none">Cancelar edição</button>
+                        <button type="submit" class="tormenta-btn tormenta-btn--primary" id="t20domSalvar">Criar domínio</button>
+                    </div>
+                </form>
+                <h3 class="t20-camp-lista-titulo">Domínios cadastrados</h3>
+                <div id="t20domLista" class="t20-camp-lista">
                     <p class="tormenta-cell-muted">Abra esta aba para carregar.</p>
                 </div>
             </div>
@@ -1307,10 +1372,12 @@
     if (!AuthService.exigirJogo('tormenta')) {}
 </script>
 <script src="/games/tormenta/js/services/TormentaPersonagemService.js?v=20261228descanso"></script>
-<script src="/games/tormenta/js/services/TormentaRegrasService.js?v=20261228ha5d"></script>
+<script src="/games/tormenta/js/services/TormentaRegrasService.js?v=20261229ha11"></script>
 <script src="/games/tormenta/js/services/TormentaCampanhaService.js?v=20260710handouts"></script>
+<script src="/games/tormenta/js/services/TormentaDominioService.js?v=20261229ha11"></script>
+<script src="/games/tormenta/js/t20-dashboard-dominios.js?v=20261229ha11"></script>
 <script src="/js/shared/personagem-rotulo.js?v=1"></script>
-<script src="/games/tormenta/js/t20-dashboard-campanhas.js?v=20260710handouts"></script>
+<script src="/games/tormenta/js/t20-dashboard-campanhas.js?v=20261229ha11"></script>
 <script src="/games/tormenta/js/t20-dashboard-handouts.js?v=20260710handouts"></script>
 <script src="/games/tormenta/js/t20-dashboard-campanha-convite.js?v=20260710convite"></script>
 <script src="/games/tormenta/js/t20-convite-campanha-entrada.js?v=20260710convite"></script>

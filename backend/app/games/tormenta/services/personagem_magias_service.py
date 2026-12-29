@@ -63,7 +63,11 @@ from app.games.tormenta.rules.magias_repertorio_aprendido_t20 import (
 from app.games.tormenta.rules.magias_repertorio_aprendido_t20 import (
     validar_adicionar_repertorio_mb,
 )
-from app.games.tormenta.rules.regra_versao_t20 import regra_versao_de_ficha
+from app.games.tormenta.rules.regra_versao_t20 import (
+    SUPLEMENTO_HEROIS_ARTON,
+    game_suplemento_de_ficha,
+    regra_versao_de_ficha,
+)
 from app.games.tormenta.schemas.magia_personagem import (
     TormentaEncerrarConcentracaoResponse,
     TormentaMagiaPersonagemItem,
@@ -181,6 +185,15 @@ class TormentaPersonagemMagiasService:
         if not magia_mb_slug_no_catalogo(slug):
             raise DadosInvalidos(
                 "Magia nao encontrada no catalogo MB (slug desconhecido)"
+            )
+        meta_ha = metadados_magia_mb_por_slug(slug) or {}
+        fj_ha = p.ficha_json if isinstance(p.ficha_json, dict) else {}
+        if (
+            str(meta_ha.get("fonte_catalogo") or "") == "herois_arton"
+            and game_suplemento_de_ficha(fj_ha) != SUPLEMENTO_HEROIS_ARTON
+        ):
+            raise DadosInvalidos(
+                "Esta magia exige o suplemento Heróis de Arton na ficha."
             )
 
         papel = str(payload.papel or "").strip().lower()

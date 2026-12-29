@@ -66,6 +66,7 @@ from app.games.tormenta.rules.distincoes_t20 import (
     obter_distincao,
     poderes_de_distincao,
 )
+from app.games.tormenta.rules.dominios_t20 import catalogo_dominios
 from app.games.tormenta.rules.duende_t20 import (
     calcular_duende,
     lista_presentes_duende,
@@ -74,6 +75,17 @@ from app.games.tormenta.rules.duende_t20 import (
 )
 from app.games.tormenta.rules.efeitos_ficha_t20 import agregar_efeitos_ficha
 from app.games.tormenta.rules.escolhas_raciais_t20 import escolhas_por_raca
+from app.games.tormenta.rules.herois_arton_catalogos_t20 import (
+    catalogo_bases,
+    catalogo_capangas,
+    catalogo_efeitos_criticos,
+    catalogo_itens_inteligentes,
+    catalogo_maldicoes,
+    catalogo_regras_opcionais,
+    catalogo_veiculos,
+    consultar_efeito_critico,
+    listar_complicacoes,
+)
 from app.games.tormenta.rules.itens_superiores_v13_t20 import (
     resumo_itens_superiores_v13,
 )
@@ -214,6 +226,7 @@ from app.games.tormenta.services.personagem_talentos_service import (
     TormentaPersonagemTalentosService,
 )
 from app.shared.core.deps import get_usuario_atual, requer_game_tormenta
+from app.shared.exceptions.custom_exceptions import DadosInvalidos
 from app.shared.models.usuario import Usuario
 
 router = APIRouter(
@@ -444,6 +457,83 @@ def obter_regras_distincao_poderes(
         "nome": item["nome"],
         "poderes": poderes_de_distincao(slug),
     }
+
+
+@router.get("/capangas", summary="Capangas Heróis de Arton (HA-6d)")
+def obter_regras_capangas(
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    return catalogo_capangas()
+
+
+@router.get("/veiculos", summary="Veículos Heróis de Arton (HA-6e)")
+def obter_regras_veiculos(
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    return catalogo_veiculos()
+
+
+@router.get("/complicacoes", summary="Complicações Heróis de Arton (HA-8)")
+def obter_regras_complicacoes(
+    classe: Optional[str] = Query(None, max_length=40),
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    return listar_complicacoes(classe)
+
+
+@router.get("/regras-opcionais", summary="Regras opcionais Heróis de Arton (HA-8)")
+def obter_regras_opcionais_ha(
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    return catalogo_regras_opcionais()
+
+
+@router.get("/efeitos-criticos", summary="Tabelas de efeitos críticos HA (HA-8f)")
+def obter_efeitos_criticos_ha(
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    return catalogo_efeitos_criticos()
+
+
+@router.get("/efeitos-criticos/consultar", summary="Consulta um efeito crítico HA")
+def consultar_efeito_critico_ha(
+    tipo_dano: str = Query(..., max_length=40),
+    localizacao: str = Query(..., max_length=40),
+    severidade: int = Query(..., ge=1, le=30),
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    try:
+        return consultar_efeito_critico(tipo_dano, localizacao, severidade)
+    except DadosInvalidos as exc:
+        raise HTTPException(status_code=400, detail=exc.message)
+
+
+@router.get("/bases", summary="Bases, cômodos e mobílias HA (HA-7c)")
+def obter_bases_ha(
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    return catalogo_bases()
+
+
+@router.get("/dominios", summary="Catálogo de Domínios HA (HA-8h)")
+def obter_catalogo_dominios_ha(
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    return catalogo_dominios()
+
+
+@router.get("/itens-inteligentes", summary="Tabelas de itens inteligentes HA (HA-7d)")
+def obter_itens_inteligentes_ha(
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    return catalogo_itens_inteligentes()
+
+
+@router.get("/maldicoes", summary="Maldições de itens HA (HA-7e)")
+def obter_maldicoes_ha(
+    _: Usuario = Depends(get_usuario_atual),
+) -> dict:
+    return catalogo_maldicoes()
 
 
 @router.post(
@@ -964,13 +1054,17 @@ def listar_catalogo_magias(
     ),
     skip: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=200),
+    suplemento: Optional[str] = Query(
+        None,
+        description=f"Incluir magias HA com '{SUPLEMENTO_HEROIS_ARTON}'.",
+    ),
     response: Response = None,
     _: Usuario = Depends(get_usuario_atual),
 ) -> TormentaMagiaMbCatalogoPaginaResponse:
     tipo_filtro: str | None = None
     if tipo is not None and str(tipo).strip():
         tn = str(tipo).strip().lower()
-        if tn in ("arcana", "divina"):
+        if tn in ("arcana", "divina", "universal"):
             tipo_filtro = tn
     circulo_max: int | None = None
     if catalogo_por_classe_mb and not conjuracao_manual_mb:
@@ -981,7 +1075,7 @@ def listar_catalogo_magias(
                 tipo_filtro = t_auto
             circulo_max = circulo_maximo_magias_lancaveis_mb(slug, int(nivel_mb))
     slice_rows, total = filtrar_magias_mb(
-        q, circulo, tipo_filtro, escola, circulo_max, skip, limit
+        q, circulo, tipo_filtro, escola, circulo_max, skip, limit, suplemento
     )
     if response is not None:
         response.headers["X-Total-Count"] = str(total)

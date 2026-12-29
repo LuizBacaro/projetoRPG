@@ -1,0 +1,240 @@
+{
+  "_meta": {
+    "fonte": "T20-Herois-de-Arton-v1-1.pdf p.284–289",
+    "nota": "Somente nomes. Uma complicação concede um poder geral extra."
+  },
+  "gerais": [
+    {
+      "slug": "amaldicoado",
+      "nome": "Amaldiçoado"
+    },
+    {
+      "slug": "apetitoso",
+      "nome": "Apetitoso"
+    },
+    {
+      "slug": "assombrado",
+      "nome": "Assombrado"
+    },
+    {
+      "slug": "cabeca_quente",
+      "nome": "Cabeça Quente"
+    },
+    {
+      "slug": "caolho",
+      "nome": "Caolho"
+    },
+    {
+      "slug": "chato",
+      "nome": "Chato"
+    },
+    {
+      "slug": "combalido",
+      "nome": "Combalido"
+    },
+    {
+      "slug": "covarde",
+      "nome": "Covarde"
+    },
+    {
+      "slug": "cria_de_nimb",
+      "nome": "Cria de Nimb"
+    },
+    {
+      "slug": "criado_na_cidade",
+      "nome": "Criado na Cidade"
+    },
+    {
+      "slug": "desprotegido",
+      "nome": "Desprotegido"
+    },
+    {
+      "slug": "distraido",
+      "nome": "Distraído"
+    },
+    {
+      "slug": "emotivo",
+      "nome": "Emotivo"
+    },
+    {
+      "slug": "expurgo_de_wynna",
+      "nome": "Expurgo de Wynna"
+    },
+    {
+      "slug": "fracote",
+      "nome": "Fracote"
+    },
+    {
+      "slug": "hedonista",
+      "nome": "Hedonista"
+    },
+    {
+      "slug": "impio",
+      "nome": "Ímpio"
+    },
+    {
+      "slug": "impulsivo",
+      "nome": "Impulsivo"
+    },
+    {
+      "slug": "inculto",
+      "nome": "Inculto"
+    },
+    {
+      "slug": "indolente",
+      "nome": "Indolente"
+    },
+    {
+      "slug": "ingenuo",
+      "nome": "Ingênuo"
+    },
+    {
+      "slug": "maneta",
+      "nome": "Maneta"
+    },
+    {
+      "slug": "marcado_pelo_passado",
+      "nome": "Marcado pelo Passado"
+    },
+    {
+      "slug": "matuto",
+      "nome": "Matuto"
+    },
+    {
+      "slug": "miope",
+      "nome": "Míope"
+    },
+    {
+      "slug": "mouco",
+      "nome": "Mouco"
+    },
+    {
+      "slug": "paladar_infantil",
+      "nome": "Paladar Infantil"
+    },
+    {
+      "slug": "paranoico",
+      "nome": "Paranoico"
+    },
+    {
+      "slug": "temeroso",
+      "nome": "Temeroso"
+    },
+    {
+      "slug": "tolo",
+      "nome": "Tolo"
+    },
+    {
+      "slug": "vagaroso",
+      "nome": "Vagaroso"
+    }
+  ],
+  "por_classe": {
+    "arcanista": [
+      {
+        "slug": "arcanista_de_rotina",
+        "nome": "Arcanista de Rotina"
+      },
+      {
+        "slug": "foco_exigente",
+        "nome": "Foco Exigente"
+      },
+      {
+        "slug": "linhagem_prepotente",
+        "nome": "Linhagem Prepotente"
+      },
+      {
+        "slug": "mente_cansada",
+        "nome": "Mente Cansada"
+      }
+    ],
+    "barbaro": [
+      {
+        "slug": "de_peito_aberto",
+        "nome": "De Peito Aberto"
+      },
+      {
+        "slug": "totem_gigante",
+        "nome": "Totem Gigante"
+      }
+    ],
+    "bardo": [
+      {
+        "slug": "estrelismo",
+        "nome": "Estrelismo"
+      },
+      {
+        "slug": "falastrao",
+        "nome": "Falastrão"
+      }
+    ],
+    "bucaneiro": [
+      {
+        "slug": "coragem_liquida",
+        "nome": "Coragem Líquida"
+      },
+      {
+        "slug": "esbanjador",
+        "nome": "Esbanjador"
+      }
+    ],
+    "cacador": [
+      {
+        "slug": "limitado_a_criatura",
+        "nome": "Limitado a (Criatura)"
+      }
+    ],
+    "cavaleiro": [
+      {
+        "slug": "superprotetor",
+        "nome": "Superprotetor"
+      }
+    ],
+    "clerigo": [
+      {
+        "slug": "divindade_exigente",
+        "nome": "Divindade Exigente"
+      }
+    ],
+    "druida": [
+      {
+        "slug": "tosco",
+        "nome": "Tosco"
+      }
+    ],
+    "guerreiro": [
+      {
+        "slug": "precavido",
+        "nome": "Precavido"
+      }
+    ],
+    "inventor": [
+      {
+        "slug": "trabalhador_ocupado",
+        "nome": "Trabalhador Ocupado"
+      }
+    ],
+    "ladino": [
+      {
+        "slug": "honra_de_ladrao",
+        "nome": "Honra de Ladrão"
+      }
+    ],
+    "nobre": [
+      {
+        "slug": "filantropo",
+        "nome": "Filantropo"
+      },
+      {
+        "slug": "mimado",
+        "nome": "Mimado"
+      }
+    ],
+    "paladino": [
+      {
+        "slug": "certinho",
+        "nome": "Certinho"
+      }
+    ]
+  }
+}

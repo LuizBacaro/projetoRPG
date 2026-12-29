@@ -1,7 +1,7 @@
 {
   "_meta": {
     "fonte": "T20-Herois-de-Arton-v1-1.pdf — Distinções p.102–213",
-    "nota": "Metadados e remissão de página. Árvores de poderes completas ficam no livro; o JSON traz só o necessário para admissão, pré-requisito e ficha.",
+    "nota": "Metadados, remissão de página e nomes mecânicos dos poderes. Texto integral permanece no livro.",
     "total": 36
   },
   "distincoes": [
@@ -14,7 +14,39 @@
       "pre_requisitos": {
         "raca": "goblin"
       },
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "combate_aereo",
+          "nome": "Combate Aéreo",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "cabeca_nas_nuvens",
+          "nome": "Cabeça nas Nuvens",
+          "pm": 0
+        },
+        {
+          "slug": "engenharia_aeronautica",
+          "nome": "Engenharia Aeronáutica",
+          "pm": 0
+        },
+        {
+          "slug": "estou_bem_pessoal",
+          "nome": "Estou Bem, Pessoal!",
+          "pm": 0
+        },
+        {
+          "slug": "manobras_defensivas",
+          "nome": "Manobras Defensivas",
+          "pm": 0
+        },
+        {
+          "slug": "senhor_dos_ceus",
+          "nome": "Senhor dos Céus",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "algoz_da_tormenta",
@@ -23,7 +55,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Combater lefeu; entrar em organização de caçadores",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "servo_e_senhor",
+          "nome": "Servo e Senhor",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "lar_infernal",
+          "nome": "Lar Infernal",
+          "pm": 0
+        },
+        {
+          "slug": "abracar_anticriacao",
+          "nome": "Abraçar Anticriação",
+          "pm": 0
+        },
+        {
+          "slug": "ataque_corrupto",
+          "nome": "Ataque Corrupto",
+          "pm": 0
+        },
+        {
+          "slug": "desprezo_profano",
+          "nome": "Desprezo Profano",
+          "pm": 0
+        },
+        {
+          "slug": "general_rubro",
+          "nome": "General Rubro",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "amazona",
@@ -32,7 +96,44 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Pertencer a nação amazona ou exílio de convivência",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "armadura_das_amazonas",
+          "nome": "Armadura das Amazonas",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "predadora",
+          "nome": "Predadora",
+          "pm": 0
+        },
+        {
+          "slug": "arquearia_montada",
+          "nome": "Arquearia Montada",
+          "pm": 0
+        },
+        {
+          "slug": "bencao_de_hippion",
+          "nome": "Bênção de Hippion",
+          "pm": 0
+        },
+        {
+          "slug": "estilo_da_amazona",
+          "nome": "Estilo da Amazona",
+          "pm": 0
+        },
+        {
+          "slug": "nunca_ceder",
+          "nome": "Nunca Ceder",
+          "pm": 0
+        },
+        {
+          "slug": "rainha_amazona",
+          "nome": "Rainha Amazona",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "armadilheiro_mestre",
@@ -41,7 +142,44 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Treinar com mestre armadilheiro",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "armadilheiro_experiente",
+          "nome": "Armadilheiro Experiente",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "armadilha_instantanea",
+          "nome": "Armadilha Instantânea",
+          "pm": 0
+        },
+        {
+          "slug": "armadilha_distante",
+          "nome": "Armadilha Distante",
+          "pm": 0
+        },
+        {
+          "slug": "armadilha_furtiva",
+          "nome": "Armadilha Furtiva",
+          "pm": 0
+        },
+        {
+          "slug": "armadilha_recarregavel",
+          "nome": "Armadilha Recarregável",
+          "pm": 0
+        },
+        {
+          "slug": "aumentar_complexidade",
+          "nome": "Aumentar Complexidade",
+          "pm": 0
+        },
+        {
+          "slug": "tripla_ameaca",
+          "nome": "Tripla Ameaça",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "arqueiro_de_lenorienn",
@@ -50,7 +188,49 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Ser aceito por arqueiros élficos de Lenórienn",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "o_arco_arcano",
+          "nome": "O Arco Arcano",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "energizar_arco",
+          "nome": "Energizar Arco",
+          "pm": 0
+        },
+        {
+          "slug": "chuva_de_flechas",
+          "nome": "Chuva de Flechas",
+          "pm": 0
+        },
+        {
+          "slug": "encantar_flechas",
+          "nome": "Encantar Flechas",
+          "pm": 0
+        },
+        {
+          "slug": "flecha_da_morte",
+          "nome": "Flecha da Morte",
+          "pm": 0
+        },
+        {
+          "slug": "flecha_de_toque",
+          "nome": "Flecha de Toque",
+          "pm": 0
+        },
+        {
+          "slug": "flecha_explosiva",
+          "nome": "Flecha Explosiva",
+          "pm": 0
+        },
+        {
+          "slug": "flecha_fantasma",
+          "nome": "Flecha Fantasma",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "bruxo_da_tormenta",
@@ -59,7 +239,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Frequentar instituição que estuda a Tormenta",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "insanidade_controlada",
+          "nome": "Insanidade Controlada",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "conjuracao_insana",
+          "nome": "Conjuração Insana",
+          "pm": 0
+        },
+        {
+          "slug": "corromper_magia",
+          "nome": "Corromper Magia",
+          "pm": 0
+        },
+        {
+          "slug": "escudo_rubro",
+          "nome": "Escudo Rubro",
+          "pm": 0
+        },
+        {
+          "slug": "magia_antiaberrante",
+          "nome": "Magia Antiaberrante",
+          "pm": 0
+        },
+        {
+          "slug": "resistencia_a_tormenta",
+          "nome": "Resistência À Tormenta",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "cacador_de_cabecas",
@@ -68,7 +280,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Completar contratos de recompensa",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "terror_de_lamnor",
+          "nome": "Terror de Lamnor",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "predador_alfa",
+          "nome": "Predador Alfa",
+          "pm": 0
+        },
+        {
+          "slug": "arsenal_do_cacador",
+          "nome": "Arsenal do Caçador",
+          "pm": 0
+        },
+        {
+          "slug": "camuflagem_do_cacador",
+          "nome": "Camuflagem do Caçador",
+          "pm": 0
+        },
+        {
+          "slug": "exterminar_presa",
+          "nome": "Exterminar Presa",
+          "pm": 0
+        },
+        {
+          "slug": "sentidos_de_cacada",
+          "nome": "Sentidos de Caçada",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "cacador_de_dragoes",
@@ -77,7 +321,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Aprendizado com mestre caçador de dragões",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "escama_da_honra",
+          "nome": "Escama da Honra",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "destemor_inflamado",
+          "nome": "Destemor Inflamado",
+          "pm": 0
+        },
+        {
+          "slug": "alcar_aos_ceus",
+          "nome": "Alçar Aos Céus",
+          "pm": 0
+        },
+        {
+          "slug": "danificar_as_asas",
+          "nome": "Danificar As Asas",
+          "pm": 0
+        },
+        {
+          "slug": "entortar_escamas",
+          "nome": "Entortar Escamas",
+          "pm": 0
+        },
+        {
+          "slug": "evasao_do_cacador",
+          "nome": "Evasão do Caçador",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "campeao_de_dojo",
@@ -86,7 +362,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Treinar em dojo específico; torneio",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "foco_marcial",
+          "nome": "Foco Marcial",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "golpe_concentrado",
+          "nome": "Golpe Concentrado",
+          "pm": 0
+        },
+        {
+          "slug": "caminho_da_mao_armada",
+          "nome": "Caminho da Mão Armada",
+          "pm": 0
+        },
+        {
+          "slug": "caminhar_do_dragao",
+          "nome": "Caminhar do Dragão",
+          "pm": 0
+        },
+        {
+          "slug": "controlar_a_respiracao",
+          "nome": "Controlar a Respiração",
+          "pm": 0
+        },
+        {
+          "slug": "sentidos_do_tigre",
+          "nome": "Sentidos do Tigre",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "capitao_do_conclave_pirata",
@@ -95,7 +403,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Ter um navio e tripulação; entrar no Conclave Pirata",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "membro_do_conclave",
+          "nome": "Membro do Conclave",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "icar_a_bandeira_preta",
+          "nome": "Içar a Bandeira Preta",
+          "pm": 0
+        },
+        {
+          "slug": "lingua_afiada",
+          "nome": "Língua Afiada",
+          "pm": 0
+        },
+        {
+          "slug": "lutar_sujo",
+          "nome": "Lutar Sujo",
+          "pm": 0
+        },
+        {
+          "slug": "sentenca_de_bolso",
+          "nome": "Sentença de Bolso",
+          "pm": 0
+        },
+        {
+          "slug": "vento_em_popa",
+          "nome": "Vento em Popa",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "carteador",
@@ -104,7 +444,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Dominar jogo de cartas",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "sorte_de_principiante",
+          "nome": "Sorte de Principiante",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "dado_viciado",
+          "nome": "Dado Viciado",
+          "pm": 0
+        },
+        {
+          "slug": "as_na_manga",
+          "nome": "Ás na Manga",
+          "pm": 0
+        },
+        {
+          "slug": "jogo_perigoso",
+          "nome": "Jogo Perigoso",
+          "pm": 0
+        },
+        {
+          "slug": "resultado_destinado",
+          "nome": "Resultado Destinado",
+          "pm": 0
+        },
+        {
+          "slug": "seduzir_a_sorte",
+          "nome": "Seduzir a Sorte",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "cavaleiro_do_corvo",
@@ -115,8 +487,49 @@
       "pre_requisitos": {},
       "poderes": [
         {
+          "slug": "nao_tenho_nome",
+          "nome": "Não Tenho Nome",
+          "pm": 0,
+          "marca": true
+        },
+        {
           "slug": "lingua_dos_corvos",
           "nome": "Língua dos Corvos",
+          "pm": 0
+        },
+        {
+          "slug": "reconhecimento_e_infiltracao",
+          "nome": "Reconhecimento e Infiltração",
+          "pm": 0
+        },
+        {
+          "slug": "a_qualquer_custo",
+          "nome": "A Qualquer Custo",
+          "pm": 0
+        },
+        {
+          "slug": "atras_das_linhas_inimigas",
+          "nome": "Atrás das Linhas Inimigas",
+          "pm": 0
+        },
+        {
+          "slug": "das_trevas",
+          "nome": "Das Trevas",
+          "pm": 0
+        },
+        {
+          "slug": "ferramenta_de_morte",
+          "nome": "Ferramenta de Morte",
+          "pm": 0
+        },
+        {
+          "slug": "postura_de_combate_tomada_furtiva",
+          "nome": "Postura de Combate: Tomada Furtiva",
+          "pm": 0
+        },
+        {
+          "slug": "trazemos_a_luz",
+          "nome": "Trazemos a Luz",
           "pm": 0
         },
         {
@@ -134,7 +547,44 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Ser aceito por Allihanna ou Rainha das Fadas",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "conexao_feerica",
+          "nome": "Conexão Feérica",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "arte_elfica",
+          "nome": "Arte Élfica",
+          "pm": 0
+        },
+        {
+          "slug": "arma_da_floresta",
+          "nome": "Arma da Floresta",
+          "pm": 0
+        },
+        {
+          "slug": "armadura_da_floresta",
+          "nome": "Armadura da Floresta",
+          "pm": 0
+        },
+        {
+          "slug": "flagelo_dos_duyshidakk",
+          "nome": "Flagelo dos Duyshidakk",
+          "pm": 0
+        },
+        {
+          "slug": "laminas_feericas",
+          "nome": "Lâminas Feéricas",
+          "pm": 0
+        },
+        {
+          "slug": "montaria_feerica",
+          "nome": "Montaria Feérica",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "chapeu_preto",
@@ -143,7 +593,49 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Concluir contrato de assassinato; ser aceito por organização",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "esse_maldito_chapeu",
+          "nome": "Esse Maldito Chapéu",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "coracao_duro",
+          "nome": "Coração Duro",
+          "pm": 0
+        },
+        {
+          "slug": "bala_nas_costas",
+          "nome": "Bala nas Costas",
+          "pm": 0
+        },
+        {
+          "slug": "congelar_o_inferno",
+          "nome": "Congelar o Inferno",
+          "pm": 0
+        },
+        {
+          "slug": "dance",
+          "nome": "Dance!",
+          "pm": 0
+        },
+        {
+          "slug": "olhos_de_chumbo",
+          "nome": "Olhos de Chumbo",
+          "pm": 0
+        },
+        {
+          "slug": "rapido_ou_morto",
+          "nome": "Rápido Ou Morto",
+          "pm": 0
+        },
+        {
+          "slug": "tiro_a_traicao",
+          "nome": "Tiro À Traição",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "cobaia_dos_medicos_monstros",
@@ -152,7 +644,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Pagar ao Grêmio; passar por operação cirúrgica",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "procedimento_inicial",
+          "nome": "Procedimento Inicial",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "enxerto_experimental",
+          "nome": "Enxerto Experimental",
+          "pm": 0
+        },
+        {
+          "slug": "corpo_resiliente",
+          "nome": "Corpo Resiliente",
+          "pm": 0
+        },
+        {
+          "slug": "extrapolar_o_proprio_corpo",
+          "nome": "Extrapolar o Próprio Corpo",
+          "pm": 0
+        },
+        {
+          "slug": "glandula_de_infusao",
+          "nome": "Glândula de Infusão",
+          "pm": 0
+        },
+        {
+          "slug": "implante_exclusivo",
+          "nome": "Implante Exclusivo",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "dracomante_real",
@@ -161,7 +685,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Ter encontro com dragão; obter direito de domesticação",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "mestre_draconico",
+          "nome": "Mestre Dracônico",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "afinidade_draconica",
+          "nome": "Afinidade Dracônica",
+          "pm": 0
+        },
+        {
+          "slug": "dracomancia",
+          "nome": "Dracomancia",
+          "pm": 0
+        },
+        {
+          "slug": "majestade_elemental",
+          "nome": "Majestade Elemental",
+          "pm": 0
+        },
+        {
+          "slug": "memoria_draconica",
+          "nome": "Memória Dracônica",
+          "pm": 0
+        },
+        {
+          "slug": "verdadeiro_poder",
+          "nome": "Verdadeiro Poder",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "drogadora",
@@ -170,7 +726,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Aprender com mestre; misturar substâncias",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "tradicao_da_cura",
+          "nome": "Tradição da CURA",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "curandeira_eximia",
+          "nome": "Curandeira Exímia",
+          "pm": 0
+        },
+        {
+          "slug": "aspersao_curativa",
+          "nome": "Aspersão Curativa",
+          "pm": 0
+        },
+        {
+          "slug": "laboratorio_natural",
+          "nome": "Laboratório Natural",
+          "pm": 0
+        },
+        {
+          "slug": "perfume_intoxicante",
+          "nome": "Perfume Intoxicante",
+          "pm": 0
+        },
+        {
+          "slug": "remedios_da_floresta",
+          "nome": "Remédios da Floresta",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "engenhoqueiro_goblin",
@@ -181,7 +769,39 @@
       "pre_requisitos": {
         "raca": "goblin"
       },
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "engenhocaria_goblinoide",
+          "nome": "Engenhocaria Goblinoide",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "aprimorar_bugiganga",
+          "nome": "Aprimorar Bugiganga",
+          "pm": 0
+        },
+        {
+          "slug": "abandonar_geringonca",
+          "nome": "Abandonar Geringonça",
+          "pm": 0
+        },
+        {
+          "slug": "autodestruicao",
+          "nome": "Autodestruição",
+          "pm": 0
+        },
+        {
+          "slug": "enjambracao",
+          "nome": "ENJAMBRAÇÃO",
+          "pm": 0
+        },
+        {
+          "slug": "manutencao_precaria",
+          "nome": "Manutenção Precária",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "escapista_magnifico",
@@ -190,7 +810,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Ser preso e escapar repetidamente",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "vantagem_secreta",
+          "nome": "Vantagem Secreta",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "nao_ha_ninguem_aqui",
+          "nome": "Não Há Ninguém Aqui",
+          "pm": 0
+        },
+        {
+          "slug": "aparencia_insignificante",
+          "nome": "Aparência Insignificante",
+          "pm": 0
+        },
+        {
+          "slug": "fujao",
+          "nome": "Fujão",
+          "pm": 0
+        },
+        {
+          "slug": "mao_leve",
+          "nome": "Mão Leve",
+          "pm": 0
+        },
+        {
+          "slug": "peguei_um_bobo",
+          "nome": "Peguei Um Bobo",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "gigante_furioso",
@@ -201,7 +853,39 @@
       "pre_requisitos": {
         "tamanho": "grande"
       },
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "desprezar_os_pequenos",
+          "nome": "Desprezar Os Pequenos",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "furia_dos_gigantes",
+          "nome": "Fúria dos Gigantes",
+          "pm": 0
+        },
+        {
+          "slug": "arremesso_de_rochas",
+          "nome": "Arremesso de Rochas",
+          "pm": 0
+        },
+        {
+          "slug": "golpes_pesados",
+          "nome": "Golpes Pesados",
+          "pm": 0
+        },
+        {
+          "slug": "salto_tectonico",
+          "nome": "Salto Tectônico",
+          "pm": 0
+        },
+        {
+          "slug": "terremoto_da_furia",
+          "nome": "Terremoto da Fúria",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "ginete_de_namalkah",
@@ -210,7 +894,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Pertencer ao povo de Namalkah; receber montaria",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "amalkhan",
+          "nome": "Amalkhan",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "irmao_campestre",
+          "nome": "Irmão Campestre",
+          "pm": 0
+        },
+        {
+          "slug": "caminho_das_coxilhas",
+          "nome": "Caminho das Coxilhas",
+          "pm": 0
+        },
+        {
+          "slug": "cavaleiro_rustico",
+          "nome": "Cavaleiro Rústico",
+          "pm": 0
+        },
+        {
+          "slug": "coice",
+          "nome": "Coice",
+          "pm": 0
+        },
+        {
+          "slug": "irmaos_inseparaveis",
+          "nome": "Irmãos Inseparáveis",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "guerreiro_magico",
@@ -219,7 +935,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Aprender magia e combate físico",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "arma_arcana",
+          "nome": "Arma Arcana",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "estilo_de_combate_arcano",
+          "nome": "Estilo de Combate Arcano",
+          "pm": 0
+        },
+        {
+          "slug": "aparar_magia",
+          "nome": "Aparar Magia",
+          "pm": 0
+        },
+        {
+          "slug": "ataque_arcano",
+          "nome": "Ataque Arcano",
+          "pm": 0
+        },
+        {
+          "slug": "fogo_e_aco",
+          "nome": "Fogo e Aço",
+          "pm": 0
+        },
+        {
+          "slug": "preparacao_veloz",
+          "nome": "Preparação Veloz",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "infiltrador_de_wynlla",
@@ -228,7 +976,44 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Ser recrutado pela espionagem de Wynlla",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "ladinagem_magica",
+          "nome": "Ladinagem Mágica",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "trapaca_arcana",
+          "nome": "Trapaça Arcana",
+          "pm": 0
+        },
+        {
+          "slug": "conjuracao_furtiva",
+          "nome": "Conjuração Furtiva",
+          "pm": 0
+        },
+        {
+          "slug": "criar_armadilha_magica",
+          "nome": "Criar Armadilha Mágica",
+          "pm": 0
+        },
+        {
+          "slug": "disfarce_mental",
+          "nome": "Disfarce Mental",
+          "pm": 0
+        },
+        {
+          "slug": "enganar_item_magico",
+          "nome": "Enganar Item Mágico",
+          "pm": 0
+        },
+        {
+          "slug": "magia_traicoeira",
+          "nome": "Magia Traiçoeira",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "mago_da_ordem_do_vazio",
@@ -237,7 +1022,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Entrar na Ordem do Vazio",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "componente_especial",
+          "nome": "Componente Especial",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "magia_experimental",
+          "nome": "Magia Experimental",
+          "pm": 0
+        },
+        {
+          "slug": "conhecimento_obscuro",
+          "nome": "Conhecimento Obscuro",
+          "pm": 0
+        },
+        {
+          "slug": "exercitar_os_musculos_arcanos",
+          "nome": "Exercitar Os Músculos Arcanos",
+          "pm": 0
+        },
+        {
+          "slug": "ingrediente_secreto",
+          "nome": "Ingrediente Secreto",
+          "pm": 0
+        },
+        {
+          "slug": "inovacao_particular",
+          "nome": "Inovação Particular",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "mago_de_batalha_de_wynlla",
@@ -246,7 +1063,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Treinar com o Exército de Wynlla",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "armamento_esoterico",
+          "nome": "Armamento Esotérico",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "conjurador_encouracado",
+          "nome": "Conjurador Encouraçado",
+          "pm": 0
+        },
+        {
+          "slug": "arsenal_arcano",
+          "nome": "Arsenal Arcano",
+          "pm": 0
+        },
+        {
+          "slug": "conjuracao_magibelica",
+          "nome": "Conjuração MAGIBÉLICA",
+          "pm": 0
+        },
+        {
+          "slug": "guarda_magica",
+          "nome": "Guarda Mágica",
+          "pm": 0
+        },
+        {
+          "slug": "infantaria_arcana",
+          "nome": "Infantaria Arcana",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "medico_de_salistick",
@@ -255,7 +1104,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Estudar em Salistick; passar nos exames",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "ciencias_medicas",
+          "nome": "Ciências Médicas",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "medicina_avancada",
+          "nome": "Medicina Avançada",
+          "pm": 0
+        },
+        {
+          "slug": "acompanhamento_medico",
+          "nome": "Acompanhamento Médico",
+          "pm": 0
+        },
+        {
+          "slug": "medicina_preventiva",
+          "nome": "Medicina Preventiva",
+          "pm": 0
+        },
+        {
+          "slug": "remedios",
+          "nome": "Remédios",
+          "pm": 0
+        },
+        {
+          "slug": "saude_perfeita",
+          "nome": "Saúde Perfeita",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "mestre_bebado",
@@ -264,7 +1145,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Aprender com mestre o estilo bêbado",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "felicidade_engarrafada",
+          "nome": "Felicidade Engarrafada",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "logica_alcoolica",
+          "nome": "Lógica Alcoólica",
+          "pm": 0
+        },
+        {
+          "slug": "bafo_de_dragao",
+          "nome": "Bafo de Dragão",
+          "pm": 0
+        },
+        {
+          "slug": "bafo_de_troll",
+          "nome": "Bafo de Troll",
+          "pm": 0
+        },
+        {
+          "slug": "bebida_revigorante",
+          "nome": "Bebida Revigorante",
+          "pm": 0
+        },
+        {
+          "slug": "luta_ridicula",
+          "nome": "Luta Ridícula",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "mestre_cozinheiro",
@@ -273,7 +1186,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Treinar com chef; preparar prato exigido",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "panela_de_estimacao",
+          "nome": "Panela de Estimação",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "tudo_que_ha_de_bom",
+          "nome": "Tudo Que Há de Bom",
+          "pm": 0
+        },
+        {
+          "slug": "a_moda_da_casa",
+          "nome": "À Moda da Casa",
+          "pm": 0
+        },
+        {
+          "slug": "banquete_de_aventureiros",
+          "nome": "Banquete de Aventureiros",
+          "pm": 0
+        },
+        {
+          "slug": "guardar_num_potinho",
+          "nome": "Guardar Num Potinho",
+          "pm": 0
+        },
+        {
+          "slug": "mise_en_place",
+          "nome": "Mise En Place",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "mestre_dos_desejos",
@@ -282,7 +1227,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Admissão ligada a Qareen ou equivalente",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "desejo_de_servir",
+          "nome": "Desejo de Servir",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "o_primeiro_desejo",
+          "nome": "O Primeiro Desejo",
+          "pm": 0
+        },
+        {
+          "slug": "o_segundo_desejo",
+          "nome": "O Segundo Desejo",
+          "pm": 0
+        },
+        {
+          "slug": "o_ultimo_desejo",
+          "nome": "O Último Desejo",
+          "pm": 0
+        },
+        {
+          "slug": "genio_da_lampada",
+          "nome": "Gênio da Lâmpada",
+          "pm": 0
+        },
+        {
+          "slug": "sempre_disponivel",
+          "nome": "Sempre Disponível",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "mestre_mahou_jutsu",
@@ -291,7 +1268,44 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Aprender o estilo de Moreania",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "palma_mistica",
+          "nome": "Palma Mística",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "mahou_jutsu",
+          "nome": "Mahou-jutsu",
+          "pm": 0
+        },
+        {
+          "slug": "defesa_da_magia",
+          "nome": "Defesa da Magia",
+          "pm": 0
+        },
+        {
+          "slug": "determinacao_da_dor",
+          "nome": "Determinação da Dor",
+          "pm": 0
+        },
+        {
+          "slug": "esplendor_vitorioso",
+          "nome": "Esplendor Vitorioso",
+          "pm": 0
+        },
+        {
+          "slug": "inigualavel",
+          "nome": "Inigualável",
+          "pm": 0
+        },
+        {
+          "slug": "punho_arcano",
+          "nome": "Punho Arcano",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "mosqueteiro_de_rishantor",
@@ -300,7 +1314,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Servir em Rishantor; ser aceito no corpo",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "equipamento_real",
+          "nome": "Equipamento Real",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "mestre_esgrimista",
+          "nome": "Mestre Esgrimista",
+          "pm": 0
+        },
+        {
+          "slug": "heroismo_galante",
+          "nome": "Heroísmo GALANTE",
+          "pm": 0
+        },
+        {
+          "slug": "todos_por_um",
+          "nome": "Todos Por Um",
+          "pm": 0
+        },
+        {
+          "slug": "um_por_todos",
+          "nome": "Um Por Todos",
+          "pm": 0
+        },
+        {
+          "slug": "valentia",
+          "nome": "Valentia",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "mutagenista",
@@ -309,7 +1355,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Realizar experimentos de alquimia no próprio corpo",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "preparacao_corporal",
+          "nome": "Preparação Corporal",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "fabricar_mutagenicos",
+          "nome": "Fabricar Mutagênicos",
+          "pm": 0
+        },
+        {
+          "slug": "ingestao_rapida",
+          "nome": "Ingestão Rápida",
+          "pm": 0
+        },
+        {
+          "slug": "mutagenia_adicional",
+          "nome": "Mutagenia Adicional",
+          "pm": 0
+        },
+        {
+          "slug": "potencializar_mutagenicos",
+          "nome": "Potencializar Mutagênicos",
+          "pm": 0
+        },
+        {
+          "slug": "organismo_reagente",
+          "nome": "Organismo Reagente",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "pistoleiro_de_smokestone",
@@ -318,7 +1396,44 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Ser de Smokestone ou aprender lá",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "honra_do_pistoleiro",
+          "nome": "Honra do Pistoleiro",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "rapido_no_gatilho",
+          "nome": "Rápido no Gatilho",
+          "pm": 0
+        },
+        {
+          "slug": "balada_do_pistoleiro",
+          "nome": "Balada do Pistoleiro",
+          "pm": 0
+        },
+        {
+          "slug": "buscar_cobertura",
+          "nome": "Buscar Cobertura",
+          "pm": 0
+        },
+        {
+          "slug": "fornecedor_de_smokestone",
+          "nome": "Fornecedor de Smokestone",
+          "pm": 0
+        },
+        {
+          "slug": "morrer_nao_e_muita_vida",
+          "nome": "Morrer Não É Muita Vida",
+          "pm": 0
+        },
+        {
+          "slug": "viajante_das_planicies",
+          "nome": "Viajante das Planícies",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "professor_de_magia",
@@ -327,7 +1442,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Ensinar magia; criar escola",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "pena_e_pergaminho",
+          "nome": "Pena e Pergaminho",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "pedagogia_magica",
+          "nome": "Pedagogia Mágica",
+          "pm": 0
+        },
+        {
+          "slug": "introducao_a_magia",
+          "nome": "Introdução À Magia",
+          "pm": 0
+        },
+        {
+          "slug": "demonstracoes_praticas",
+          "nome": "Demonstrações Práticas",
+          "pm": 0
+        },
+        {
+          "slug": "notorio_saber_arcano",
+          "nome": "Notório Saber Arcano",
+          "pm": 0
+        },
+        {
+          "slug": "orgulho_do_mestre",
+          "nome": "Orgulho do Mestre",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "senador",
@@ -336,7 +1483,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Ser eleito ou nomeado senador",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "retorica_impecavel",
+          "nome": "Retórica Impecável",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "cofres_fundos",
+          "nome": "Cofres Fundos",
+          "pm": 0
+        },
+        {
+          "slug": "apoio_popular",
+          "nome": "Apoio Popular",
+          "pm": 0
+        },
+        {
+          "slug": "deliberacao_desnorteante",
+          "nome": "Deliberação Desnorteante",
+          "pm": 0
+        },
+        {
+          "slug": "inocencia_convicta",
+          "nome": "Inocência Convicta",
+          "pm": 0
+        },
+        {
+          "slug": "um_minotauro_de_bem",
+          "nome": "Um Minotauro de Bem",
+          "pm": 0
+        }
+      ]
     },
     {
       "slug": "vigarista",
@@ -345,7 +1524,39 @@
       "fonte_catalogo": "herois_arton",
       "admissao_resumo": "Enganar alvos de alto escalão; ser aceito em guilda",
       "pre_requisitos": {},
-      "poderes": []
+      "poderes": [
+        {
+          "slug": "tirar_leite_de_pedra",
+          "nome": "Tirar Leite de Pedra",
+          "pm": 0,
+          "marca": true
+        },
+        {
+          "slug": "aquele_papinho",
+          "nome": "Aquele Papinho",
+          "pm": 0
+        },
+        {
+          "slug": "calma_la",
+          "nome": "Calma Lá",
+          "pm": 0
+        },
+        {
+          "slug": "efeito_placebo",
+          "nome": "Efeito Placebo",
+          "pm": 0
+        },
+        {
+          "slug": "na_cara_nao",
+          "nome": "Na Cara Não!",
+          "pm": 0
+        },
+        {
+          "slug": "reliquias_sagradas",
+          "nome": "Relíquias Sagradas",
+          "pm": 0
+        }
+      ]
     }
   ]
 }

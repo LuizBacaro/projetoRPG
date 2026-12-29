@@ -12,6 +12,7 @@ _EQUIP_JSON = _DATA_DIR / "equipamentos_mb_catalogo.json"
 _EQUIP_HA_JSON = _DATA_DIR / "equipamentos_herois_arton.json"
 _TALENT_JSON = _DATA_DIR / "talentos_mb_catalogo.json"
 _MAGIAS_JSON = _DATA_DIR / "magias_mb_catalogo.json"
+_MAGIAS_HA_JSON = _DATA_DIR / "magias_herois_arton.json"
 _MAGIAS_ALIASES_MB_V13 = _DATA_DIR / "magias_mb_v13_slug_aliases.json"
 _BESTIARIO_JSON = _DATA_DIR / "bestiario_v13.json"
 _BESTIARIO_DDA_JSON = _DATA_DIR / "bestiario_dda_v11.json"
@@ -514,14 +515,57 @@ def _carregar_magias_mb_catalogo_json() -> List[Dict[str, Any]]:
         if circulo < 0 or circulo > 20:
             continue
         tipo_raw = str(row.get("tipo", "")).strip().lower()
-        if tipo_raw not in ("arcana", "divina"):
+        if tipo_raw not in ("arcana", "divina", "universal"):
             continue
-        tipo = "arcana" if tipo_raw == "arcana" else "divina"
         item: Dict[str, Any] = {
             "slug": slug,
             "nome": nome,
             "circulo": circulo,
-            "tipo": tipo,
+            "tipo": tipo_raw,
+        }
+        fonte = str(row.get("fonte_catalogo") or "").strip()
+        if fonte:
+            item["fonte_catalogo"] = fonte
+        for key in _MAGIA_STRING_FIELDS:
+            if key in ("slug", "nome"):
+                continue
+            tv = _trim_magia_field(key, row)
+            if tv:
+                item[key] = tv
+        out.append(item)
+    out.sort(key=lambda x: (x["circulo"], str(x["nome"]).lower()))
+    return out
+
+
+@lru_cache(maxsize=1)
+def _carregar_magias_ha_catalogo_json() -> List[Dict[str, Any]]:
+    if not _MAGIAS_HA_JSON.is_file():
+        return []
+    data = json.loads(_MAGIAS_HA_JSON.read_text(encoding="utf-8"))
+    rows = data.get("itens") or []
+    out: List[Dict[str, Any]] = []
+    if not isinstance(rows, list):
+        return out
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        slug = _trim_magia_field("slug", row)
+        nome = _trim_magia_field("nome", row)
+        if not slug or not nome:
+            continue
+        try:
+            circulo = int(row.get("circulo", 0))
+        except (TypeError, ValueError):
+            continue
+        tipo_raw = str(row.get("tipo", "")).strip().lower()
+        if tipo_raw not in ("arcana", "divina", "universal"):
+            continue
+        item: Dict[str, Any] = {
+            "slug": slug,
+            "nome": nome,
+            "circulo": circulo,
+            "tipo": tipo_raw,
+            "fonte_catalogo": "herois_arton",
         }
         for key in _MAGIA_STRING_FIELDS:
             if key in ("slug", "nome"):
@@ -537,6 +581,23 @@ def _carregar_magias_mb_catalogo_json() -> List[Dict[str, Any]]:
 def lista_magias_mb_catalogo() -> List[Dict[str, Any]]:
     """Lista completa de magias (MB / stub) para filtro e paginação."""
     return list(_carregar_magias_mb_catalogo_json())
+
+
+def lista_magias_com_suplemento(
+    suplemento: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    from app.games.tormenta.rules.regra_versao_t20 import SUPLEMENTO_HEROIS_ARTON
+
+    rows = lista_magias_mb_catalogo()
+    if suplemento and str(suplemento).strip().lower() == SUPLEMENTO_HEROIS_ARTON:
+        seen = {str(r.get("slug") or "").strip().lower() for r in rows}
+        for ha in _carregar_magias_ha_catalogo_json():
+            sl = str(ha.get("slug") or "").strip().lower()
+            if sl and sl not in seen:
+                rows.append(dict(ha))
+                seen.add(sl)
+        rows.sort(key=lambda x: (x["circulo"], str(x["nome"]).lower()))
+    return rows
 
 
 @lru_cache(maxsize=1)
@@ -579,7 +640,7 @@ def magia_mb_slug_no_catalogo(slug: str) -> bool:
     v13 = resolver_slug_mb_para_v13(s)
     return any(
         str(r.get("slug", "")).strip().lower() == v13
-        for r in lista_magias_mb_catalogo()
+        for r in lista_magias_com_suplemento("herois_arton")
     )
 
 
@@ -589,7 +650,7 @@ def metadados_magia_mb_por_slug(slug: str) -> Dict[str, Any] | None:
     if not s:
         return None
     v13 = resolver_slug_mb_para_v13(s)
-    for r in lista_magias_mb_catalogo():
+    for r in lista_magias_com_suplemento("herois_arton"):
         if str(r.get("slug", "")).strip().lower() == v13:
             return dict(r)
     return None
@@ -621,7 +682,7 @@ def resolver_magia_mb_slug_por_texto(
         return None
     tipo = str(tipo_preferido or "").strip().lower() or None
     candidatos: list[Dict[str, Any]] = []
-    for r in lista_magias_mb_catalogo():
+    for r in lista_magias_com_suplemento("herois_arton"):
         nome = _norm_nome_magia_mb(str(r.get("nome") or ""))
         if nome == alvo or alvo in nome or nome in alvo:
             candidatos.append(r)
@@ -682,8 +743,9 @@ def filtrar_magias_mb(
     circulo_max: int | None,
     skip: int,
     limit: int,
+    suplemento: str | None = None,
 ) -> Tuple[List[Dict[str, Any]], int]:
-    rows = [dict(r) for r in lista_magias_mb_catalogo()]
+    rows = [dict(r) for r in lista_magias_com_suplemento(suplemento)]
     qn = (q or "").strip().lower()
     if qn:
         rows = [r for r in rows if qn in _haystack_magia_mb(r)]
@@ -699,7 +761,11 @@ def filtrar_magias_mb(
     if tipo is not None and str(tipo).strip():
         tn = str(tipo).strip().lower()
         if tn in ("arcana", "divina"):
-            rows = [r for r in rows if str(r.get("tipo", "")).lower() == tn]
+            rows = [
+                r for r in rows if str(r.get("tipo", "")).lower() in (tn, "universal")
+            ]
+        elif tn == "universal":
+            rows = [r for r in rows if str(r.get("tipo", "")).lower() == "universal"]
     if escola is not None and str(escola).strip():
         en = str(escola).strip().lower()
         rows = [r for r in rows if en in str(r.get("escola") or "").lower()]
