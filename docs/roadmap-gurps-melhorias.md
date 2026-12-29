@@ -91,7 +91,25 @@
 - Raças Fantasy 4E do Deluxe na mesma lista das raças de Yrth.
 - Módulo Supers na ficha GURPS (`/catalogo/supers`).
 - Ficha GURPS no padrão visual da Arena: cabeçalho com nome e chips, três colunas, retrato no centro, caixas de combate e cartões, na paleta oliva/papel/ouro. IDs, módulos e Salvar permanecem.
-- Proximo recomendado: commit/PR desta branch quando pedido; depois smoke de produção dos itens 3–6.
+
+#### Pausa (29 dez 2026)
+
+Sessão fechada para retomar depois. Estado ao parar:
+
+- Branch: `feature/gurps-tormenta-restante`, alinhada com `origin/feature/gurps-tormenta-restante`.
+- Último commit de produto: `ba3efc6` (ficha GURPS no padrão visual da Arena).
+- Produção continua em `feature/salva` (`a6d84b0`, PR #146). Esta branch ainda não foi mergeada.
+- Commits de produto já no remoto da branch: `287b861`, `8c1669a`, `ba3efc6`.
+- Ficha GURPS conferida no browser local, sem gravar: `id=5` (`Dragão da serra`), ficha nova, módulos Magia/Fantasy/Supers, catálogos, Voltar e viewport estreita.
+
+##### Próximos passos na retomada
+
+1. Abrir PR de `feature/gurps-tormenta-restante` para `feature/salva` e mergear, quando pedido.
+2. Smoke de produção só leitura: hub com um único GURPS, ficha, módulos, grimório, bestiário e ficha Tormenta HA.
+3. Ampliar pré-requisitos de V/D só com linha conferida no PDF de Personagens.
+4. Completar campos da Ficha Aprimorada ainda ausentes: MT, NT, sequência, XP a gastar, PF por turno, ST para levantar, tabela de velocidade/alcance e armas de longo alcance (Prec, CdT, Tiros).
+5. Checklist operacional §8.1: backup Neon, `DATABASE_URL` e 7 dias sem 500 no catálogo.
+6. Tormenta: o plano HA-5 a HA-8 está feito nesta branch. Se a mesa usar domínio com frequência, ampliar o turno com construir, recrutar e governar. Motor completo de resistência à magia continua no backlog.
 
 ### Cruzamento com a “Ficha Aprimorada” (PDF no repo)
 
