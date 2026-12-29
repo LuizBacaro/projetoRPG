@@ -411,6 +411,19 @@
                     dl.appendChild(o);
                 });
             }
+            const fillDl = (sel, itens) => {
+                const list = el(sel);
+                if (!list) return;
+                list.innerHTML = '';
+                (itens || []).forEach((item) => {
+                    const o = document.createElement('option');
+                    o.value = item.nome;
+                    list.appendChild(o);
+                });
+            };
+            fillDl('#dlGurpsSupersPoderes', supers.poderes);
+            fillDl('#dlGurpsSupersAmpl', supers.amplificacoes);
+            fillDl('#dlGurpsSupersLimit', supers.limitacoes);
         } catch (e) {
             console.warn('Supers', e);
         }
@@ -1702,7 +1715,8 @@
         });
         el('#fg_arma_slug')?.addEventListener('change', aplicarArmaCatalogo);
         el('#fg_mag_add')?.addEventListener('click', () => addRowMagia());
-        el('#fg_supers_add')?.addEventListener('click', () => addRowSupers());
+        el('#fg_supers_add')?.addEventListener('click', () => addRowSupers({ tipo: 'vantagem' }));
+        el('#fg_supers_poder_add')?.addEventListener('click', () => addRowSupers({ tipo: 'poder', nivel: 1 }));
         el('#fg_supers_origem')?.addEventListener('input', salvarLocal);
     });
 
@@ -1942,12 +1956,49 @@
         salvarLocal();
     }
 
+    function percentualCatalogo(lista, nomes) {
+        let total = 0;
+        String(nomes || '')
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .forEach((nome) => {
+                const item = (lista || []).find((x) => x.nome === nome);
+                if (item && item.percentual != null) total += Number(item.percentual) || 0;
+            });
+        return total;
+    }
+
+    function custoSupersCalculado(tr) {
+        const tipo = tr.querySelector('.fg-supers-tipo')?.value || 'vantagem';
+        const nome = tr.querySelector('.fg-supers-nome')?.value?.trim();
+        const nivel = Number(tr.querySelector('.fg-supers-nivel')?.value || 1) || 1;
+        const cat = window.__gurpsSupers || {};
+        let base = 0;
+        if (tipo === 'poder') {
+            const item = (cat.poderes || []).find((x) => x.nome === nome);
+            if (item && item.cn != null) base = Number(item.cn) * Math.max(1, nivel);
+        } else {
+            const item = (cat.vantagens || []).find((x) => x.nome === nome);
+            if (item && item.custo != null) base = Number(item.custo) || 0;
+        }
+        const pct =
+            percentualCatalogo(cat.amplificacoes, tr.querySelector('.fg-supers-ampl')?.value) +
+            percentualCatalogo(cat.limitacoes, tr.querySelector('.fg-supers-limit')?.value);
+        if (!base) return null;
+        return Math.round(base * (1 + pct / 100));
+    }
+
     function coletarSupers() {
         return Array.from(document.querySelectorAll('.fg-row-supers')).map((row) => {
             const nome = row.querySelector('.fg-supers-nome')?.value?.trim();
             if (!nome) return null;
             return {
+                tipo: row.querySelector('.fg-supers-tipo')?.value || 'vantagem',
                 nome,
+                nivel: Number(row.querySelector('.fg-supers-nivel')?.value || 0) || 0,
+                amplificacoes: row.querySelector('.fg-supers-ampl')?.value?.trim() || '',
+                limitacoes: row.querySelector('.fg-supers-limit')?.value?.trim() || '',
                 custo: Number(row.querySelector('.fg-supers-custo')?.value || 0) || 0,
             };
         }).filter(Boolean);
@@ -1959,26 +2010,42 @@
         const tr = document.createElement('tr');
         tr.className = 'fg-row-supers';
         tr.innerHTML =
-            '<td><input class="fg-supers-nome" type="text" placeholder="Super-vantagem" list="dlGurpsSupers" autocomplete="off" /></td>' +
+            '<td><select class="fg-supers-tipo"><option value="vantagem">Vantagem</option><option value="poder">Poder</option></select></td>' +
+            '<td><input class="fg-supers-nome" type="text" placeholder="Nome" list="dlGurpsSupers" autocomplete="off" /></td>' +
+            '<td><input class="fg-supers-nivel" type="number" min="1" value="1" /></td>' +
+            '<td><input class="fg-supers-ampl" type="text" placeholder="ex.: Corte" list="dlGurpsSupersAmpl" autocomplete="off" /></td>' +
+            '<td><input class="fg-supers-limit" type="text" placeholder="ex.: Sem Projeção" list="dlGurpsSupersLimit" autocomplete="off" /></td>' +
             '<td><input class="fg-supers-custo" type="number" value="0" /></td>' +
             '<td><button type="button" class="ficha-btn ficha-btn--icon ficha-btn--ghost" aria-label="Remover">✕</button></td>';
         const aplicarCatalogo = () => {
-            const nome = tr.querySelector('.fg-supers-nome').value.trim();
-            const item = (window.__gurpsSupers?.vantagens || []).find((x) => x.nome === nome);
-            if (item && item.custo != null) {
-                tr.querySelector('.fg-supers-custo').value = String(item.custo);
-            }
+            const tipo = tr.querySelector('.fg-supers-tipo').value;
+            tr.querySelector('.fg-supers-nome').setAttribute(
+                'list',
+                tipo === 'poder' ? 'dlGurpsSupersPoderes' : 'dlGurpsSupers'
+            );
+            const calc = custoSupersCalculado(tr);
+            if (calc != null) tr.querySelector('.fg-supers-custo').value = String(calc);
             atualizarResumoPontosListas();
         };
+        tr.querySelector('.fg-supers-tipo').addEventListener('change', aplicarCatalogo);
         tr.querySelector('.fg-supers-nome').addEventListener('change', aplicarCatalogo);
+        tr.querySelector('.fg-supers-nivel').addEventListener('input', aplicarCatalogo);
+        tr.querySelector('.fg-supers-ampl').addEventListener('change', aplicarCatalogo);
+        tr.querySelector('.fg-supers-limit').addEventListener('change', aplicarCatalogo);
         tr.querySelector('.fg-supers-custo').addEventListener('input', atualizarResumoPontosListas);
         tr.querySelector('button').addEventListener('click', () => {
             tr.remove();
             atualizarResumoPontosListas();
         });
         if (dados) {
+            tr.querySelector('.fg-supers-tipo').value = dados.tipo === 'poder' ? 'poder' : 'vantagem';
             tr.querySelector('.fg-supers-nome').value = dados.nome || '';
+            tr.querySelector('.fg-supers-nivel').value = dados.nivel || 1;
+            tr.querySelector('.fg-supers-ampl').value = dados.amplificacoes || '';
+            tr.querySelector('.fg-supers-limit').value = dados.limitacoes || '';
             tr.querySelector('.fg-supers-custo').value = dados.custo != null ? dados.custo : 0;
+            aplicarCatalogo();
+            if (dados.custo != null) tr.querySelector('.fg-supers-custo').value = dados.custo;
         }
         tb.appendChild(tr);
         atualizarResumoPontosListas();

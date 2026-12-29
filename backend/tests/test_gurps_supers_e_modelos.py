@@ -10,6 +10,12 @@ def test_catalogo_supers_traz_voo_e_absorcao():
     nomes = {item["nome"] for item in data.get("vantagens") or []}
     assert "Absorção" in nomes
     assert "Vôo" in nomes
+    ampl = {item["nome"] for item in data.get("amplificacoes") or []}
+    lim = {item["nome"] for item in data.get("limitacoes") or []}
+    poderes = {item["nome"] for item in data.get("poderes") or []}
+    assert "Corte" in ampl
+    assert "Sem Projeção" in lim
+    assert "Bola de Fogo" in poderes
 
 
 def test_fantasy_inclui_modelos_raciais_4e():

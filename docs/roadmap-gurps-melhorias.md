@@ -68,10 +68,10 @@
 
 #### O que ainda falta (pos-Lite)
 
-1. Checklist operacional §8.1 (catálogo `lite-ficha` em produção) continua aberta: o smoke de 29 dez 2026 conferiu a UI autenticada; o campo `meta` da API autenticada ainda não foi lido.
-2. Ampliar pré-requisitos de V/D além do recorte atual (HT, Títere, Deslocamento Ampliado, Noção do Tempo Ampliado, Hierarquia Religiosa, Hierarquia Policial, Regeneração).
+1. Checklist operacional §8.1: o `meta` de `lite-ficha` foi lido em produção em 29 dez 2026 (origem `arquivos_json`; perícias 258 / vantagens 252 / desvantagens 210). Backup Neon, `DATABASE_URL` e o critério de 500 em 7 dias continuam operacionais, fora desta entrega de produto.
+2. Ampliar pré-requisitos de V/D além do recorte atual, só com linha conferida no PDF de Personagens. Já entram Visão Hiperespectral contra Infravisão/Ultravisão (p.97), Fleuma contra Fobias (p.61), Audição Aguçada contra Duro de Ouvido (p.120) e Voz Melodiosa contra Voz Irritante (p.99). Hierarquia Militar não traz pré-requisito extra explícito.
 3. Fantasy 4E: Deluxe + Personagens só trazem os modelos raciais Anão, Dragão, Felinoide e Vampiro; as raças de Yrth 3E permanecem no catálogo.
-4. Supers: catálogo mecânico (nome/custo) na mesma ficha; ampliações, limitações e poderes 3E ainda não entram.
+4. Supers: ampliações, limitações e super-poderes 3E entram no catálogo e na ficha; custos variáveis continuam editáveis. A tabela Supers ocupa a largura da ficha para Tipo, Nome, Nível, Ampliações, Limitações e Custo ficarem visíveis.
 
 #### Feito nesta retomada (28 dez 2026)
 
@@ -214,10 +214,10 @@ Objetivo deste bloco: manter um plano unico e rastreavel para estabilizar produc
 
 #### Checklist de execucao
 
-- [ ] Deploy contendo `meta.catalogo_listas_origem`, `meta.catalogo_listas_counts` e fallback seguro.
-- [ ] Validar `GET /api/v1/gurps/personagens/catalogo/lite-ficha` em producao com token GURPS.
-- [ ] Registrar evidencia (sem token) do trecho `meta` da resposta.
-- [ ] Confirmar `GET /health/live` (startup/deploy) e `GET /health` (operacao continua).
+- [x] Deploy contendo `meta.catalogo_listas_origem`, `meta.catalogo_listas_counts` e fallback seguro.
+- [x] Validar `GET /api/v1/gurps/personagens/catalogo/lite-ficha` em producao com token GURPS.
+- [x] Registrar evidencia (sem token) do trecho `meta` da resposta.
+- [x] Confirmar `GET /health/live` (startup/deploy) e `GET /health` (operacao continua).
 - [ ] Antes de mudanca de schema/seed relevante: criar branch de backup no Neon + `pg_dump`.
 - [ ] Validar `DATABASE_URL` de producao no Render apontando para branch correta no Neon.
 - [ ] Revisar `MULTI_GAME_STRICT_MODE` e tratamento de 409 no front para nao falhar silenciosamente.

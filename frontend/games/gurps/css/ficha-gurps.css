@@ -991,6 +991,24 @@ body.ficha-gurps-body {
 .ficha-skills-table th:nth-child(4) { width: 14%; text-align: center; }
 .ficha-skills-table th:nth-child(5) { width: 10%; text-align: center; }
 
+.ficha-supers-table {
+    width: 100%;
+    min-width: 42rem;
+}
+
+.ficha-supers-table th:nth-child(1) { width: 14%; }
+.ficha-supers-table th:nth-child(2) { width: 22%; }
+.ficha-supers-table th:nth-child(3) { width: 10%; text-align: center; }
+.ficha-supers-table th:nth-child(4) { width: 18%; }
+.ficha-supers-table th:nth-child(5) { width: 18%; }
+.ficha-supers-table th:nth-child(6) { width: 10%; text-align: center; }
+.ficha-supers-table th:nth-child(7) { width: 8%; text-align: center; }
+
+.ficha-supers-table .fg-supers-nivel,
+.ficha-supers-table .fg-supers-custo {
+    text-align: center;
+}
+
 .ficha-skills-table td input {
     width: 100%;
     min-width: 0;
@@ -1320,6 +1338,10 @@ body.ficha-gurps-body {
 
     .ficha-skills-table {
         min-width: 20rem;
+    }
+
+    .ficha-supers-table {
+        min-width: 36rem;
     }
 
     .ficha-footer-bar {

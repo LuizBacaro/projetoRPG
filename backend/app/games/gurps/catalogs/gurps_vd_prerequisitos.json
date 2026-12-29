@@ -40,9 +40,29 @@
     },
     "Regeneração": {
       "atributos_minimos": { "ht": 10 },
-      "incompativel_com_desvantagens": ["Recuperação Lenta"],
-      "resumo": "HT 10+; incompatível com Recuperação Lenta",
+      "incompativel_com_desvantagens": ["Recuperação Lenta", "Sem Recuperação"],
+      "resumo": "HT 10+; incompatível com Recuperação Lenta ou Sem Recuperação",
       "paginas": [82]
+    },
+    "Visão Hiperespectral": {
+      "incompativel_com_vantagens": ["Infravisão", "Ultravisão"],
+      "resumo": "Já inclui Infravisão e Ultravisão; as três não se acumulam",
+      "paginas": [97]
+    },
+    "Fleuma": {
+      "incompativel_com_desvantagens": ["Fobia", "Fobias"],
+      "resumo": "Incompatível com Fobias",
+      "paginas": [61]
+    },
+    "Audição Aguçada": {
+      "incompativel_com_desvantagens": ["Duro de Ouvido"],
+      "resumo": "Incompatível com Duro de Ouvido",
+      "paginas": [120]
+    },
+    "Voz Melodiosa": {
+      "incompativel_com_desvantagens": ["Voz Irritante"],
+      "resumo": "Incompatível com Voz Irritante",
+      "paginas": [100]
     },
     "Deslocamento Ampliado": {
       "subtipos": {
@@ -58,8 +78,11 @@
           "resumo": "Voo"
         },
         "espaco": {
-          "exige_vantagens": ["Voo"],
-          "resumo": "Voo Espacial"
+          "um_de": [
+            { "vantagens": ["Voo Espacial"] },
+            { "vantagens": ["Voo"] }
+          ],
+          "resumo": "Voo Espacial (ou Voo com essa ampliação)"
         }
       },
       "resumo": "Água: Anfíbio ou Aquático; Ar: Voo; Espaço: Voo Espacial",
