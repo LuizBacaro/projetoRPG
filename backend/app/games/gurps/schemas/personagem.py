@@ -40,6 +40,25 @@ _GURPS_EXTRAS_OPENAPI_EXAMPLE: Dict[str, Any] = {
         }
     ],
     "outros_itens": [{"nome": "Mochila", "qtd": 1, "peso_kg": 1.5}],
+    "montarias_familiares": [
+        {
+            "slug": "cavalo_sela",
+            "nome": "Cavalo de Sela",
+            "tipo": "montaria",
+            "st": 21,
+            "pv": 21,
+            "em_uso": True,
+        }
+    ],
+    "veiculos": [
+        {
+            "slug": "seda_nt6",
+            "nome": "Sedã (NT6)",
+            "pericia": "Condução/NT (Automóvel)",
+            "pv": 46,
+            "em_uso": True,
+        }
+    ],
     "mt": "0",
     "nt": "3",
     "sequencia": "1",

@@ -1115,6 +1115,9 @@
             armaduras,
             escudos,
             armas,
+            ...(window.GurpsFichaCompanheiros
+                ? window.GurpsFichaCompanheiros.coletar()
+                : { montarias_familiares: [], veiculos: [] }),
             armadura: armadura
                 ? { slug: armadura.slug, nome: armadura.nome, rd: armadura.rd }
                 : null,
@@ -1193,6 +1196,7 @@
         window.__gurpsRdNatural = Number.isFinite(rdNat) ? Math.max(0, rdNat) : 0;
         preencherEquipamentos(o);
         preencherOutros(o);
+        window.GurpsFichaCompanheiros?.preencher(o);
         if (Array.isArray(o.magias)) preencherMagias(o.magias);
         if (o.supers && typeof o.supers === 'object') {
             setVal('#fg_supers_origem', o.supers.origem || '');
@@ -1632,6 +1636,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
         AuthService.configurarHeaderUsuario();
         configurarVoltarFicha();
+        window.GurpsFichaCompanheiros?.iniciar({ onChange: salvarLocal });
         await popularDatalistsLite();
         preencherTabelaVelocidadeAlcance();
         await popularCatalogosExtras();

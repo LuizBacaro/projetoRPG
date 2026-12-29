@@ -100,6 +100,16 @@ class GurpsPersonagemService {
         return this._handleResponse(res, 'Erro ao carregar equipamentos');
     }
 
+    async catalogoMontarias() {
+        const res = await fetch(this._url('/catalogo/montarias'), { headers: this._headers(false) });
+        return this._handleResponse(res, 'Erro ao carregar montarias');
+    }
+
+    async catalogoVeiculos() {
+        const res = await fetch(this._url('/catalogo/veiculos'), { headers: this._headers(false) });
+        return this._handleResponse(res, 'Erro ao carregar veículos');
+    }
+
     async catalogoFantasy() {
         const res = await fetch(this._url('/catalogo/fantasy'), { headers: this._headers(false) });
         return this._handleResponse(res, 'Erro ao carregar catálogo Fantasy');

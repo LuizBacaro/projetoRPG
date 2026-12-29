@@ -187,6 +187,76 @@ def test_criar_personagem_persiste_item_customizado(gurps_personagens_db):
     assert extras["armas"][0]["custom"] is True
 
 
+def test_criar_personagem_persiste_montaria_e_veiculo(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    r = client.post(
+        "/api/v1/gurps/personagens",
+        json=_payload_criar(
+            extras={
+                "v": 1,
+                "montarias_familiares": [
+                    {
+                        "slug": "custom_corcel_mesa",
+                        "nome": "Corcel da mesa",
+                        "tipo": "montaria",
+                        "st": 21,
+                        "dx": 9,
+                        "iq": 3,
+                        "ht": 11,
+                        "pv": 21,
+                        "pv_atual": 18,
+                        "custom": True,
+                        "em_uso": True,
+                    }
+                ],
+                "veiculos": [
+                    {
+                        "slug": "custom_jipe_mesa",
+                        "nome": "Jipe da mesa",
+                        "pericia": "Condução/NT (Automóvel)",
+                        "pv": 52,
+                        "pv_atual": 40,
+                        "rd": "4",
+                        "custom": True,
+                        "em_uso": True,
+                    }
+                ],
+            }
+        ),
+    )
+    assert r.status_code == 201, r.text
+    extras = r.json()["extras"]
+    assert extras["montarias_familiares"][0]["nome"] == "Corcel da mesa"
+    assert extras["montarias_familiares"][0]["pv_atual"] == 18
+    assert extras["veiculos"][0]["nome"] == "Jipe da mesa"
+    assert extras["veiculos"][0]["pv_atual"] == 40
+
+
+def test_catalogo_montarias_e_veiculos(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    mont = client.get("/api/v1/gurps/personagens/catalogo/montarias")
+    assert mont.status_code == 200, mont.text
+    assert mont.headers.get("cache-control") == "private, max-age=60"
+    cavalo = next(i for i in mont.json()["itens"] if i.get("slug") == "cavalo_sela")
+    assert cavalo["st"] == 21
+    assert cavalo["custo"] == 1200
+    gato = next(i for i in mont.json()["itens"] if i.get("slug") == "gato_domestico")
+    assert gato["tipo"] == "familiar"
+
+    vei = client.get("/api/v1/gurps/personagens/catalogo/veiculos")
+    assert vei.status_code == 200, vei.text
+    seda = next(i for i in vei.json()["itens"] if i.get("slug") == "seda_nt6")
+    assert seda["pv"] == 46
+    assert seda["pericia"] == "Condução/NT (Automóvel)"
+    carroca = next(i for i in vei.json()["itens"] if i.get("slug") == "carroca")
+    assert carroca["sem_forca_motriz"] is True
+    assert carroca["st"] == 0
+
+
 def test_criar_personagem_persiste_outros_itens(gurps_personagens_db):
     SessionLocal, u1, _ = gurps_personagens_db
     client = _build_client(SessionLocal, _usuario(u1))
