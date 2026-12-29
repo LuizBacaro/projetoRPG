@@ -533,6 +533,30 @@ body.ficha-gurps-body {
     margin-top: 0.35rem;
 }
 
+.ficha-weapons-row--ranged {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ficha-velocidade-alcance {
+    margin-top: 0.7rem;
+}
+
+.ficha-velocidade-alcance label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.ficha-velocidade-alcance select {
+    min-height: 2.1rem;
+    border: 1px solid #c9c1a8;
+    border-radius: 8px;
+    background: #fffef8;
+    padding: 0.25rem 0.45rem;
+}
+
 .ficha-weapons-row label {
     font-size: 0.58rem;
     font-weight: 800;

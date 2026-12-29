@@ -88,5 +88,37 @@
       "resumo": "Água: Anfíbio ou Aquático; Ar: Voo; Espaço: Voo Espacial",
       "paginas": [52]
     }
+  },
+  "desvantagens": {
+    "Atrapalhado": {
+      "incompativel_com_vantagens": ["Destreza Manual Elevada"],
+      "resumo": "Mutuamente excludente com Destreza Manual Elevada",
+      "paginas": [123]
+    },
+    "Autodestruição": {
+      "incompativel_com_desvantagens": ["Doente Terminal"],
+      "resumo": "Não pode ser obtida com Doente Terminal",
+      "paginas": [123]
+    },
+    "Bestial": {
+      "incompativel_com_desvantagens": ["Hábitos Detestáveis"],
+      "resumo": "Hábitos Detestáveis já entram no custo de Bestial",
+      "paginas": [124]
+    },
+    "Cegueira Noturna": {
+      "incompativel_com_vantagens": ["Visão Noturna", "Visão no Escuro"],
+      "resumo": "Mutuamente excludente com Visão Noturna e Visão no Escuro",
+      "paginas": [126]
+    },
+    "Hemofilia": {
+      "atributos_maximos": { "ht": 10 },
+      "resumo": "HT básica no máximo 10",
+      "paginas": [144]
+    },
+    "Temor": {
+      "incompativel_com_vantagens": ["Destemor"],
+      "resumo": "Oposto de Destemor; as duas não se acumulam",
+      "paginas": [158]
+    }
   }
 }

@@ -167,7 +167,8 @@ flowchart LR
 
 1. **D5E-043** — Revisão Tough/ASI e regressão de feats parciais
 2. **D5E-053+** — Demais ações/reações PHB (Ready, Hide, etc.)
-3. **D5E-053+** — Demais ações/reações PHB (Ready, Hide, etc.)
+
+O hub de produção continua com D&D 5e **em breve**. O módulo já existe no repositório; abrir no hub só depois de fechar o backlog P0/P1 e um smoke só leitura.
 
 ---
 

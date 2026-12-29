@@ -194,6 +194,8 @@ def test_dominio_catalogo_e_validacao() -> None:
     cat = catalogo_dominios()
     assert any(t["slug"] == "planicie" for t in cat["terrenos"])
     assert any(c["slug"] == "fazenda" for c in cat["construcoes"])
+    assert any(a["slug"] == "governar" for a in cat["acoes_turno"])
+    assert any(u["slug"] == "milicia" for u in cat["unidades"])
     dados = validar_dominio_payload(
         {
             "nome": "Vale",

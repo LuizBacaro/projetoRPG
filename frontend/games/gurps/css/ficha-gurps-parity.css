@@ -356,7 +356,8 @@ body.ficha-gurps-parity .ficha-opcional {
     body.ficha-gurps-parity .ficha-identity,
     body.ficha-gurps-parity .ficha-attr-tiles,
     body.ficha-gurps-parity .ficha-combate-boxes,
-    body.ficha-gurps-parity .ficha-combate-extra {
+    body.ficha-gurps-parity .ficha-combate-extra,
+    body.ficha-gurps-parity .ficha-weapons-row--ranged {
         grid-template-columns: 1fr;
     }
 

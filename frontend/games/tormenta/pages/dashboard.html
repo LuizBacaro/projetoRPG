@@ -262,9 +262,34 @@
                         <div id="t20domConstrucoes" class="t20-camp-checklist"></div>
                     </div>
                     <div class="t20-dash-field">
-                        <label for="t20domTurno">Registrar turno</label>
-                        <input id="t20domTurno" type="text" maxlength="500" placeholder="Ações e nota do turno" />
+                        <label for="t20domTurno">Nota do turno</label>
+                        <input id="t20domTurno" type="text" maxlength="500" placeholder="Nota livre, se quiser" />
                     </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domAcao1">Ação 1</label>
+                        <select id="t20domAcao1"></select>
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domAcao2">Ação 2</label>
+                        <select id="t20domAcao2"></select>
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domAcaoConstrucao">Construção da ação</label>
+                        <select id="t20domAcaoConstrucao"></select>
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domAcaoUnidade">Unidade</label>
+                        <select id="t20domAcaoUnidade"></select>
+                    </div>
+                    <div class="t20-dash-field">
+                        <label for="t20domAcaoQtd">Quantidade / ganho LO</label>
+                        <input id="t20domAcaoQtd" type="number" min="0" max="12" value="1" />
+                    </div>
+                    <div class="t20-dash-field">
+                        <label><input type="checkbox" id="t20domAcaoSucesso1" /> Ação 1 teve sucesso</label>
+                        <label><input type="checkbox" id="t20domAcaoSucesso2" /> Ação 2 teve sucesso</label>
+                    </div>
+                    <p class="t20-dash-hint">Duas ações por turno. Governar sobe o nível uma vez. Recrutar exige a construção da unidade. O custo em LO sai do tesouro mesmo se o teste falhar, quando a ação cobra ouro.</p>
                     <div class="t20-camp-form-acoes">
                         <button type="button" class="tormenta-btn" id="t20domCancelar" style="display:none">Cancelar edição</button>
                         <button type="submit" class="tormenta-btn tormenta-btn--primary" id="t20domSalvar">Criar domínio</button>
@@ -1372,12 +1397,12 @@
     if (!AuthService.exigirJogo('tormenta')) {}
 </script>
 <script src="/games/tormenta/js/services/TormentaPersonagemService.js?v=20261228descanso"></script>
-<script src="/games/tormenta/js/services/TormentaRegrasService.js?v=20261229ha11"></script>
+<script src="/games/tormenta/js/services/TormentaRegrasService.js?v=20261229ha12"></script>
 <script src="/games/tormenta/js/services/TormentaCampanhaService.js?v=20260710handouts"></script>
-<script src="/games/tormenta/js/services/TormentaDominioService.js?v=20261229ha11"></script>
-<script src="/games/tormenta/js/t20-dashboard-dominios.js?v=20261229ha11"></script>
+<script src="/games/tormenta/js/services/TormentaDominioService.js?v=20261229ha12"></script>
+<script src="/games/tormenta/js/t20-dashboard-dominios.js?v=20261229ha12"></script>
 <script src="/js/shared/personagem-rotulo.js?v=1"></script>
-<script src="/games/tormenta/js/t20-dashboard-campanhas.js?v=20261229ha11"></script>
+<script src="/games/tormenta/js/t20-dashboard-campanhas.js?v=20261229ha12"></script>
 <script src="/games/tormenta/js/t20-dashboard-handouts.js?v=20260710handouts"></script>
 <script src="/games/tormenta/js/t20-dashboard-campanha-convite.js?v=20260710convite"></script>
 <script src="/games/tormenta/js/t20-convite-campanha-entrada.js?v=20260710convite"></script>

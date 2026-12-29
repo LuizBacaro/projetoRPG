@@ -25,7 +25,7 @@
     const svc = typeof global.TormentaDominioService === 'function'
         ? new global.TormentaDominioService()
         : null;
-    let catalogo = { terrenos: [], cortes: [], popularidades: [], construcoes: [] };
+    let catalogo = { terrenos: [], cortes: [], popularidades: [], construcoes: [], acoes_turno: [], unidades: [] };
     let dominios = [];
     let construcoes = [];
     let editId = null;
@@ -63,6 +63,11 @@
         const mist = document.getElementById('t20domMistico');
         const rio = document.getElementById('t20domRio');
         const turno = document.getElementById('t20domTurno');
+        const acao1 = document.getElementById('t20domAcao1');
+        const acao2 = document.getElementById('t20domAcao2');
+        const sucesso1 = document.getElementById('t20domAcaoSucesso1');
+        const sucesso2 = document.getElementById('t20domAcaoSucesso2');
+        const qtd = document.getElementById('t20domAcaoQtd');
         const salvar = document.getElementById('t20domSalvar');
         const cancelar = document.getElementById('t20domCancelar');
         if (id) id.value = '';
@@ -74,6 +79,11 @@
         if (mist) mist.checked = false;
         if (rio) rio.checked = false;
         if (turno) turno.value = '';
+        if (acao1) acao1.value = '';
+        if (acao2) acao2.value = '';
+        if (sucesso1) sucesso1.checked = false;
+        if (sucesso2) sucesso2.checked = false;
+        if (qtd) qtd.value = '1';
         if (salvar) salvar.textContent = 'Criar domínio';
         if (cancelar) cancelar.style.display = 'none';
         renderConstrucoes();
@@ -88,7 +98,14 @@
         }
         host.innerHTML = dominios
             .map((d) => {
+                const tropas = d.tropas && typeof d.tropas === 'object'
+                    ? Object.entries(d.tropas).map(([k, v]) => `${k} ${v}`).join(', ')
+                    : '';
+                const ultimo = (d.turnos || []).slice(-1)[0];
+                const turnoTxt = ultimo ? (ultimo.acoes || ultimo.nota || '') : '';
                 return `<div class="t20-camp-item"><strong>${esc(d.nome)}</strong> · nível ${esc(d.nivel)} · ${esc(d.terreno)} · ${esc((d.construcoes || []).length)} construções
+                    ${tropas ? `<div class="tormenta-cell-muted">Tropas: ${esc(tropas)}</div>` : ''}
+                    ${turnoTxt ? `<div class="tormenta-cell-muted">Último turno: ${esc(turnoTxt)}</div>` : ''}
                     <div><button type="button" class="tormenta-btn" data-dom-edit="${d.id}">Editar</button></div></div>`;
             })
             .join('');
@@ -138,6 +155,10 @@
         fill(document.getElementById('t20domCorte'), catalogo.cortes, 'Corte');
         fill(document.getElementById('t20domPopularidade'), catalogo.popularidades, 'Popularidade');
         fill(document.getElementById('t20domConstrucao'), catalogo.construcoes, 'Escolha a construção');
+        fill(document.getElementById('t20domAcao1'), catalogo.acoes_turno, 'Sem ação estruturada');
+        fill(document.getElementById('t20domAcao2'), catalogo.acoes_turno, 'Sem segunda ação');
+        fill(document.getElementById('t20domAcaoConstrucao'), catalogo.construcoes, 'Construção da ação');
+        fill(document.getElementById('t20domAcaoUnidade'), catalogo.unidades, 'Unidade');
         const corte = document.getElementById('t20domCorte');
         const pop = document.getElementById('t20domPopularidade');
         if (corte && !corte.value) corte.value = 'inexistente';
@@ -171,7 +192,25 @@
             rio_ou_mar: Boolean((document.getElementById('t20domRio') || {}).checked),
             construcoes,
         };
-        if (turno) body.turno = { acoes: turno, nota: turno };
+        const itens = [];
+        const montar = (sel, sucessoSel) => {
+            const acao = ((document.getElementById(sel) || {}).value || '').trim();
+            if (!acao) return;
+            const item = {
+                acao,
+                sucesso: Boolean((document.getElementById(sucessoSel) || {}).checked),
+                construcao: (document.getElementById('t20domAcaoConstrucao') || {}).value || '',
+                unidade: (document.getElementById('t20domAcaoUnidade') || {}).value || '',
+                quantidade: Number((document.getElementById('t20domAcaoQtd') || {}).value || 1),
+                ganho_lo: Number((document.getElementById('t20domAcaoQtd') || {}).value || 0),
+            };
+            itens.push(item);
+        };
+        montar('t20domAcao1', 't20domAcaoSucesso1');
+        montar('t20domAcao2', 't20domAcaoSucesso2');
+        if (turno || itens.length) {
+            body.turno = { acoes: turno, nota: turno, itens };
+        }
         return body;
     }
 

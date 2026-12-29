@@ -78,44 +78,58 @@ def catalogo_pericias_lite(
     return {"itens": service.catalogo_pericias_lite()}
 
 
+def _cache_catalogo(response: Response) -> None:
+    response.headers["Cache-Control"] = "private, max-age=60"
+
+
 @router.get("/catalogo/lite-ficha")
 def catalogo_lite_ficha(
+    response: Response,
     db: Session = Depends(get_db),
     _: Usuario = Depends(get_usuario_atual),
 ):
     """Perícias, vantagens e desvantagens (curadoria Lite) + meta de custos em pontos (Basic Set) para a ficha."""
+    _cache_catalogo(response)
     return carregar_catalogo_lite_ficha(db)
 
 
 @router.get("/catalogo/magias")
 def catalogo_magias(
+    response: Response,
     _: Usuario = Depends(get_usuario_atual),
 ):
     """Grimório mecânico da lista de mágicas do Basic Set (custo, classe, pré-requisitos)."""
+    _cache_catalogo(response)
     return carregar_catalogo_magias()
 
 
 @router.get("/catalogo/equipamentos")
 def catalogo_equipamentos(
+    response: Response,
     _: Usuario = Depends(get_usuario_atual),
 ):
     """Armas, armaduras e escudos do GURPS Lite para a ficha e a arena."""
+    _cache_catalogo(response)
     return carregar_catalogo_equipamentos_lite()
 
 
 @router.get("/catalogo/fantasy")
 def catalogo_fantasy(
+    response: Response,
     _: Usuario = Depends(get_usuario_atual),
 ):
     """Raças da ambientação GURPS Fantasy (Yrth) para a ficha."""
+    _cache_catalogo(response)
     return carregar_catalogo_fantasy()
 
 
 @router.get("/catalogo/supers")
 def catalogo_supers(
+    response: Response,
     _: Usuario = Depends(get_usuario_atual),
 ):
     """Super-vantagens mecânicas do módulo Supers (3E)."""
+    _cache_catalogo(response)
     return carregar_catalogo_supers()
 
 

@@ -70,6 +70,7 @@ class TormentaDominioResponse(BaseModel):
     raca_subterraneo: bool
     construcoes: List[str] = Field(default_factory=list)
     turnos: List[Any] = Field(default_factory=list)
+    tropas: dict[str, int] = Field(default_factory=dict)
     eventos: List[Any] = Field(default_factory=list)
     ativo: bool
     created_at: Optional[datetime] = None

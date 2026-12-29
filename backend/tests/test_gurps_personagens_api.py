@@ -455,6 +455,7 @@ def test_catalogo_lite_ficha_retorna_pericias_vantagens_desvantagens(
 
     r = client.get("/api/v1/gurps/personagens/catalogo/lite-ficha")
     assert r.status_code == 200, r.text
+    assert r.headers.get("cache-control") == "private, max-age=60"
     body = r.json()
     assert isinstance(body.get("pericias"), list) and len(body["pericias"]) >= 50
     assert isinstance(body.get("vantagens"), list) and len(body["vantagens"]) >= 50
@@ -573,6 +574,7 @@ def test_catalogo_equipamentos_lite_traz_armadura_e_arma(gurps_personagens_db):
 
     r = client.get("/api/v1/gurps/personagens/catalogo/equipamentos")
     assert r.status_code == 200, r.text
+    assert r.headers.get("cache-control") == "private, max-age=60"
     body = r.json()
     assert any(
         a.get("slug") == "cota_malha" and a.get("rd") == 4 for a in body["armaduras"]
@@ -581,6 +583,10 @@ def test_catalogo_equipamentos_lite_traz_armadura_e_arma(gurps_personagens_db):
         e.get("slug") == "escudo_medio" and e.get("bd") == 2 for e in body["escudos"]
     )
     assert any(w.get("slug") == "lanca" for w in body["armas"])
+    arco = next(w for w in body["armas"] if w.get("slug") == "arco_longo")
+    assert arco.get("prec") == 3
+    assert arco.get("cdt") == "1"
+    assert arco.get("tiros") == "1(2)"
 
 
 def test_catalogo_fantasy_traz_racas_de_yrth(gurps_personagens_db):

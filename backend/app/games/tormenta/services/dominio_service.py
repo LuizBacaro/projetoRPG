@@ -9,6 +9,10 @@ from app.games.tormenta.models.dominio import TormentaDominio
 from app.games.tormenta.models.personagem import TormentaPersonagem
 from app.games.tormenta.repositories.dominio_repository import TormentaDominioRepository
 from app.games.tormenta.rules.dominios_t20 import validar_dominio_payload
+from app.games.tormenta.rules.turno_dominio_t20 import (
+    aplicar_turno_dominio,
+    tropas_atuais,
+)
 from app.repositories.base import commit_with_rollback
 from app.shared.exceptions.custom_exceptions import ArenaBaseException, DadosInvalidos
 from app.shared.models.usuario import PerfilUsuario, Usuario
@@ -106,6 +110,7 @@ class TormentaDominioService:
             "raca_subterraneo": bool(dominio.raca_subterraneo),
             "construcoes": list(dominio.construcoes_json or []),
             "turnos": list(dominio.turnos_json or []),
+            "tropas": tropas_atuais(list(dominio.turnos_json or [])),
             "eventos": list(dominio.eventos_json or []),
             "ativo": bool(dominio.ativo),
             "created_at": dominio.created_at,
@@ -233,12 +238,28 @@ class TormentaDominioService:
             if not isinstance(turno, dict):
                 raise DadosInvalidos("Turno de domínio inválido")
             turnos = list(dominio.turnos_json or [])
-            turnos.append(
-                {
-                    "acoes": str(turno.get("acoes") or "").strip()[:500],
-                    "nota": str(turno.get("nota") or "").strip()[:500],
-                }
-            )
+            estado = {
+                "terreno": dominio.terreno,
+                "corte": dominio.corte,
+                "popularidade": dominio.popularidade,
+                "nivel": dominio.nivel,
+                "tesouro_lo": dominio.tesouro_lo,
+                "mistico": bool(dominio.mistico),
+                "rio_ou_mar": bool(dominio.rio_ou_mar),
+                "elemento_mistico": bool(dominio.elemento_mistico),
+                "raca_natureza": bool(dominio.raca_natureza),
+                "raca_subterraneo": bool(dominio.raca_subterraneo),
+                "construcoes": list(dominio.construcoes_json or []),
+                "turnos": turnos,
+                "tropas": tropas_atuais(turnos),
+            }
+            novo, registro = aplicar_turno_dominio(estado, turno)
+            dominio.corte = novo["corte"]
+            dominio.popularidade = novo["popularidade"]
+            dominio.nivel = novo["nivel"]
+            dominio.tesouro_lo = novo["tesouro_lo"]
+            dominio.construcoes_json = novo["construcoes"]
+            turnos.append(registro)
             dominio.turnos_json = turnos
         if payload.get("ativo") is False:
             dominio.ativo = False

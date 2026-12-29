@@ -34,14 +34,14 @@ Com `suplemento=herois_arton`:
 - HA-7c/d/e/f: a ficha grava a base com tipo, porte e cômodos (uma mobília cada; sala de estar até três). Tabelas de item inteligente, maldições e artefatos não fabricáveis.
 - HA-8h: Domínios persistem em `tormenta_dominios`, com catálogo de terrenos, cortes, popularidade e construções.
 
+### Produção (29 dez 2026)
+
+HA-5 a HA-8 estão em `feature/salva` (`46db436`, PR #147). O PR #148 só registrou a pausa. Smoke só leitura: dashboard, ficha, grimório MB, regras opcionais da campanha e painel de Domínios. Ainda não havia domínio cadastrado em produção.
+
 ### Próximos passos de Tormenta
 
-1. Commit/PR desta entrega quando pedido; produção continua em `feature/salva`.
-2. Ampliar o turno de domínio com as ações da mesa (construir, recrutar, governar), se o grupo for jogar essa regra com frequência.
-
-## Pausa (29 dez 2026)
-
-Trabalho de produto desta janela está na branch `feature/gurps-tormenta-restante` (`8c1669a` fecha o restante HA). Produção segue em `feature/salva`. Na retomada: PR/merge dessa branch, smoke só leitura, e só então o turno de domínio se a mesa pedir.
+1. Turno de domínio com as ações da mesa (construir, recrutar, governar e as demais da p. 324) — implementado nesta branch, com duas ações por turno e tropas no histórico.
+2. Motor de resistência à magia já existe na API e na arena; manter o lembrete de RM e o teste Fort/Ref/Von.
 
 ## Estado atual no código
 

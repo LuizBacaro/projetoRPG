@@ -678,5 +678,24 @@
       "resumo": "Recuperação de PM aumenta em +1/nível",
       "grupo": "misticismo"
     }
+  ],
+  "acoes_turno": [
+    {"slug": "aumentar_corte", "nome": "Aumentar corte", "teste": "Nobreza CD 20", "custo": "1 LO ou 0 LO"},
+    {"slug": "construir", "nome": "Construir", "teste": "CD 20 + nível", "custo": "custo da construção"},
+    {"slug": "convocar_camponeses", "nome": "Convocar camponeses", "teste": "nenhum", "custo": "1 LO"},
+    {"slug": "extorquir", "nome": "Extorquir", "teste": "Intimidação CD 20 + nível", "custo": "0 LO"},
+    {"slug": "festival", "nome": "Festival", "teste": "Atuação CD 20 + nível", "custo": "1 LO"},
+    {"slug": "financas", "nome": "Finanças", "teste": "Nobreza CD 20", "custo": "—"},
+    {"slug": "governar", "nome": "Governar", "teste": "Nobreza CD 20 + 2 × próximo nível", "custo": "5 LO × próximo nível"},
+    {"slug": "recrutar_tropas", "nome": "Recrutar tropas", "teste": "nenhum", "custo": "custo da unidade"}
+  ],
+  "unidades": [
+    {"slug": "camponeses", "nome": "Camponeses", "construcao": null, "custo_lo": 1, "manutencao_lo": 0},
+    {"slug": "milicia", "nome": "Milícia", "construcao": "campo_de_treinamento", "custo_lo": 1, "manutencao_lo": 0.25},
+    {"slug": "bandidos", "nome": "Bandidos", "construcao": "esconderijo", "custo_lo": 2, "manutencao_lo": 0.5},
+    {"slug": "guardas", "nome": "Guardas", "construcao": "torre_de_guarnicao", "custo_lo": 2, "manutencao_lo": 0.5},
+    {"slug": "arqueiros", "nome": "Arqueiros", "construcao": "pista_de_arquearia", "custo_lo": 2, "manutencao_lo": 0.5},
+    {"slug": "caes_de_guerra", "nome": "Cães de guerra", "construcao": "canil", "custo_lo": 2, "manutencao_lo": 0.25},
+    {"slug": "cavaleiros", "nome": "Cavaleiros", "construcao": "pista_de_justa", "custo_lo": 6, "manutencao_lo": 1}
   ]
 }

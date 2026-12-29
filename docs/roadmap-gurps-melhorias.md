@@ -92,24 +92,22 @@
 - Módulo Supers na ficha GURPS (`/catalogo/supers`).
 - Ficha GURPS no padrão visual da Arena: cabeçalho com nome e chips, três colunas, retrato no centro, caixas de combate e cartões, na paleta oliva/papel/ouro. IDs, módulos e Salvar permanecem.
 
-#### Pausa (29 dez 2026)
+#### Produção (29 dez 2026, após o PR #147)
 
-Sessão fechada para retomar depois. Estado ao parar:
+- `feature/salva` recebeu o produto do PR #147 (`46db436`) e, em seguida, as notas de pausa do PR #148 (`53acae8`). CI/CD `52540681855` passou, inclusive o deploy de produção.
+- Smoke só leitura: hub com um único GURPS; ficha de Edmund Greeley no layout novo; bestiário com 152 criaturas; Tormenta HA com ficha, grimório, regras opcionais e painel de Domínios.
+- Esta retomada parte de `feature/salva` já com o produto HA/GURPS publicado.
 
-- Branch: `feature/gurps-tormenta-restante`, alinhada com `origin/feature/gurps-tormenta-restante`.
-- Último commit de produto: `ba3efc6` (ficha GURPS no padrão visual da Arena).
-- Produção continua em `feature/salva` (`a6d84b0`, PR #146). Esta branch ainda não foi mergeada.
-- Commits de produto já no remoto da branch: `287b861`, `8c1669a`, `ba3efc6`.
-- Ficha GURPS conferida no browser local, sem gravar: `id=5` (`Dragão da serra`), ficha nova, módulos Magia/Fantasy/Supers, catálogos, Voltar e viewport estreita.
+#### Próximos passos desta retomada
 
-##### Próximos passos na retomada
+1. Completar campos da Ficha Aprimorada: MT, NT, sequência, XP a gastar, PF por turno, ST para levantar, tabela de velocidade/alcance e armas de longo alcance (Prec, CdT, Tiros).
+2. Ampliar pré-requisitos de V/D só com linha conferida no PDF de Personagens.
+3. Checklist operacional §8.1: backup Neon, `DATABASE_URL` e 7 dias sem 500 no catálogo.
+4. Ligar `SMOKE_TOKEN_GURPS` no environment `production` do GitHub.
+5. Tormenta: turno de domínio com construir, recrutar e governar.
+6. Backlog: resistência à magia já tem motor e UI na arena; cache curto nos catálogos GURPS; D&D 5e continua em breve no hub.
 
-1. Abrir PR de `feature/gurps-tormenta-restante` para `feature/salva` e mergear, quando pedido.
-2. Smoke de produção só leitura: hub com um único GURPS, ficha, módulos, grimório, bestiário e ficha Tormenta HA.
-3. Ampliar pré-requisitos de V/D só com linha conferida no PDF de Personagens.
-4. Completar campos da Ficha Aprimorada ainda ausentes: MT, NT, sequência, XP a gastar, PF por turno, ST para levantar, tabela de velocidade/alcance e armas de longo alcance (Prec, CdT, Tiros).
-5. Checklist operacional §8.1: backup Neon, `DATABASE_URL` e 7 dias sem 500 no catálogo.
-6. Tormenta: o plano HA-5 a HA-8 está feito nesta branch. Se a mesa usar domínio com frequência, ampliar o turno com construir, recrutar e governar. Motor completo de resistência à magia continua no backlog.
+Nesta branch (`feature/gurps-ficha-aprimorada-ops`): ficha com os campos acima em `extras`; V/D com Atrapalhado, Autodestruição, Bestial, Cegueira Noturna, Hemofilia e Temor; cache `private, max-age=60` nos catálogos GURPS. Honestidade contra Avareza não entrou: o PDF de Personagens não traz essa linha.
 
 ### Cruzamento com a “Ficha Aprimorada” (PDF no repo)
 
@@ -131,8 +129,8 @@ Fonte: `livros/GURPS 4E - Ficha de Personagem (Aprimorada 1).pdf` (3 páginas). 
 | Magias | `extras.magias` |
 | Equipamentos diversos | `extras.equipamento` |
 | Raça / ambientação Fantasy | `extras.ambientacao`, `raca`, `raca_custo`, `rd` |
-| MT, NT, sequência, XP a gastar, PF por turno, ST para levantar, tabela de velocidade/alcance | ainda não existem |
-| Armas de longo alcance detalhadas (Prec, CdT, Tiros) | ainda não existem |
+| MT, NT, sequência, XP a gastar, PF por turno, ST para levantar, velocidade/alcance | `extras.mt`, `nt`, `sequencia`, `xp_gastar`, `pf_turno`, `st_levantar`, `velocidade_alcance` |
+| Armas de longo alcance (Prec, CdT, Tiros, alcance) | `extras.arma.prec`, `cdt`, `tiros`, `alcance` |
 
 Promover a coluna só o que a arena filtrar ou validar. O restante permanece em `extras_json`.
 
@@ -241,6 +239,13 @@ Objetivo deste bloco: manter um plano unico e rastreavel para estabilizar produc
 - [ ] Validar `DATABASE_URL` de producao no Render apontando para branch correta no Neon.
 - [ ] Revisar `MULTI_GAME_STRICT_MODE` e tratamento de 409 no front para nao falhar silenciosamente.
 
+Leitura de 29 dez 2026, sem gravar em produção:
+
+- Neon `projetoRPG_Oreon` (`us-west-2`): branch `production` pronta e padrão; `staging` e backups antigos estão arquivados. Não foi criado backup novo nesta janela (esta entrega não altera schema).
+- `DATABASE_URL` do Render não é visível daqui; conferir no painel se aponta para `ep-bold-night-ak4zfe7p` / branch `production`.
+- `/health/live` e `/health` responderam ok. O critério de 7 dias sem 500 no catálogo continua aberto.
+- Secret `SMOKE_TOKEN_GURPS` não está no environment `production` do GitHub (`gh secret list` só mostrou `RENDER_DEPLOY_HOOK_PROD`).
+
 #### Criterio de pronto
 
 - 7 dias sem erro 500 recorrente no catalogo GURPS em producao.
@@ -264,7 +269,7 @@ Objetivo deste bloco: manter um plano unico e rastreavel para estabilizar produc
 - [ ] Comparar baseline com ambiente apos upgrade de plano no Render.
 - [ ] Levantar queries lentas e planos de execucao no Postgres.
 - [ ] Criar/ajustar indices com rollback plan para cada alteracao.
-- [ ] Implementar cache TTL curto em catalogo (`lite-ficha`) com chave por versao/origem.
+- [x] Implementar cache TTL curto em catalogo (`lite-ficha`) com chave por versao/origem. Os GET de catálogo GURPS enviam `Cache-Control: private, max-age=60`.
 - [ ] Definir gatilho de invalidacao (deploy, seed, alteracao de catalogo).
 
 #### Criterio de pronto

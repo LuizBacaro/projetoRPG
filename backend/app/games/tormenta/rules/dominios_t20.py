@@ -21,6 +21,8 @@ def catalogo_dominios() -> Dict[str, Any]:
             "cortes": [],
             "popularidades": [],
             "construcoes": [],
+            "acoes_turno": [],
+            "unidades": [],
         }
     doc = json.loads(_DATA.read_text(encoding="utf-8"))
     if not isinstance(doc, dict):
@@ -30,6 +32,8 @@ def catalogo_dominios() -> Dict[str, Any]:
             "cortes": [],
             "popularidades": [],
             "construcoes": [],
+            "acoes_turno": [],
+            "unidades": [],
         }
     return {
         "terrenos": [
@@ -46,6 +50,12 @@ def catalogo_dominios() -> Dict[str, Any]:
         ],
         "construcoes": [
             dict(r) for r in (doc.get("construcoes") or []) if isinstance(r, dict)
+        ],
+        "acoes_turno": [
+            dict(r) for r in (doc.get("acoes_turno") or []) if isinstance(r, dict)
+        ],
+        "unidades": [
+            dict(r) for r in (doc.get("unidades") or []) if isinstance(r, dict)
         ],
     }
 

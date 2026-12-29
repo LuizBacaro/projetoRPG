@@ -157,7 +157,9 @@ Token JWT de um usuário de teste com acesso ao jogo **GURPS**, usado só no job
 
 `GET /api/v1/gurps/personagens/catalogo/lite-ficha`
 
-Se não configurar, o passo de smoke GURPS é omitido. O smoke de **`/health/live`** só roda quando **`RENDER_DEPLOY_HOOK_PROD`** está definido (pressupõe que um deploy acabou de ser disparado pelo hook).
+Se não configurar, o passo de smoke GURPS é omitido. Em 29 dez 2026 o secret ainda não estava no environment `production`. Cadastre um JWT de um usuário de teste com `game_slug=gurps` (validade curta) em GitHub → Settings → Environments → production → `SMOKE_TOKEN_GURPS`. Não use a conta de administrador da mesa.
+
+O smoke de **`/health/live`** só roda quando **`RENDER_DEPLOY_HOOK_PROD`** está definido (pressupõe que um deploy acabou de ser disparado pelo hook).
 
 **Não** commite tokens; renove se vazar.
 
