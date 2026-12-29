@@ -129,6 +129,64 @@ def test_criar_personagem_persiste_lista_de_armas(gurps_personagens_db):
     assert extras["arma"]["golp"] == "sw+1"
 
 
+def test_criar_personagem_persiste_item_customizado(gurps_personagens_db):
+    SessionLocal, u1, _ = gurps_personagens_db
+    client = _build_client(SessionLocal, _usuario(u1))
+
+    r = client.post(
+        "/api/v1/gurps/personagens",
+        json=_payload_criar(
+            extras={
+                "v": 1,
+                "armaduras": [
+                    {
+                        "slug": "custom_corselete_mesa",
+                        "nome": "Corselete da mesa",
+                        "rd": 3,
+                        "peso_kg": 8,
+                        "custo": 200,
+                        "local": "tronco",
+                        "custom": True,
+                        "em_uso": True,
+                    }
+                ],
+                "escudos": [
+                    {
+                        "slug": "custom_broquel",
+                        "nome": "Broquel da mesa",
+                        "bd": 1,
+                        "rd": 5,
+                        "peso_kg": 2,
+                        "custom": True,
+                        "em_uso": True,
+                    }
+                ],
+                "armas": [
+                    {
+                        "slug": "custom_lamina_mesa",
+                        "nome": "Lâmina da mesa",
+                        "dano": "bal+1",
+                        "tipo_dano": "corte",
+                        "pericia": "Espada Curta",
+                        "alcance_tipo": "corpo",
+                        "st_min": 9,
+                        "peso_kg": 1.2,
+                        "custom": True,
+                        "em_uso": True,
+                    }
+                ],
+            }
+        ),
+    )
+    assert r.status_code == 201, r.text
+    extras = r.json()["extras"]
+    assert extras["armaduras"][0]["nome"] == "Corselete da mesa"
+    assert extras["armaduras"][0]["rd"] == 3
+    assert extras["escudos"][0]["bd"] == 1
+    assert extras["armas"][0]["dano"] == "bal+1"
+    assert extras["armas"][0]["custom"] is True
+
+
 def test_criar_personagem_persiste_outros_itens(gurps_personagens_db):
     SessionLocal, u1, _ = gurps_personagens_db
     client = _build_client(SessionLocal, _usuario(u1))

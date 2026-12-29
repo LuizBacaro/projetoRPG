@@ -8,8 +8,8 @@
     <link rel="stylesheet" href="/games/dnd35/css/layout.css" />
     <link rel="stylesheet" href="/games/dnd35/css/dashboard.css?v=22" />
     <link rel="stylesheet" href="../css/gurps-dashboard.css?v=20260724m" />
-    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261229g29" />
-    <link rel="stylesheet" href="../css/ficha-gurps-parity.css?v=20261229g29" />
+    <link rel="stylesheet" href="../css/ficha-gurps.css?v=20261229g30" />
+    <link rel="stylesheet" href="../css/ficha-gurps-parity.css?v=20261229g30" />
 </head>
 <body class="ficha-gurps-body ficha-gurps-parity">
 
@@ -367,7 +367,7 @@
                 <section class="ficha-block ficha-card">
                     <h2 class="ficha-block-title">Equipamento</h2>
                     <div class="ficha-block-body">
-                        <p class="ficha-hint">Adicione armaduras, escudos e armas do catálogo. Marque o item em uso: a RD e a Arena usam esse item.</p>
+                        <p class="ficha-hint">Adicione do catálogo ou crie um item próprio. Marque o item em uso: a RD e a Arena usam esse item.</p>
                         <div class="ficha-equip-secao">
                             <div class="ficha-equip-secao-header">
                                 <h3>Armaduras</h3>
@@ -515,20 +515,95 @@
 <script src="../js/gurps-ficha-campanha-solicitacao.js?v=20260707solic"></script>
 <script src="../js/services/GurpsPersonagemService.js?v=20261229g20"></script>
 <script src="../js/gurps-ficha-modulos.js?v=20261229g20"></script>
-<script src="../js/pages/ficha-gurps.js?v=20261229g29"></script>
+<script src="../js/pages/ficha-gurps.js?v=20261229g30"></script>
 <div id="fg_equip_modal" class="ficha-equip-modal" hidden>
     <div class="ficha-equip-modal-card" role="dialog" aria-modal="true" aria-labelledby="fg_equip_modal_titulo">
         <div class="ficha-equip-modal-header">
             <div>
                 <h2 id="fg_equip_modal_titulo">Adicionar equipamento</h2>
-                <p id="fg_equip_modal_lead">Busque no catálogo e adicione à ficha.</p>
+                <p id="fg_equip_modal_lead">Busque no catálogo ou crie um item do zero.</p>
             </div>
             <button type="button" class="ficha-btn ficha-btn--icon ficha-btn--ghost" id="fg_equip_modal_fechar" aria-label="Fechar">✕</button>
         </div>
-        <label class="ficha-equip-modal-busca" for="fg_equip_modal_busca">Buscar
-            <input id="fg_equip_modal_busca" type="search" placeholder="Nome do item..." autocomplete="off" />
-        </label>
-        <div id="fg_equip_modal_lista" class="ficha-equip-modal-lista"></div>
+        <div class="ficha-equip-modal-abas" role="tablist">
+            <button type="button" class="ficha-equip-modal-aba is-ativa" id="fg_equip_aba_catalogo" role="tab" aria-selected="true">Catálogo</button>
+            <button type="button" class="ficha-equip-modal-aba" id="fg_equip_aba_criar" role="tab" aria-selected="false">Criar item</button>
+        </div>
+        <div id="fg_equip_painel_catalogo">
+            <label class="ficha-equip-modal-busca" for="fg_equip_modal_busca">Buscar
+                <input id="fg_equip_modal_busca" type="search" placeholder="Nome do item..." autocomplete="off" />
+            </label>
+            <div id="fg_equip_modal_lista" class="ficha-equip-modal-lista"></div>
+        </div>
+        <form id="fg_equip_form_criar" class="ficha-equip-criar" hidden>
+            <p class="ficha-hint" id="fg_equip_criar_hint">Preencha as estatísticas do item. Só o nome é obrigatório.</p>
+            <div class="ficha-equip-criar-grid">
+                <label class="ficha-equip-criar-span">Nome
+                    <input id="fg_criar_nome" type="text" maxlength="80" placeholder="Ex.: Lâmina da mesa" required />
+                </label>
+                <label data-mostra="armas">Tipo
+                    <select id="fg_criar_alcance_tipo">
+                        <option value="corpo">Corpo a corpo</option>
+                        <option value="distancia">À distância</option>
+                    </select>
+                </label>
+                <label data-mostra="armas">Perícia
+                    <input id="fg_criar_pericia" type="text" maxlength="60" placeholder="Ex.: Espada Curta" />
+                </label>
+                <label data-mostra="armas">Dano
+                    <input id="fg_criar_dano" type="text" maxlength="40" placeholder="Ex.: bal+1 ou gdp+2" />
+                </label>
+                <label data-mostra="armas">Tipo de dano
+                    <input id="fg_criar_tipo_dano" type="text" maxlength="30" placeholder="corte, contusão, perfuração" />
+                </label>
+                <label data-mostra="armaduras">Local
+                    <input id="fg_criar_local" type="text" maxlength="60" placeholder="tronco, braços..." />
+                </label>
+                <label data-mostra="armaduras escudos">RD
+                    <input id="fg_criar_rd" type="number" min="0" step="1" value="0" />
+                </label>
+                <label data-mostra="escudos">BD
+                    <input id="fg_criar_bd" type="number" min="0" step="1" value="1" />
+                </label>
+                <label data-mostra="armas" data-arma="corpo">Alcance
+                    <input id="fg_criar_alcance_corpo" type="text" maxlength="20" placeholder="C, 1, 1–2" />
+                </label>
+                <label data-mostra="armas" data-arma="corpo">Aparar
+                    <input id="fg_criar_aparar" type="text" maxlength="12" placeholder="0, 0D, Não" />
+                </label>
+                <label data-mostra="armas" data-arma="distancia">Prec
+                    <input id="fg_criar_prec" type="text" maxlength="12" placeholder="3" />
+                </label>
+                <label data-mostra="armas" data-arma="distancia">Distância
+                    <input id="fg_criar_alcance_dist" type="text" maxlength="30" placeholder="x15/x20" />
+                </label>
+                <label data-mostra="armas" data-arma="distancia">CdT
+                    <input id="fg_criar_cdt" type="text" maxlength="12" placeholder="1" />
+                </label>
+                <label data-mostra="armas" data-arma="distancia">Tiros
+                    <input id="fg_criar_tiros" type="text" maxlength="16" placeholder="1(2)" />
+                </label>
+                <label data-mostra="armas">ST
+                    <input id="fg_criar_st" type="number" min="0" step="1" placeholder="11" />
+                </label>
+                <label>Peso kg
+                    <input id="fg_criar_peso" type="number" min="0" step="0.01" value="0" />
+                </label>
+                <label>Custo
+                    <input id="fg_criar_custo" type="number" min="0" step="1" placeholder="0" />
+                </label>
+                <label>NT
+                    <input id="fg_criar_nt" type="text" maxlength="8" placeholder="3" />
+                </label>
+                <label data-mostra="armaduras escudos">CL
+                    <input id="fg_criar_cl" type="text" maxlength="8" placeholder="4" />
+                </label>
+                <label class="ficha-equip-criar-span">Observações
+                    <input id="fg_criar_obs" type="text" maxlength="160" placeholder="Notas da mesa, se houver." />
+                </label>
+            </div>
+            <button type="submit" class="ficha-btn ficha-btn--gold" id="fg_equip_criar_salvar">Salvar e adicionar</button>
+        </form>
     </div>
 </div>
 </body>
