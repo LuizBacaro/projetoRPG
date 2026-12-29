@@ -39,6 +39,10 @@ Com `suplemento=herois_arton`:
 1. Commit/PR desta entrega quando pedido; produção continua em `feature/salva`.
 2. Ampliar o turno de domínio com as ações da mesa (construir, recrutar, governar), se o grupo for jogar essa regra com frequência.
 
+## Pausa (29 dez 2026)
+
+Trabalho de produto desta janela está na branch `feature/gurps-tormenta-restante` (`8c1669a` fecha o restante HA). Produção segue em `feature/salva`. Na retomada: PR/merge dessa branch, smoke só leitura, e só então o turno de domínio se a mesa pedir.
+
 ## Estado atual no código
 
 - CRUD de personagens: ver [backend/app/games/tormenta/README.md](../../backend/app/games/tormenta/README.md).
